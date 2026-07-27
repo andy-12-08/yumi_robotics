@@ -1,11 +1,9 @@
 """
-Visualize multiple successful Stage 3 directions in one UI run.
+Stage 3 visual replay for the Isaac UI.
 
 Run directly in Isaac Sim Script Editor:
 
-path = r"C:/Users/anokafor/Documents/yumi_files/initial_yumi/scripts/stage3_multi_direction_visual.py"
-with open(path, "r", encoding="utf-8") as f:
-    exec(f.read())
+exec(open("scripts/stage3_visual_replay.py", "r", encoding="utf-8").read())
 
 Expected starting condition:
 - Stage 2 grasp setup is already present.
@@ -27,8 +25,20 @@ import omni.usd
 from pxr import Gf, Sdf, Usd, UsdGeom
 
 
-PROJECT_ROOT = Path(__file__).resolve().parents[1]
-OUT = PROJECT_ROOT / "stage3_multi_direction_visual_result.json"
+def resolve_project_root():
+    candidates = []
+    if "__file__" in globals():
+        candidates.append(Path(__file__).resolve().parents[1])
+    cwd = Path.cwd()
+    candidates.extend([cwd, cwd.parent])
+    for candidate in candidates:
+        if (candidate / "yumi" / "yumi_description" / "urdf" / "yumi.urdf").exists():
+            return candidate
+    return candidates[0]
+
+
+PROJECT_ROOT = resolve_project_root()
+OUT = PROJECT_ROOT / "stage3_visual_replay_result.json"
 CUBE_PATH = "/World/Hold_Test_Cube_35mm"
 
 RIGHT_ARM_JOINTS = [
@@ -184,9 +194,9 @@ class MultiDirectionVisual:
         omni.usd.get_context().get_selection().set_selected_prim_paths(["/yumi", CUBE_PATH], True)
 
         stream = omni.kit.app.get_app().get_update_event_stream()
-        self.subscription = stream.create_subscription_to_pop(self.on_update, name="yumi_multi_direction_visual")
+        self.subscription = stream.create_subscription_to_pop(self.on_update, name="yumi_stage3_visual_replay")
         self.timeline.play()
-        carb.log_info("YuMi Stage 3 multi-direction visual started.")
+        carb.log_info("YuMi Stage 3 visual replay started.")
 
     def segment_for_frame(self, frame):
         for segment in self.motion_timeline:
@@ -238,7 +248,7 @@ class MultiDirectionVisual:
         passed = bool(final_cube and final_cube[2] > 0.10 and final_dist is not None and final_dist < 0.065)
         result = {
             "passed": passed,
-            "visual_case": "multi_direction_sequence",
+            "visual_case": "stage3_visual_replay",
             "segments": SEGMENTS,
             "frames": self.frame,
             "start_cube_center": [float(self.start_cube[0]), float(self.start_cube[1]), float(self.start_cube[2])] if self.start_cube else None,
@@ -250,10 +260,10 @@ class MultiDirectionVisual:
         }
         OUT.write_text(json.dumps(result, indent=2))
         omni.usd.get_context().get_selection().set_selected_prim_paths(["/yumi", CUBE_PATH], True)
-        carb.log_info(f"YuMi Stage 3 multi-direction visual finished: {json.dumps(result)}")
+        carb.log_info(f"YuMi Stage 3 visual replay finished: {json.dumps(result)}")
 
 
-old = getattr(builtins, "_yumi_multi_direction_visual", None)
+old = getattr(builtins, "_yumi_stage3_visual_replay", None)
 if old is not None and getattr(old, "subscription", None) is not None:
     old.done = True
     try:
@@ -262,5 +272,5 @@ if old is not None and getattr(old, "subscription", None) is not None:
         pass
     old.subscription = None
 
-builtins._yumi_multi_direction_visual = MultiDirectionVisual()
-builtins._yumi_multi_direction_visual.start()
+builtins._yumi_stage3_visual_replay = MultiDirectionVisual()
+builtins._yumi_stage3_visual_replay.start()

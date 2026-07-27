@@ -23,7 +23,19 @@ import omni.usd
 from pxr import Gf, Sdf, Usd, UsdGeom, UsdPhysics, UsdShade
 
 
-PROJECT_ROOT = Path(__file__).resolve().parents[1]
+def resolve_project_root():
+    candidates = []
+    if "__file__" in globals():
+        candidates.append(Path(__file__).resolve().parents[1])
+    cwd = Path.cwd()
+    candidates.extend([cwd, cwd.parent])
+    for candidate in candidates:
+        if (candidate / "yumi" / "yumi_description" / "urdf" / "yumi.urdf").exists():
+            return candidate
+    return candidates[0]
+
+
+PROJECT_ROOT = resolve_project_root()
 OUT = PROJECT_ROOT / "stage2_hold_setup_result.json"
 
 CUBE_PATH = "/World/Hold_Test_Cube_35mm"

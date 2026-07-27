@@ -1,3 +1,6 @@
 __pycache__/
 *.pyc
 *.pyo
+initial_yumi/.runtime/
+initial_yumi/_runtime_yumi_lula_right_arm_descriptor.yaml
+initial_yumi/_runtime_yumi_lula_right_arm_tcp.urdf
