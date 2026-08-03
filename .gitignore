@@ -4,3 +4,4 @@ __pycache__/
 initial_yumi/.runtime/
 initial_yumi/_runtime_yumi_lula_right_arm_descriptor.yaml
 initial_yumi/_runtime_yumi_lula_right_arm_tcp.urdf
+initial_yumi/yumi_git_metadata_backup/
