@@ -1,0 +1,81 @@
+{
+  "complete": true,
+  "qualified": {
+    "A_outer_lower_left": false,
+    "B_outer_lower_right": false,
+    "C_outer_upper_right": false,
+    "D_outer_upper_left": false
+  },
+  "outcomes": [
+    {
+      "label": "A_outer_lower_left",
+      "xy_m": [
+        0.29,
+        -0.235
+      ],
+      "trial": 1,
+      "run_id": "final-1786633399590",
+      "passed": false,
+      "controller_passed": false,
+      "camera_evidence_valid": false,
+      "perceived_xy_m": null,
+      "failure_reason": "rgbd_startup_failed:Blue cube segmentation found only 0 valid pixels",
+      "attempts_used": 0,
+      "final_place_xy_error_m": 0.19039472107395478
+    },
+    {
+      "label": "B_outer_lower_right",
+      "xy_m": [
+        0.405,
+        -0.235
+      ],
+      "trial": 1,
+      "run_id": "final-1786633406729",
+      "passed": false,
+      "controller_passed": false,
+      "camera_evidence_valid": false,
+      "perceived_xy_m": null,
+      "failure_reason": "rgbd_startup_failed:Blue cube segmentation found only 0 valid pixels",
+      "attempts_used": 0,
+      "final_place_xy_error_m": 0.17951334272905628
+    },
+    {
+      "label": "C_outer_upper_right",
+      "xy_m": [
+        0.405,
+        -0.11
+      ],
+      "trial": 1,
+      "run_id": "final-1786633413749",
+      "passed": false,
+      "controller_passed": false,
+      "camera_evidence_valid": true,
+      "perceived_xy_m": [
+        0.40820974667915627,
+        -0.10875615906347497
+      ],
+      "failure_reason": "rgbd_startup_failed:Sequential Cartesian IK failed: multi-start IK failed for pick: [{'seed_source': 'preceding_configuration', 'error': '6D DLS TCP IK failed for pick: position_error_m=0.0126, orientation_error_rad=0.0889, stable_deviation_deg=29.8'}, {'seed_source': 'configured_safe_home', 'error': '6D DLS TCP IK failed for pick: position_error_m=0.0115, orientation_error_rad=0.0971, stable_deviation_deg=34.7'}, {'seed_source': 'joint_limit_midpoint', 'error': '6D DLS TCP IK failed for pick: position_error_m=0.0315, orientation_error_rad=0.0807, stable_deviation_deg=93.3'}, {'seed_source': 'home_basin_-20_-20', 'error': '6D DLS TCP IK failed for pick: position_error_m=0.0162, orientation_error_rad=0.0721, stable_deviation_deg=35.9'}, {'seed_source': 'home_basin_-20_+0', 'error': '6D DLS TCP IK failed for pick: position_error_m=0.0102, orientation_error_rad=0.0982, stable_deviation_deg=36.7'}, {'seed_source': 'home_basin_-20_+20', 'error': '6D DLS TCP IK failed for pick: position_error_m=0.0066, orientation_error_rad=0.1446, stable_deviation_deg=37.1'}, {'seed_source': 'home_basin_+0_-20', 'error': '6D DLS TCP IK failed for pick: position_error_m=0.0207, orientation_error_rad=0.0761, stable_deviation_deg=33.1'}, {'seed_source': 'home_basin_+0_+20', 'error': '6D DLS TCP IK failed for pick: position_error_m=0.0088, orientation_error_rad=0.1269, stable_deviation_deg=36.4'}, {'seed_source': 'home_basin_+20_-20', 'error': '6D DLS TCP IK failed for pick: position_error_m=0.0223, orientation_error_rad=0.1022, stable_deviation_deg=32.0'}, {'seed_source': 'home_basin_+20_+0', 'error': '6D DLS TCP IK failed for pick: position_error_m=0.0169, orientation_error_rad=0.0914, stable_deviation_deg=34.9'}, {'seed_source': 'home_basin_+20_+20', 'error': '6D DLS TCP IK failed for pick: position_error_m=0.0128, orientation_error_rad=0.0886, stable_deviation_deg=37.0'}]",
+      "attempts_used": 0,
+      "final_place_xy_error_m": 0.06403106873447303
+    },
+    {
+      "label": "D_outer_upper_left",
+      "xy_m": [
+        0.29,
+        -0.165
+      ],
+      "trial": 1,
+      "run_id": "final-1786633440853",
+      "passed": false,
+      "controller_passed": false,
+      "camera_evidence_valid": true,
+      "perceived_xy_m": [
+        0.2823504630583966,
+        -0.1699502926448358
+      ],
+      "failure_reason": "rgbd_startup_failed:Sequential Cartesian IK failed: multi-start IK failed for pick: [{'seed_source': 'preceding_configuration', 'error': '6D DLS TCP IK failed for pick: position_error_m=0.0119, orientation_error_rad=0.0785, stable_deviation_deg=27.9'}, {'seed_source': 'configured_safe_home', 'error': '6D DLS TCP IK failed for pick: position_error_m=0.0161, orientation_error_rad=0.0496, stable_deviation_deg=23.5'}, {'seed_source': 'joint_limit_midpoint', 'error': '6D DLS TCP IK failed for pick: position_error_m=0.1637, orientation_error_rad=0.3300, stable_deviation_deg=73.1'}, {'seed_source': 'home_basin_-20_-20', 'error': '6D DLS TCP IK failed for pick: position_error_m=0.0213, orientation_error_rad=0.0436, stable_deviation_deg=23.5'}, {'seed_source': 'home_basin_-20_+0', 'error': '6D DLS TCP IK failed for pick: position_error_m=0.0128, orientation_error_rad=0.0587, stable_deviation_deg=23.5'}, {'seed_source': 'home_basin_-20_+20', 'error': '6D DLS TCP IK failed for pick: position_error_m=0.0085, orientation_error_rad=0.0965, stable_deviation_deg=23.5'}, {'seed_source': 'home_basin_+0_-20', 'error': '6D DLS TCP IK failed for pick: position_error_m=0.0240, orientation_error_rad=0.0426, stable_deviation_deg=23.5'}, {'seed_source': 'home_basin_+0_+20', 'error': '6D DLS TCP IK failed for pick: position_error_m=0.0122, orientation_error_rad=0.0867, stable_deviation_deg=23.4'}, {'seed_source': 'home_basin_+20_-20', 'error': '6D DLS TCP IK failed for pick: position_error_m=0.0268, orientation_error_rad=0.0474, stable_deviation_deg=24.5'}, {'seed_source': 'home_basin_+20_+0', 'error': '6D DLS TCP IK failed for pick: position_error_m=0.0239, orientation_error_rad=0.0424, stable_deviation_deg=26.1'}, {'seed_source': 'home_basin_+20_+20', 'error': '6D DLS TCP IK failed for pick: position_error_m=0.0187, orientation_error_rad=0.0423, stable_deviation_deg=25.1'}]",
+      "attempts_used": 0,
+      "final_place_xy_error_m": 0.129035362010849
+    }
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "complete": true,
+  "qualified": {
+    "upper_left_cell_a": true,
+    "upper_left_cell_b": false
+  },
+  "outcomes": [
+    {
+      "label": "upper_left_cell_a",
+      "xy_m": [
+        0.33,
+        -0.11
+      ],
+      "trial": 1,
+      "run_id": "final-1786654746024",
+      "passed": true,
+      "controller_passed": true,
+      "camera_evidence_valid": true,
+      "perceived_xy_m": [
+        0.32858015991324147,
+        -0.11381582557408282
+      ],
+      "failure_reason": null,
+      "attempts_used": 1,
+      "final_place_xy_error_m": 0.00660192149353412
+    },
+    {
+      "label": "upper_left_cell_a",
+      "xy_m": [
+        0.33,
+        -0.11
+      ],
+      "trial": 2,
+      "run_id": "final-1786654767744",
+      "passed": true,
+      "controller_passed": true,
+      "camera_evidence_valid": true,
+      "perceived_xy_m": [
+        0.3279776158680287,
+        -0.11350602797518307
+      ],
+      "failure_reason": null,
+      "attempts_used": 1,
+      "final_place_xy_error_m": 0.007090330304584343
+    },
+    {
+      "label": "upper_left_cell_a",
+      "xy_m": [
+        0.33,
+        -0.11
+      ],
+      "trial": 3,
+      "run_id": "final-1786654789473",
+      "passed": true,
+      "controller_passed": true,
+      "camera_evidence_valid": true,
+      "perceived_xy_m": [
+        0.32752327478934967,
+        -0.11381582557408282
+      ],
+      "failure_reason": null,
+      "attempts_used": 1,
+      "final_place_xy_error_m": 0.00828280213708864
+    },
+    {
+      "label": "upper_left_cell_b",
+      "xy_m": [
+        0.34,
+        -0.105
+      ],
+      "trial": 1,
+      "run_id": "final-1786654811797",
+      "passed": false,
+      "controller_passed": false,
+      "camera_evidence_valid": true,
+      "perceived_xy_m": [
+        0.33611010078452985,
+        -0.10534692923821334
+      ],
+      "failure_reason": "rgbd_startup_failed:Sequential Cartesian IK failed: multi-start IK failed for pick: [{'seed_source': 'preceding_configuration', 'error': '6D DLS TCP IK failed for pick: position_error_m=0.0139, orientation_error_rad=0.1198, stable_deviation_deg=25.9'}, {'seed_source': 'configured_safe_home', 'error': '6D DLS TCP IK failed for pick: position_error_m=0.0128, orientation_error_rad=0.1182, stable_deviation_deg=23.1'}, {'seed_source': 'joint_limit_midpoint', 'error': '6D DLS TCP IK failed for pick: position_error_m=0.0370, orientation_error_rad=0.0767, stable_deviation_deg=93.5'}, {'seed_source': 'home_basin_-20_-20', 'error': '6D DLS TCP IK failed for pick: position_error_m=0.0186, orientation_error_rad=0.0785, stable_deviation_deg=25.0'}, {'seed_source': 'home_basin_-20_+0', 'error': '6D DLS TCP IK failed for pick: position_error_m=0.0106, orientation_error_rad=0.1263, stable_deviation_deg=23.5'}, {'seed_source': 'home_basin_-20_+20', 'error': '6D DLS TCP IK failed for pick: position_error_m=0.0067, orientation_error_rad=0.1659, stable_deviation_deg=23.6'}, {'seed_source': 'home_basin_+0_-20', 'error': '6D DLS TCP IK failed for pick: position_error_m=0.0247, orientation_error_rad=0.0603, stable_deviation_deg=23.5'}, {'seed_source': 'home_basin_+0_+20', 'error': '6D DLS TCP IK failed for pick: position_error_m=0.0084, orientation_error_rad=0.1479, stable_deviation_deg=23.5'}, {'seed_source': 'home_basin_+20_-20', 'error': '6D DLS TCP IK failed for pick: position_error_m=0.0262, orientation_error_rad=0.0647, stable_deviation_deg=23.5'}, {'seed_source': 'home_basin_+20_+0', 'error': '6D DLS TCP IK failed for pick: position_error_m=0.0202, orientation_error_rad=0.1048, stable_deviation_deg=23.5'}, {'seed_source': 'home_basin_+20_+20', 'error': '6D DLS TCP IK failed for pick: position_error_m=0.0137, orientation_error_rad=0.1250, stable_deviation_deg=24.3'}]",
+      "attempts_used": 0,
+      "final_place_xy_error_m": 0.05147855191285867
+    }
+  ]
+}
