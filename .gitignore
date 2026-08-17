@@ -3,6 +3,7 @@ __pycache__/
 *.pyo
 initial_yumi/.runtime/
 initial_yumi/.python_deps/
+initial_yumi/isaac_yumi_bridge_status.json
 initial_yumi/_runtime_yumi_lula_right_arm_descriptor.yaml
 initial_yumi/_runtime_yumi_lula_right_arm_tcp.urdf
 initial_yumi/yumi_git_metadata_backup/
