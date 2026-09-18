@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="660" viewBox="0 0 1800 660">
+  <defs>
+    <style>
+      .box { fill:#F4F7F5; stroke:#046A38; stroke-width:4; }
+      .title { font:700 27px Arial, sans-serif; fill:#1E272E; text-anchor:middle; }
+      .subtitle { font:22px Arial, sans-serif; fill:#5B6770; text-anchor:middle; }
+      .detail { font:17px Arial, sans-serif; fill:#046A38; text-anchor:middle; }
+      .flow { fill:none; stroke:#86BC25; stroke-width:7; }
+      .loop { fill:none; stroke:#86BC25; stroke-width:6; }
+    </style>
+  </defs>
+  <rect width="1800" height="660" fill="#FFFFFF"/>
+
+  <rect class="box" x="120" y="135" width="330" height="210" rx="18"/>
+  <text class="title" x="285" y="187">Read q(t)</text>
+  <text class="subtitle" x="285" y="241">sample the trajectory</text>
+
+  <rect class="box" x="530" y="135" width="330" height="210" rx="18"/>
+  <text class="title" x="695" y="181">Send target angles</text>
+  <text class="subtitle" x="695" y="225">joint-position</text>
+  <text class="subtitle" x="695" y="252">commands</text>
+  <text class="detail" x="695" y="291">RobotCommand: 7 angles + gripper</text>
+  <text class="detail" x="695" y="319">Isaac adapter: write drive targets</text>
+
+  <rect class="box" x="940" y="135" width="330" height="210" rx="18"/>
+  <text class="title" x="1105" y="187">Simulate motion</text>
+  <text class="subtitle" x="1105" y="241">joint drives + physics</text>
+  <text class="detail" x="1105" y="291">PhysX + robot: forces, motion, contact</text>
+
+  <rect class="box" x="1350" y="135" width="330" height="210" rx="18"/>
+  <text class="title" x="1515" y="187">Read feedback</text>
+  <text class="subtitle" x="1515" y="241">joint and task state</text>
+
+  <path class="flow" d="M458 240 H520"/>
+  <path d="M520 240 L501 228 L501 252 Z" fill="#86BC25"/>
+  <path class="flow" d="M868 240 H930"/>
+  <path d="M930 240 L911 228 L911 252 Z" fill="#86BC25"/>
+  <path class="flow" d="M1278 240 H1340"/>
+  <path d="M1340 240 L1321 228 L1321 252 Z" fill="#86BC25"/>
+
+  <path class="loop" d="M1515 345 V490 H285 V367"/>
+  <path d="M285 345 L272 367 H298 Z" fill="#86BC25"/>
+</svg>

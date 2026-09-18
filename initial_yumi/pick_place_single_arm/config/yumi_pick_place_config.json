@@ -1,0 +1,131 @@
+{
+  "schema_version": 1,
+  "name": "workspace_robust_fixed_park",
+  "shared": {
+    "placement_target_xy_m": [0.43, 0.03],
+    "maximum_camera_association_distance_m": 0.014,
+    "camera_detection_roi_half_width_m": 0.06,
+    "dispatcher_workspace_tolerance_m": 0.015,
+    "dispatcher_boundary_clearance_m": 0.02,
+    "dispatcher_minimum_sample_separation_m": 0.15,
+    "cube": {
+      "size_m": 0.035,
+      "mass_kg": 0.04,
+      "color_rgb": [0.0, 0.22, 1.0],
+      "static_friction": 1.2,
+      "dynamic_friction": 1.0,
+      "contact_offset_m": 0.0005
+    },
+    "gripper": {
+      "open_m": 0.035,
+      "closed_m": 0.0,
+      "place_release_m": 0.022,
+      "stiffness": 18000.0,
+      "damping": 1800.0,
+      "maximum_force": 9000.0
+    },
+    "task_sequence": {
+      "settle_open_frames": 25,
+      "close_frames": 140,
+      "lift_frames": 110,
+      "transport_frames": 130,
+      "lower_frames": 95,
+      "place_hold_frames": 30,
+      "release_frames": 120,
+      "retreat_frames": 90,
+      "final_settle_frames": 90,
+      "control_period_s": 0.016666666666666666
+    },
+    "verification": {
+      "placement_tolerance_m": 0.015,
+      "maximum_pad_distance_m": 0.045,
+      "maximum_finger_imbalance_m": 0.038,
+      "minimum_lifted_cube_z_m": 0.05,
+      "near_target_recovery_radius_m": 0.055,
+      "close_check_fraction": 0.85,
+      "lift_check_fraction": 0.8
+    },
+    "ik": {
+      "tcp_local_offset_m": [0.0, 0.0, 0.1358562509],
+      "contact_settle_offset_m": -0.094,
+      "grasp_xy_correction_m": [0.0, 0.0],
+      "position_tolerance_m": 0.002,
+      "orientation_tolerance_rad": 0.18,
+      "pickup_fallback_tolerance_m": 0.008,
+      "other_fallback_tolerance_m": 0.006,
+      "maximum_stable_deviation_deg": null,
+      "maximum_iterations": 80,
+      "step_limit_rad": 0.045,
+      "damping": 0.035,
+      "orientation_weight_m_per_rad": 0.05,
+      "descent_step_m": 0.005
+    },
+    "safety": {
+      "gripper_limits_m": [-0.01, 0.04],
+      "maximum_joint_step_deg": 4.0,
+      "maximum_gripper_step_m": 0.002
+    },
+    "dynamics": {
+      "maximum_velocity_deg_s": [180.0, 180.0, 180.0, 180.0, 400.0, 400.0, 400.0],
+      "maximum_acceleration_deg_s2": [572.96, 572.96, 572.96, 572.96, 572.96, 572.96, 572.96],
+      "maximum_jerk_deg_s3": [57295.8, 57295.8, 57295.8, 57295.8, 57295.8, 57295.8, 57295.8]
+    },
+    "collision": {
+      "planner_transit_margin_m": 0.07,
+      "minimum_tcp_z_m": -0.085,
+      "samples_per_segment": 24,
+      "minimum_link_clearance_m": 0.002
+    },
+    "perception": {
+      "minimum_pixels": 5,
+      "stabilization_samples": 9,
+      "upper_field_stabilization_samples": 7
+    },
+    "camera": {
+      "near_clip_m": 0.01,
+      "far_clip_m": 10.0,
+      "maximum_startup_refreshes": 4,
+      "startup_refresh_frame": 120
+    },
+    "planning": {
+      "maximum_attempts": 3,
+      "maximum_execution_frames": 3000,
+      "adaptive_pick_tilt_angles_deg": [2.0, 4.0, 6.0],
+      "adaptive_pick_tilt_azimuths_deg": [0.0, 45.0, 67.5, 90.0, 135.0, 180.0, 225.0, 270.0, 315.0]
+    }
+  },
+  "arms": {
+    "right": {
+      "qualified_workspace_dataset": "images/workspace_exploration/data/right_arm_pickup_zone_exploration.json",
+      "camera_relative_position_m": [0.45, 0.0, 1.2],
+      "initial_cube_xy_m": [0.34, -0.185],
+      "fixed_park_deg": [89.45527292524095, -44.40157155873543, -127.11668277250403, 13.882120660690447, 221.740842831705, 45.3408386205926, -18.909687067088687],
+      "camera_xy_calibration_m": [0.0, 0.0],
+      "validated_anchor_pick_xy_m": [0.34, -0.185],
+      "approach_frames": 130,
+      "descend_frames": 140,
+      "minimum_vertical_clearance_m": 0.0984098659,
+      "tcp_place_xy_correction_m": [-0.0103111, 0.0108756],
+      "validated_place_above_seed_deg": [105.55227636960214, -25.091311311519707, -103.18595006125886, 25.918282972238178, 259.75306695731996, 54.17378681728569, -7.969892184256164],
+      "validated_place_seed_deg": [126.58289467866135, -63.395136077501725, -125.05180168314776, -13.118517477004131, 234.42014721701543, 52.51929797429555, -14.858116204173676],
+      "pick_gripper_base_rotation": [[0.04431025093950909, -0.9990115793772711, -0.0035307126487454776], [-0.9989916170757742, -0.04433440837686785, 0.007085848305170843], [-0.0072353765630073395, 0.0032131766218787172, -0.9999686619199568]],
+      "camera_upper_field_y_m": -0.14
+    },
+    "left": {
+      "qualified_workspace_dataset": "images/workspace_exploration/data/left_arm_pickup_zone_exploration.json",
+      "camera_relative_position_m": [0.45, 0.0, 1.2],
+      "initial_cube_xy_m": [0.34, 0.185],
+      "fixed_park_deg": [-68.99706700790593, -49.24476432685614, 100.44431816592603, 26.161198528468702, -241.1598174143343, 40.94432008951106, -49.01909989650137],
+      "camera_xy_calibration_m": [0.0, 0.0],
+      "validated_anchor_pick_xy_m": [0.34, 0.185],
+      "approach_frames": 70,
+      "descend_frames": 65,
+      "minimum_vertical_clearance_m": 0.0979604722,
+      "tcp_place_xy_correction_m": [0.0057312, -0.0018606],
+      "validated_place_above_seed_deg": [-84.68240002144465, -32.398989945418776, 84.86287174510507, 31.52971581270027, -254.0115323385641, 59.22248423338166, -65.18637379767861],
+      "validated_place_seed_deg": [-113.94150724494925, -64.50162218714638, 114.72725597786224, -7.199794961176146, -230.43379280393765, 53.60123914329066, -56.71897736017761],
+      "pick_gripper_base_rotation": [[-0.9659258262890683, 0.2588190451025206, 0.0], [0.2588190451025206, 0.9659258262890683, 0.0], [0.0, 0.0, -1.0]],
+      "camera_upper_field_y_m": 0.14
+    }
+  }
+}
