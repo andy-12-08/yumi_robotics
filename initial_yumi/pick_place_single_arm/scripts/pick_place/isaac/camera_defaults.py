@@ -14,7 +14,7 @@ CAMERA_MAX_STARTUP_FRAMES = 360
 # and cannot also define image-up.  World Y keeps the look-at basis
 # non-singular and gives the overhead camera an identity USD orientation.
 CAMERA_UP_AXIS = (0.0, 1.0, 0.0)
-CAMERA_ORIENTATION_WXYZ = None
+CAMERA_ORIENTATION_WXYZ = (1.0, 0.0, 0.0, 0.0)
 
 # One field calibration fitted and independently checked for both arms.
 RGBD_XY_CALIBRATION_M = (0.0, 0.0)

@@ -140,7 +140,7 @@ def _clear_application_module_cache():
     active_task = getattr(runtime, "production_task", None)
     if active_task is not None and not active_task.done():
         raise RuntimeError(
-            "Cannot reload the connector while a production cycle is running"
+            "Cannot reload the connector while a control cycle is running"
         )
     _release_known_application_resources(runtime)
     roots = ("pick_place",)

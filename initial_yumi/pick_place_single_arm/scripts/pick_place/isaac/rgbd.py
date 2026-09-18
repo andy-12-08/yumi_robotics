@@ -474,6 +474,8 @@ class ChromaticCubeRgbdPoseEstimator:
         intersections, cube_height_pixel_count = self._intersect_cube_center_plane(rows, columns)
         intersections = self._filter_workspace(self._calibrate_world_xy(intersections))
         position = np.median(intersections, axis=0)
+        xy_bounds = np.quantile(intersections[:, :2], [0.02, 0.98], axis=0)
+        position[:2] = (xy_bounds[0] + xy_bounds[1]) * 0.5
         position, raw_xy, residual_applied, support_distance = self._apply_spatial_residual(position)
         self._record_diagnostics(
             mask, cube_height_pixel_count, intersections, position, raw_xy,

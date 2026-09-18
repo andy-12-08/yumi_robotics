@@ -4,7 +4,7 @@
   "shared": {
     "placement_target_xy_m": [0.43, 0.03],
     "maximum_camera_association_distance_m": 0.014,
-    "camera_detection_roi_half_width_m": 0.06,
+    "camera_detection_roi_half_width_m": 0.022,
     "dispatcher_workspace_tolerance_m": 0.015,
     "dispatcher_boundary_clearance_m": 0.02,
     "dispatcher_minimum_sample_separation_m": 0.15,
@@ -74,7 +74,7 @@
       "planner_transit_margin_m": 0.07,
       "minimum_tcp_z_m": -0.085,
       "samples_per_segment": 24,
-      "minimum_link_clearance_m": 0.002
+      "minimum_link_clearance_m": 0.001
     },
     "perception": {
       "minimum_pixels": 5,
@@ -97,7 +97,7 @@
   "arms": {
     "right": {
       "qualified_workspace_dataset": "images/workspace_exploration/data/right_arm_pickup_zone_exploration.json",
-      "camera_relative_position_m": [0.45, 0.0, 1.2],
+      "camera_relative_position_m": [0.0, 0.0, 0.08],
       "initial_cube_xy_m": [0.34, -0.185],
       "fixed_park_deg": [89.45527292524095, -44.40157155873543, -127.11668277250403, 13.882120660690447, 221.740842831705, 45.3408386205926, -18.909687067088687],
       "camera_xy_calibration_m": [0.0, 0.0],
@@ -113,7 +113,7 @@
     },
     "left": {
       "qualified_workspace_dataset": "images/workspace_exploration/data/left_arm_pickup_zone_exploration.json",
-      "camera_relative_position_m": [0.45, 0.0, 1.2],
+      "camera_relative_position_m": [0.0, 0.0, 0.08],
       "initial_cube_xy_m": [0.34, 0.185],
       "fixed_park_deg": [-68.99706700790593, -49.24476432685614, 100.44431816592603, 26.161198528468702, -241.1598174143343, 40.94432008951106, -49.01909989650137],
       "camera_xy_calibration_m": [0.0, 0.0],
