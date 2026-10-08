@@ -1,0 +1,507 @@
+{
+  "home": [
+    {
+      "sphere": "gripper_l_base:4",
+      "center_m": [
+        0.013857022936488064,
+        0.2456506265476311,
+        0.3110799483933981
+      ],
+      "radius_m": 0.025,
+      "minimum_clearance_m": 0.0968781227531241,
+      "table_box": 3
+    },
+    {
+      "sphere": "gripper_l_base:3",
+      "center_m": [
+        -0.007755346718080924,
+        0.25809548205319827,
+        0.3093389574802052
+      ],
+      "radius_m": 0.028,
+      "minimum_clearance_m": 0.10187264109937519,
+      "table_box": 3
+    },
+    {
+      "sphere": "gripper_l_base:2",
+      "center_m": [
+        -0.033690190303563725,
+        0.2730293086598789,
+        0.30724976838437373
+      ],
+      "radius_m": 0.03,
+      "minimum_clearance_m": 0.11318133298678898,
+      "table_box": 3
+    },
+    {
+      "sphere": "gripper_l_base:1",
+      "center_m": [
+        -0.059625033889046504,
+        0.2879631352665595,
+        0.3051605792885423
+      ],
+      "radius_m": 0.03,
+      "minimum_clearance_m": 0.12959393322208793,
+      "table_box": 3
+    },
+    {
+      "sphere": "gripper_l_base:0",
+      "center_m": [
+        -0.0855598774745293,
+        0.3028969618732401,
+        0.3030713901927108
+      ],
+      "radius_m": 0.03,
+      "minimum_clearance_m": 0.148269285244981,
+      "table_box": 3
+    },
+    {
+      "sphere": "yumi_link_7_l:0",
+      "center_m": [
+        -0.08728886704689481,
+        0.30389255031368556,
+        0.3029321109196554
+      ],
+      "radius_m": 0.025,
+      "minimum_clearance_m": 0.1545782364045128,
+      "table_box": 3
+    },
+    {
+      "sphere": "yumi_link_5_l:0",
+      "center_m": [
+        -0.18940241125055246,
+        0.32444870238019125,
+        0.37776148420026756
+      ],
+      "radius_m": 0.03,
+      "minimum_clearance_m": 0.19451143935585888,
+      "table_box": 4
+    },
+    {
+      "sphere": "yumi_link_3_l:0",
+      "center_m": [
+        -0.2368544721732753,
+        0.24359349513905862,
+        0.608879744786135
+      ],
+      "radius_m": 0.035,
+      "minimum_clearance_m": 0.4290069292905474,
+      "table_box": 4
+    },
+    {
+      "sphere": "yumi_link_1_l:0",
+      "center_m": [
+        -0.1266742850318037,
+        0.06908379808564828,
+        0.6357496919930672
+      ],
+      "radius_m": 0.035,
+      "minimum_clearance_m": 0.44061540627789597,
+      "table_box": 3
+    }
+  ],
+  "home_clear": [
+    {
+      "sphere": "gripper_l_base:4",
+      "center_m": [
+        0.014490354395531396,
+        0.24629683360759624,
+        0.31152725699026773
+      ],
+      "radius_m": 0.025,
+      "minimum_clearance_m": 0.09706202806077333,
+      "table_box": 3
+    },
+    {
+      "sphere": "gripper_l_base:3",
+      "center_m": [
+        -0.007028681042510462,
+        0.2589131083781769,
+        0.3098657141140498
+      ],
+      "radius_m": 0.028,
+      "minimum_clearance_m": 0.10195822361938134,
+      "table_box": 3
+    },
+    {
+      "sphere": "gripper_l_base:2",
+      "center_m": [
+        -0.03285152356816068,
+        0.2740526381028736,
+        0.30787186266258826
+      ],
+      "radius_m": 0.03,
+      "minimum_clearance_m": 0.11312506095550351,
+      "table_box": 3
+    },
+    {
+      "sphere": "gripper_l_base:1",
+      "center_m": [
+        -0.05867436609381091,
+        0.28919216782757035,
+        0.30587801121112673
+      ],
+      "radius_m": 0.03,
+      "minimum_clearance_m": 0.1293846265195935,
+      "table_box": 3
+    },
+    {
+      "sphere": "gripper_l_base:0",
+      "center_m": [
+        -0.08449720861946113,
+        0.3043316975522671,
+        0.3038841597596652
+      ],
+      "radius_m": 0.03,
+      "minimum_clearance_m": 0.14790491894914348,
+      "table_box": 3
+    },
+    {
+      "sphere": "yumi_link_7_l:0",
+      "center_m": [
+        -0.08621873145450445,
+        0.3053409995339136,
+        0.30375123632956785
+      ],
+      "radius_m": 0.025,
+      "minimum_clearance_m": 0.15420358257590028,
+      "table_box": 3
+    },
+    {
+      "sphere": "yumi_link_5_l:0",
+      "center_m": [
+        -0.18807199330146868,
+        0.3263751907584159,
+        0.37880216739539585
+      ],
+      "radius_m": 0.03,
+      "minimum_clearance_m": 0.1942097812260233,
+      "table_box": 4
+    },
+    {
+      "sphere": "yumi_link_3_l:0",
+      "center_m": [
+        -0.23583028353390645,
+        0.24495755737658895,
+        0.6096597591887649
+      ],
+      "radius_m": 0.035,
+      "minimum_clearance_m": 0.4290686885423356,
+      "table_box": 4
+    },
+    {
+      "sphere": "yumi_link_1_l:0",
+      "center_m": [
+        -0.1266742850318037,
+        0.06908379808564828,
+        0.6357496919930672
+      ],
+      "radius_m": 0.035,
+      "minimum_clearance_m": 0.44061540627789597,
+      "table_box": 3
+    }
+  ],
+  "approach_clear": [
+    {
+      "sphere": "gripper_l_base:1",
+      "center_m": [
+        0.03154774631713029,
+        0.033792363318113035,
+        0.2918448131646174
+      ],
+      "radius_m": 0.03,
+      "minimum_clearance_m": 0.06789988770590265,
+      "table_box": 3
+    },
+    {
+      "sphere": "gripper_l_base:2",
+      "center_m": [
+        0.060380132406423426,
+        0.03518280201752216,
+        0.3000155042382734
+      ],
+      "radius_m": 0.03,
+      "minimum_clearance_m": 0.07197594196135004,
+      "table_box": 3
+    },
+    {
+      "sphere": "gripper_l_base:0",
+      "center_m": [
+        0.0027153602278371484,
+        0.032401924618703906,
+        0.2836741220909615
+      ],
+      "radius_m": 0.03,
+      "minimum_clearance_m": 0.07253490013855496,
+      "table_box": 3
+    },
+    {
+      "sphere": "yumi_link_7_l:0",
+      "center_m": [
+        0.0007932011552176169,
+        0.03230922870540997,
+        0.28312940935271774
+      ],
+      "radius_m": 0.025,
+      "minimum_clearance_m": 0.07813795827734471,
+      "table_box": 3
+    },
+    {
+      "sphere": "gripper_l_base:3",
+      "center_m": [
+        0.08921251849571656,
+        0.03657324071693129,
+        0.30818619531192937
+      ],
+      "radius_m": 0.028,
+      "minimum_clearance_m": 0.08214663303500602,
+      "table_box": 3
+    },
+    {
+      "sphere": "gripper_l_base:4",
+      "center_m": [
+        0.11323950690346085,
+        0.03773193963310557,
+        0.314995104539976
+      ],
+      "radius_m": 0.025,
+      "minimum_clearance_m": 0.09195554226305264,
+      "table_box": 3
+    },
+    {
+      "sphere": "yumi_link_5_l:0",
+      "center_m": [
+        -0.05488812969265798,
+        0.1192682351080215,
+        0.31894876086047413
+      ],
+      "radius_m": 0.03,
+      "minimum_clearance_m": 0.13597565457158267,
+      "table_box": 3
+    },
+    {
+      "sphere": "yumi_link_3_l:0",
+      "center_m": [
+        -8.56569724493085e-05,
+        0.2498448617075376,
+        0.5137335167100527
+      ],
+      "radius_m": 0.035,
+      "minimum_clearance_m": 0.28630868438269796,
+      "table_box": 3
+    },
+    {
+      "sphere": "yumi_link_1_l:0",
+      "center_m": [
+        -0.1266742850318037,
+        0.0690837980856483,
+        0.6357496919930672
+      ],
+      "radius_m": 0.035,
+      "minimum_clearance_m": 0.44061540627789597,
+      "table_box": 3
+    }
+  ],
+  "pregrasp": [
+    {
+      "sphere": "gripper_l_base:2",
+      "center_m": [
+        0.06466258754081669,
+        -0.023830891061262037,
+        0.2939552375582794
+      ],
+      "radius_m": 0.03,
+      "minimum_clearance_m": 0.06591567528135606,
+      "table_box": 3
+    },
+    {
+      "sphere": "gripper_l_base:1",
+      "center_m": [
+        0.03475892938982944,
+        -0.025711233998071605,
+        0.29246006545150227
+      ],
+      "radius_m": 0.03,
+      "minimum_clearance_m": 0.06763729966734877,
+      "table_box": 3
+    },
+    {
+      "sphere": "gripper_l_base:3",
+      "center_m": [
+        0.09456624569180393,
+        -0.02195054812445247,
+        0.29545040966505653
+      ],
+      "radius_m": 0.028,
+      "minimum_clearance_m": 0.06941084738813319,
+      "table_box": 3
+    },
+    {
+      "sphere": "gripper_l_base:4",
+      "center_m": [
+        0.11948596081762664,
+        -0.020383595677111163,
+        0.2966963864207041
+      ],
+      "radius_m": 0.025,
+      "minimum_clearance_m": 0.07365682414378077,
+      "table_box": 3
+    },
+    {
+      "sphere": "gripper_l_base:0",
+      "center_m": [
+        0.004855271238842201,
+        -0.02759157693488117,
+        0.29096489334472514
+      ],
+      "radius_m": 0.03,
+      "minimum_clearance_m": 0.07764632958489424,
+      "table_box": 3
+    },
+    {
+      "sphere": "yumi_link_7_l:0",
+      "center_m": [
+        0.0028616940287763647,
+        -0.027716933130668475,
+        0.29086521520427333
+      ],
+      "radius_m": 0.025,
+      "minimum_clearance_m": 0.08356765556474738,
+      "table_box": 3
+    },
+    {
+      "sphere": "yumi_link_5_l:0",
+      "center_m": [
+        -0.021191631849704403,
+        0.05039322451139716,
+        0.342106409349404
+      ],
+      "radius_m": 0.03,
+      "minimum_clearance_m": 0.13499029314296213,
+      "table_box": 3
+    },
+    {
+      "sphere": "yumi_link_3_l:0",
+      "center_m": [
+        0.08700615932488512,
+        0.16856836765114003,
+        0.5155832852792898
+      ],
+      "radius_m": 0.035,
+      "minimum_clearance_m": 0.2825437230023664,
+      "table_box": 3
+    },
+    {
+      "sphere": "yumi_link_1_l:0",
+      "center_m": [
+        -0.1266742850318037,
+        0.0690837980856483,
+        0.6357496919930672
+      ],
+      "radius_m": 0.035,
+      "minimum_clearance_m": 0.44061540627789597,
+      "table_box": 3
+    }
+  ],
+  "grasp": [
+    {
+      "sphere": "gripper_l_base:0",
+      "center_m": [
+        0.05515167314377909,
+        -0.028225928537726458,
+        0.29184850741203144
+      ],
+      "radius_m": 0.03,
+      "minimum_clearance_m": 0.06393027458682413,
+      "table_box": 3
+    },
+    {
+      "sphere": "gripper_l_base:1",
+      "center_m": [
+        0.08493688431976049,
+        -0.025194298506143055,
+        0.29375911322009196
+      ],
+      "radius_m": 0.03,
+      "minimum_clearance_m": 0.06571955094316861,
+      "table_box": 3
+    },
+    {
+      "sphere": "gripper_l_base:2",
+      "center_m": [
+        0.11472209549574187,
+        -0.02216266847455965,
+        0.29566971902815253
+      ],
+      "radius_m": 0.03,
+      "minimum_clearance_m": 0.06763015675122919,
+      "table_box": 3
+    },
+    {
+      "sphere": "yumi_link_7_l:0",
+      "center_m": [
+        0.05316599239871367,
+        -0.02842803720649868,
+        0.2917211336914941
+      ],
+      "radius_m": 0.025,
+      "minimum_clearance_m": 0.06892280387548219,
+      "table_box": 3
+    },
+    {
+      "sphere": "gripper_l_base:3",
+      "center_m": [
+        0.14450730667172326,
+        -0.019131038442976242,
+        0.29758032483621305
+      ],
+      "radius_m": 0.028,
+      "minimum_clearance_m": 0.0715407625592897,
+      "table_box": 3
+    },
+    {
+      "sphere": "gripper_l_base:4",
+      "center_m": [
+        0.1693283159850411,
+        -0.016604680083323407,
+        0.2991724963429302
+      ],
+      "radius_m": 0.025,
+      "minimum_clearance_m": 0.07613293406600685,
+      "table_box": 3
+    },
+    {
+      "sphere": "yumi_link_5_l:0",
+      "center_m": [
+        0.02053406607798068,
+        0.04526862980687575,
+        0.349885422412764
+      ],
+      "radius_m": 0.03,
+      "minimum_clearance_m": 0.12679612117177788,
+      "table_box": 3
+    },
+    {
+      "sphere": "yumi_link_3_l:0",
+      "center_m": [
+        0.09991808594489084,
+        0.16901783661192116,
+        0.5352077653345507
+      ],
+      "radius_m": 0.035,
+      "minimum_clearance_m": 0.30216820305762737,
+      "table_box": 3
+    },
+    {
+      "sphere": "yumi_link_1_l:0",
+      "center_m": [
+        -0.1266742850318037,
+        0.0690837980856483,
+        0.6357496919930672
+      ],
+      "radius_m": 0.035,
+      "minimum_clearance_m": 0.44061540627789597,
+      "table_box": 3
+    }
+  ]
+}

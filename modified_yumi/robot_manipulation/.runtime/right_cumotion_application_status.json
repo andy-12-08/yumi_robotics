@@ -1,0 +1,9 @@
+{
+  "accepted": false,
+  "state": "failed",
+  "started_at_unix_s": 1790463856.5309837,
+  "elapsed_s": 0.27632927894592285,
+  "error": "RuntimeError('cuMotion found no path for home_to_approach_clear')",
+  "result": "C:\\Users\\okafo\\OneDrive\\Documents\\projects\\robotics\\isaac_sim\\yumi\\modified_yumi\\robot_manipulation\\.runtime\\right_reference_rim_lift_result.json",
+  "result_reason": "tracking_error_10.03deg"
+}

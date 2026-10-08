@@ -1,7 +1,7 @@
 """Factories for calibrated chromatic RGB-D object perception."""
 
 from pathlib import Path
-from typing import Any
+from typing import Any, Protocol
 
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -10,6 +10,7 @@ from pick_place.isaac.usd_perception import CalibratedPerception
 from pick_place.isaac.rgbd import (
     ChromaticCubeEstimatorConfig, ChromaticCubeRgbdPoseEstimator, IsaacCameraFrameSource,
 )
+from pick_place.isaac.service_adapters import RgbdPerceptionProviderAdapter
 
 
 class PerceptionConfig(BaseModel):
@@ -18,6 +19,7 @@ class PerceptionConfig(BaseModel):
     model_config = ConfigDict(frozen=True, extra="forbid", arbitrary_types_allowed=True)
 
     target_rgb: tuple[float, float, float]
+    object_size_m: float = Field(gt=0.0)
     minimum_pixels: int = Field(gt=0)
     minimum_color_similarity: float
     minimum_saturation: float
@@ -63,39 +65,60 @@ class PerceptionAdapter:
         return self.perception.observe(object_id)
 
 
-class PerceptionFactory:
-    """Build calibrated RGB-D perception around an initialized camera."""
+class ObjectPerceptionStrategy(Protocol):
+    """Construct an estimator for one object-specific visual signature."""
 
-    def __init__(self, config: PerceptionConfig) -> None:
-        """Initialize the factory with immutable calibrated settings.
+    def create_estimator(
+        self,
+        camera: Any,
+        expected_xy_m: tuple[float, float],
+        diagnostics_path: Path | None,
+    ) -> Any:
+        """Create an estimator centered on the expected object position.
 
         Args:
-            config: Validated segmentation, stabilization, and calibration data.
+            camera: Initialized sensor implementation.
+            expected_xy_m: Expected world-frame object XY position.
+            diagnostics_path: Optional path for estimator evidence.
+
+        Returns:
+            Object-specific estimator consumed by the RGB-D pipeline.
+        """
+        ...
+
+
+class ChromaticBoxPerceptionStrategy:
+    """Build calibrated color/depth estimators for box-shaped objects."""
+
+    def __init__(self, config: PerceptionConfig) -> None:
+        """Store immutable color, geometry, and calibration settings.
+
+        Args:
+            config: Validated RGB-D estimator configuration.
         """
         self.config = config
 
-    def create(
+    def create_estimator(
         self,
         camera: Any,
-        calibration: Any,
         expected_xy_m: tuple[float, float],
-        diagnostics_path: Path | None = None,
+        diagnostics_path: Path | None,
     ) -> Any:
-        """Create a calibrated perception pipeline.
+        """Create an estimator for the configured colored box.
 
         Args:
-            camera: Initialized Isaac camera.
-            calibration: World-to-robot rigid transform.
-            expected_xy_m: Expected object XY in metres.
-            diagnostics_path: Optional run-specific estimator evidence path.
+            camera: Initialized Isaac RGB-D camera.
+            expected_xy_m: Expected world-frame object XY position.
+            diagnostics_path: Optional path for estimator evidence.
 
         Returns:
-            Calibrated RGB-D perception pipeline.
+            Configured color/depth pose estimator.
         """
         half_width = self.config.detection_roi_half_width_m
         estimator = ChromaticCubeRgbdPoseEstimator(
             camera,
             ChromaticCubeEstimatorConfig(
+                cube_size_m=self.config.object_size_m,
                 minimum_pixels=self.config.minimum_pixels,
                 xy_calibration_m=self.config.xy_calibration_m,
                 target_rgb=self.config.target_rgb,
@@ -118,6 +141,47 @@ class PerceptionFactory:
         estimator.diagnostics_path = diagnostics_path
         if diagnostics_path is not None:
             estimator.failure_capture_path = diagnostics_path.with_suffix(".png")
+        return estimator
+
+
+class PerceptionFactory:
+    """Build calibrated RGB-D perception around an initialized camera."""
+
+    def __init__(
+        self,
+        config: PerceptionConfig,
+        strategy: ObjectPerceptionStrategy | None = None,
+    ) -> None:
+        """Initialize the factory with immutable calibrated settings.
+
+        Args:
+            config: Validated segmentation, stabilization, and calibration data.
+            strategy: Object-specific estimator construction strategy.
+        """
+        self.config = config
+        self.strategy = strategy or ChromaticBoxPerceptionStrategy(config)
+
+    def create(
+        self,
+        camera: Any,
+        calibration: Any,
+        expected_xy_m: tuple[float, float],
+        diagnostics_path: Path | None = None,
+    ) -> Any:
+        """Create a calibrated perception pipeline.
+
+        Args:
+            camera: Initialized Isaac camera.
+            calibration: World-to-robot rigid transform.
+            expected_xy_m: Expected object XY in metres.
+            diagnostics_path: Optional run-specific estimator evidence path.
+
+        Returns:
+            Calibrated RGB-D perception pipeline.
+        """
+        estimator = self.strategy.create_estimator(
+            camera, expected_xy_m, diagnostics_path
+        )
         sensor = RgbdCameraPerception(
             IsaacCameraFrameSource(camera, frame_id="world"),
             estimator,
@@ -129,7 +193,10 @@ class PerceptionFactory:
                 maximum_batch_shift_m=self.config.maximum_batch_shift_m,
             ),
         )
-        return CalibratedPerception(PerceptionAdapter(sensor), calibration=calibration)
+        calibrated = CalibratedPerception(
+            PerceptionAdapter(sensor), calibration=calibration
+        )
+        return RgbdPerceptionProviderAdapter(calibrated)
 
     def retarget(self, perception: Any, expected_xy_m: tuple[float, float]) -> None:
         """Clear temporal evidence and retarget detection around an expected XY.

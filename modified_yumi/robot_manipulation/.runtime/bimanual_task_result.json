@@ -1,0 +1,136 @@
+{
+  "passed": false,
+  "reason": "pregrasp_alignment_rejected: finger_midpoint_m=(0.07020988743436754, -0.03721482109967312, 0.24031127203823083)",
+  "phase": "pregrasp",
+  "initial_object_position_m": [
+    0.1806639616,
+    -0.0279729686,
+    0.2849387942
+  ],
+  "final_object_position_m": [
+    0.1806761937067608,
+    -0.027993747985006968,
+    0.28494210640571743
+  ],
+  "maximum_object_height_m": 0.28494210640571743,
+  "measured_lift_m": 3.3122057174206354e-06,
+  "destination_xy_error_m": 0.28740765317210004,
+  "destination_3d_error_m": 0.344014601771787,
+  "destination_bin_path": "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__Binv53_f6x5",
+  "destination_bin_bounds_m": {
+    "minimum": [
+      0.15970295169496185,
+      -0.48679516753277974,
+      0.19503956227692126
+    ],
+    "maximum": [
+      0.5667049556983764,
+      -0.16124552434691314,
+      0.34743956227692124
+    ]
+  },
+  "landed_in_destination_bin": false,
+  "fixture_support_stability": {
+    "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__deloittesolderingCellraspberryPihousingHolder1_ka1MY0lL": {
+      "rigid_body_enabled": false,
+      "stationary_mode": "static_visual_noncolliding",
+      "collision_enabled_at_finish": true,
+      "maximum_bound_corner_drift_m": 0.0
+    },
+    "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__PI_LID_V4_31_qN": {
+      "rigid_body_enabled": false,
+      "stationary_mode": "static_visual_noncolliding",
+      "collision_enabled_at_finish": true,
+      "maximum_bound_corner_drift_m": 0.0
+    },
+    "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__deloitteproductionLineraspberryPihousingPlate1_ka1NZ0lL": {
+      "rigid_body_enabled": false,
+      "stationary_mode": "static_visual_noncolliding",
+      "collision_enabled_at_finish": true,
+      "maximum_bound_corner_drift_m": 0.0
+    }
+  },
+  "close_finger_distances_m": null,
+  "close_finger_centers_m": null,
+  "close_joint_tracking_error_deg": null,
+  "close_contact_evidence": null,
+  "left_gripper_hold_targets_m": null,
+  "left_gripper_initial_hold_targets_m": null,
+  "contact_recovery_adjustments_m": {
+    "joint": 0.0,
+    "joint_m": 0.0
+  },
+  "contact_recovery_policy": {
+    "step_m": 0.0001,
+    "maximum_m": 0.002,
+    "loss_timeout_frames": 120
+  },
+  "carry_gripper_force_n": 30.0,
+  "left_contact_pose_deg": null,
+  "post_grasp_replan": null,
+  "physical_finger_contacts": {
+    "l_l": false,
+    "l_r": false,
+    "r_l": false,
+    "r_r": false
+  },
+  "physical_contact_evidence": {},
+  "finger_contact_diagnostics": {},
+  "left_arm_obstructions": {},
+  "all_contact_pairs": {},
+  "contact_callback_count": 0,
+  "verified_physical_grasp": false,
+  "phase_samples": [
+    {
+      "phase": "pregrasp",
+      "object_position_m": [
+        0.1806761937067608,
+        -0.027993747985006968,
+        0.28494210640571743
+      ],
+      "joint_tracking_error_deg": {
+        "l": [
+          2.0790689001759546,
+          -1.6123674185316048,
+          -1.4699723041536572,
+          -0.39922241485147225,
+          3.351604555949052,
+          -1.4312406615239297,
+          -0.024201346249135725
+        ],
+        "r": [
+          0.01480865478515625,
+          1.52587890625e-05,
+          -0.01154327392578125,
+          -0.004515680484473705,
+          5.0926159019581974e-05,
+          -0.00038909912109375,
+          -0.000518798828125
+        ]
+      },
+      "left_finger_centers_m": {
+        "l": [
+          0.07198274314033791,
+          -0.037397864965865994,
+          0.2583454933223349
+        ],
+        "r": [
+          0.06843703172839716,
+          -0.037031777233480244,
+          0.22227705075412674
+        ]
+      },
+      "left_finger_object_distance_m": {
+        "l": 0.003642379563184611,
+        "r": 0.01528638564956648
+      }
+    }
+  ],
+  "carry_assist": true,
+  "grasp_constraint": false,
+  "fixture_release": {
+    "held_until_opposing_contact": true,
+    "released": false,
+    "pre_settled_dynamic": true
+  }
+}

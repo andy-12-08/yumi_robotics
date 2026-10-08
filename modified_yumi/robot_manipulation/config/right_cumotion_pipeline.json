@@ -1,0 +1,54 @@
+{
+  "arm_suffix": "r",
+  "tool_frame": "gripper_r_tcp",
+  "asset_source": "initial_yumi/pick_place_single_arm/.runtime/cumotion_yumi_right_arm",
+  "attempts_per_segment": 2,
+  "max_graph_iterations": 750,
+  "control_period_s": 0.0166666667,
+  "maximum_velocity_rad_s": 0.55,
+  "maximum_acceleration_rad_s2": 1.2,
+  "obstacle_safety_margin_m": 0.003,
+  "right_arm_safety_margin_m": 0.010,
+  "include_obstacle_groups": ["fixture", "housing", "bin", "table", "robot_body", "left_arm"],
+  "bin_floor_path": "/World/right_bin_physical_floor",
+  "bin_collision": {
+    "center_xy_m": [0.3632039537, -0.3240203459],
+    "inner_size_xy_m": [0.30, 0.22],
+    "floor_center_z_m": 0.215,
+    "floor_thickness_m": 0.010,
+    "wall_height_m": 0.120,
+    "wall_thickness_m": 0.008
+  },
+  "loaded_chip_spheres": [
+    {"center": [0.00345, 0.00223, -0.04110], "radius": 0.018},
+    {"center": [0.00429, 0.00261, -0.05357], "radius": 0.018}
+  ],
+  "fixed_poses_deg": {
+    "home": [30.0, -143.5, -90.0, 0.0, 0.0, 75.0, 90.0],
+    "home_clear": [30.0, -143.0, -90.0, 0.0, 0.0, 75.0, 90.0],
+    "approach_clear": [56.0098165616, -143.4999999999, -122.8158249526, 20.6586642402, 17.3205014624, 44.4851318639, -60.7410417092],
+    "pregrasp": [54.3354563104, -142.9795895651, -124.5328030385, 20.4666739972, 17.2829590116, 45.8105103220, -60.6816582846],
+    "grasp": [100.2370769847, -133.3817469689, -89.3149059438, 12.7824712434, 59.2179307342, 32.0175457281, -90.5246630206],
+    "lift": [116.8233864647, -54.2134374833, -136.2550291731, 40.1552234061, 123.0671439986, 99.5655360733, -94.7044279614],
+    "transport_clear": [105.4833886266, -45.0029181151, -110.3712293705, 64.1024033065, 134.9064889308, 98.3386165486, -109.4243909912],
+    "carry": [69.4260109601, -47.7314578471, -59.8183641144, 13.5466918248, 123.9049822135, 30.2245556449, -60.2272863916],
+    "bin_clear": [75.3813231945, -54.0572019109, -37.4191253848, 19.8526774723, 176.1901127827, 24.9169259143, -118.9640308126],
+    "lowered_drop": [95.3244564323, -68.0985310518, -79.7002806744, -8.5724149205, 90.6382701087, 32.8622799960, -50.4253028569]
+  },
+  "phases": [
+    {"name": "leave_joint_limit", "start": "home", "goal": "home_clear", "mode": "empty", "planner": "constrained"},
+    {"name": "home_to_approach_clear", "start": "home_clear", "goal": "pregrasp", "mode": "empty", "planner": "cumotion"},
+    {"name": "contact_ingress", "start": "pregrasp", "goal": "grasp", "mode": "contact", "planner": "constrained"},
+    {"name": "vertical_extract", "start": "grasp", "goal": "lift", "mode": "loaded", "planner": "constrained"},
+    {"name": "payload_clearance_lift", "start": "lift", "goal": "transport_clear", "mode": "loaded", "planner": "cumotion"},
+    {"name": "loaded_transport", "start": "transport_clear", "goal": "carry", "mode": "loaded", "planner": "cumotion"},
+    {"name": "lower_into_bin", "start": "carry", "goal": "lowered_drop", "mode": "loaded", "planner": "cumotion"},
+    {"name": "empty_retract", "start": "lowered_drop", "goal": "carry", "mode": "empty", "planner": "cumotion"},
+    {"name": "return_transport_corridor", "start": "carry", "goal": "transport_clear", "mode": "empty", "planner": "cumotion"},
+    {"name": "return_source_clearance", "start": "transport_clear", "goal": "lift", "mode": "empty", "planner": "cumotion"},
+    {"name": "return_extract_reverse", "start": "lift", "goal": "grasp", "mode": "empty", "planner": "constrained"},
+    {"name": "return_ingress_reverse", "start": "grasp", "goal": "pregrasp", "mode": "empty", "planner": "constrained"},
+    {"name": "return_home_clear", "start": "pregrasp", "goal": "home_clear", "mode": "empty", "planner": "cumotion"},
+    {"name": "restore_fixed_home", "start": "home_clear", "goal": "home", "mode": "empty", "planner": "constrained"}
+  ]
+}

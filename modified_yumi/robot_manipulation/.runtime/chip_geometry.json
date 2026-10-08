@@ -1,0 +1,23 @@
+[
+  {
+    "path": "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__PI_HOUSING_05_26_211_xc0/Body1/Mesh",
+    "type": "Mesh",
+    "visible": true,
+    "collision_enabled": true,
+    "origin_m": [
+      0.12460245559396337,
+      -0.007424913101758017,
+      0.3119995844856882
+    ],
+    "bounds_min_m": [
+      0.10435373809567419,
+      -0.10920793062893536,
+      0.25626404569798966
+    ],
+    "bounds_max_m": [
+      0.256974185104326,
+      0.05326199342893534,
+      0.3136135427020105
+    ]
+  }
+]

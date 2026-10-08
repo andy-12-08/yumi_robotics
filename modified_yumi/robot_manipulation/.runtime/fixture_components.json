@@ -1,0 +1,122 @@
+[
+  {
+    "path": "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__deloittesolderingCellraspberryPihousingHolder1_ka1MY0lL",
+    "type": "Xform",
+    "center_m": [
+      0.1484618037348996,
+      -0.04623375768815275,
+      0.2832659542393867
+    ],
+    "size_m": [
+      0.20843068989413346,
+      0.23445903041934352,
+      0.07574761823108328
+    ],
+    "rigid_body": false,
+    "collisions": [
+      {
+        "path": "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__deloittesolderingCellraspberryPihousingHolder1_ka1MY0lL/tn__E12M010MDM1_rGu4/tn__E12M010MDM_BODY1_zNX7/Body1/Mesh",
+        "enabled": true
+      },
+      {
+        "path": "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__deloittesolderingCellraspberryPihousingHolder1_ka1MY0lL/tn__E12M010MDM1_rGu4/tn__E12M010MDM_ENDPLATE1_tTw8/Body1/Mesh",
+        "enabled": true
+      },
+      {
+        "path": "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__deloittesolderingCellraspberryPihousingHolder1_ka1MY0lL/tn__E12M010MDM1_rGu4/tn__E12M010MDM_ENDPLATE1_tTw8/Body2/Mesh",
+        "enabled": true
+      },
+      {
+        "path": "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__deloittesolderingCellraspberryPihousingHolder1_ka1MY0lL/tn__E12M010MDM1_rGu4/tn__E12M010MDM_ENDPLATE1_tTw8/Body3/Mesh",
+        "enabled": true
+      },
+      {
+        "path": "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__deloittesolderingCellraspberryPihousingHolder1_ka1MY0lL/tn__E12M010MDM1_rGu4/tn__E12M010MDM_ENDPLATE1_tTw8/Body4/Mesh",
+        "enabled": true
+      },
+      {
+        "path": "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__deloittesolderingCellraspberryPihousingHolder1_ka1MY0lL/tn__SideHolder1_lBdA/Body1/Mesh",
+        "enabled": true
+      },
+      {
+        "path": "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__deloittesolderingCellraspberryPihousingHolder1_ka1MY0lL/tn__H12M005MDM1_rGu4/tn__H12M005MDMPISTON1_iPBz7/Body1/Mesh",
+        "enabled": true
+      },
+      {
+        "path": "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__deloittesolderingCellraspberryPihousingHolder1_ka1MY0lL/tn__H12M005MDM1_rGu4/tn__H12M005MDMBODY1_lMBX7/Body1/Mesh",
+        "enabled": true
+      },
+      {
+        "path": "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__deloittesolderingCellraspberryPihousingHolder1_ka1MY0lL/tn__H12M005MDM1_rGu4/tn__smallpneumaticpusher1_wLFvJ/Body1/Mesh",
+        "enabled": true
+      },
+      {
+        "path": "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__deloittesolderingCellraspberryPihousingHolder1_ka1MY0lL/tn__SLD123PNEU21_XId5/Body1/Mesh",
+        "enabled": true
+      }
+    ]
+  },
+  {
+    "path": "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__PI_HOUSING_05_26_211_xc0",
+    "type": "Xform",
+    "center_m": [
+      0.1806761937067608,
+      -0.027993747985006968,
+      0.28494210640571743
+    ],
+    "size_m": [
+      0.15262044700865174,
+      0.16246992405787064,
+      0.05734949700402081
+    ],
+    "rigid_body": true,
+    "collisions": [
+      {
+        "path": "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__PI_HOUSING_05_26_211_xc0/Body1/Mesh",
+        "enabled": true
+      }
+    ]
+  },
+  {
+    "path": "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__PI_LID_V4_31_qN",
+    "type": "Xform",
+    "center_m": [
+      0.16173327693672565,
+      -0.0337704144967306,
+      0.27291092536675476
+    ],
+    "size_m": [
+      0.12203124597084453,
+      0.132014508778015,
+      0.04654633382145906
+    ],
+    "rigid_body": true,
+    "collisions": [
+      {
+        "path": "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__PI_LID_V4_31_qN",
+        "enabled": true
+      }
+    ]
+  },
+  {
+    "path": "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__deloitteproductionLineraspberryPihousingPlate1_ka1NZ0lL",
+    "type": "Xform",
+    "center_m": [
+      0.13501074263814186,
+      -0.039398300790879116,
+      0.26743225124293707
+    ],
+    "size_m": [
+      0.2420939741843719,
+      0.2792230544412223,
+      0.05651232103049461
+    ],
+    "rigid_body": true,
+    "collisions": [
+      {
+        "path": "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__deloitteproductionLineraspberryPihousingPlate1_ka1NZ0lL/Body1/Mesh",
+        "enabled": true
+      }
+    ]
+  }
+]

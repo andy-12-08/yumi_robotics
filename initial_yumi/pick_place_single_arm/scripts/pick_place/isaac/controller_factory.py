@@ -6,9 +6,9 @@ from typing import Any, Literal
 
 import numpy as np
 from pydantic import BaseModel, ConfigDict
+from manipulation.models import PlacementTargetProfile, RigidObjectProfile
 
-from pick_place.arm_profile import ArmProfile
-from pick_place.configuration import ProductionConfig
+from pick_place.configuration import PickPlaceConfig
 from pick_place.core.control import GripperPositionCommand
 from pick_place.core.task_sequence import PickPlaceSequence, SequenceConfig
 from pick_place.kinematics import axis_angle_rotation
@@ -53,9 +53,10 @@ from pick_place.isaac.grasp import GraspGeometry, GraspMonitor
 from pick_place.isaac.ik import IkPlannerConfig, LulaIkPlanner
 from pick_place.isaac.perception import PerceptionConfig, PerceptionFactory
 from pick_place.isaac.recovery import RecoveryConfig, RecoveryCoordinator
-from pick_place.isaac.scene import PickPlaceScene, SceneConfig
+from pick_place.isaac.scene import RigidObjectSceneAdapter, RigidObjectSceneConfig
+from pick_place.isaac.service_adapters import LulaIkPlannerAdapter
 from pick_place.isaac.task_planning import PickPlacePlanComposer, TaskPlanningConfig
-from pick_place.isaac.yumi_geometry import YumiArmGeometry
+from pick_place.isaac.yumi_robot import YumiRobotDefinition
 
 
 class ControllerFactoryInputs(BaseModel):
@@ -64,9 +65,10 @@ class ControllerFactoryInputs(BaseModel):
     model_config = ConfigDict(frozen=True, extra="forbid", arbitrary_types_allowed=True)
 
     arm_name: Literal["left", "right"]
-    arm_profile: ArmProfile
-    geometry: YumiArmGeometry
-    config: ProductionConfig
+    robot_definition: YumiRobotDefinition
+    config: PickPlaceConfig
+    object_profile: RigidObjectProfile
+    target_profile: PlacementTargetProfile
     runtime_state: Any
     output_path: Path
     yumi_urdf_path: Path
@@ -77,7 +79,6 @@ class ControllerFactoryInputs(BaseModel):
     pickup_workspace_x_m: tuple[float, float]
     pickup_workspace_y_m: tuple[float, float]
     validated_pickup_area: dict[str, Any]
-    placement_target_xy_m: tuple[float, float]
     planner_mode: str
 
 
@@ -87,9 +88,9 @@ class ControllerServices(BaseModel):
     model_config = ConfigDict(frozen=True, extra="forbid", arbitrary_types_allowed=True)
 
     task_sequence: Any
-    scene: PickPlaceScene
+    scene: RigidObjectSceneAdapter
     grasp_monitor: GraspMonitor
-    ik_planner: LulaIkPlanner
+    ik_planner: Any
     camera_manager: RgbdCameraManager
     perception_factory: PerceptionFactory
     recovery_coordinator: RecoveryCoordinator
@@ -116,8 +117,10 @@ class ControllerFactory:
         """
         self.inputs = inputs
         self.shared = inputs.config.shared
-        self.profile = inputs.arm_profile
-        self.geometry = inputs.geometry
+        self.profile = inputs.robot_definition.profile
+        self.geometry = inputs.robot_definition.geometry
+        self.object_profile = inputs.object_profile
+        self.target_profile = inputs.target_profile
 
     def _task_sequence(self) -> Any:
         """Build the deterministic contact-phase command sequence.
@@ -172,7 +175,7 @@ class ControllerFactory:
                 ))
         return tuple(candidates)
 
-    def _ik_planner(self) -> LulaIkPlanner:
+    def _ik_planner(self) -> Any:
         """Build a Lula IK planner for the selected arm and physical TCP.
 
         Returns:
@@ -185,7 +188,7 @@ class ControllerFactory:
             "gripper_r_joint", "gripper_r_joint_m",
             "gripper_l_joint", "gripper_l_joint_m",
         )
-        return LulaIkPlanner(IkPlannerConfig(
+        planner = LulaIkPlanner(IkPlannerConfig(
             descriptor_version=f"yumi-{self.inputs.arm_name}-arm-physical-tcp-aligned-base-v2",
             descriptor_path=self.inputs.lula_descriptor_path,
             source_urdf_path=self.inputs.yumi_urdf_path,
@@ -215,6 +218,7 @@ class ControllerFactory:
                 else ik.maximum_stable_deviation_deg
             ),
         ), self.inputs.runtime_state)
+        return LulaIkPlannerAdapter(planner)
 
     def _camera_services(self) -> tuple[Any, Any, Any]:
         """Build camera ownership, RGB-D perception, and recovery services.
@@ -240,8 +244,9 @@ class ControllerFactory:
         ), self.inputs.runtime_state)
         perception = self.shared.perception
         factory = PerceptionFactory(PerceptionConfig(
+            object_size_m=self.object_profile.dimensions_m[2],
             target_rgb=tuple(
-                self.shared.cube.color_rgb if RGBD_TARGET_RGB is None else RGBD_TARGET_RGB
+                self.object_profile.color_rgb if RGBD_TARGET_RGB is None else RGBD_TARGET_RGB
             ),
             minimum_pixels=perception.minimum_pixels,
             minimum_color_similarity=RGBD_MINIMUM_COLOR_SIMILARITY,
@@ -279,7 +284,7 @@ class ControllerFactory:
             collaborators that share the process-wide runtime state.
         """
         geometry = self.geometry
-        cube = self.shared.cube
+        cube = self.object_profile
         sequence = self._task_sequence()
         observation_policy = build_observation_policy(
             self.inputs.workspace_x_m, self.inputs.workspace_y_m
@@ -294,16 +299,16 @@ class ControllerFactory:
             self.shared.collision, geometry.active_collision_frames,
             geometry.active_suffix,
         )
-        scene = PickPlaceScene(SceneConfig(
+        scene = RigidObjectSceneAdapter(RigidObjectSceneConfig(
             robot_root_path="/yumi",
-            cube_path="/World/Hold_Test_Cube_35mm",
-            cube_material_path="/World/yumi_gripper_hold_physics_material",
-            cube_visual_material_path="/World/YumiCubeVisualMaterial",
+            object_path="/World/Hold_Test_Cube_35mm",
+            contact_material_path="/World/yumi_gripper_hold_physics_material",
+            visual_material_path="/World/YumiCubeVisualMaterial",
             ground_path="/World/defaultGroundPlane",
             finger_collider_paths=geometry.finger_collider_paths,
-            cube_size_m=cube.size_m,
-            cube_mass_kg=cube.mass_kg,
-            cube_color_rgb=cube.color_rgb,
+            object_dimensions_m=cube.dimensions_m,
+            object_mass_kg=cube.mass_kg,
+            object_color_rgb=cube.color_rgb,
             static_friction=cube.static_friction,
             dynamic_friction=cube.dynamic_friction,
             contact_offset_m=cube.contact_offset_m,
@@ -354,15 +359,20 @@ class ControllerFactory:
             lift_frames=sequence.config.lift_frames,
         )
         verifier = TaskVerifier(
-            build_verification_policy(self.shared.verification, timing),
+            build_verification_policy(
+                self.shared.verification,
+                timing,
+                self.target_profile.position_tolerance_m,
+            ),
             grasp_monitor,
         )
         reporter = ResultReporter(ReportConfig(
             output_path=self.inputs.output_path,
             arm_name=self.inputs.arm_name,
             max_attempts=self.shared.planning.maximum_attempts,
-            place_xy=list(self.inputs.placement_target_xy_m),
-            place_tolerance_m=self.shared.verification.placement_tolerance_m,
+            place_xy=list(self.target_profile.pose.position_m[:2]),
+            place_tolerance_m=self.target_profile.position_tolerance_m,
+            target_id=self.target_profile.target_id,
             workspace_x=list(self.inputs.workspace_x_m),
             workspace_y=list(self.inputs.workspace_y_m),
             pickup_workspace_x=list(self.inputs.pickup_workspace_x_m),
@@ -402,11 +412,11 @@ class ControllerFactory:
         )
 
 
-def gripper_command(config: ProductionConfig, opening_m: float) -> GripperPositionCommand:
-    """Create a validated gripper command with production drive gains.
+def gripper_command(config: PickPlaceConfig, opening_m: float) -> GripperPositionCommand:
+    """Create a gripper command with validated drive gains.
 
     Args:
-        config: Authoritative production configuration.
+        config: Authoritative pick-and-place configuration.
         opening_m: Requested symmetric finger opening in metres.
 
     Returns:

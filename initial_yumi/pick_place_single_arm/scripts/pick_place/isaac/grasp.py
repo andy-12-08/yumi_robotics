@@ -3,7 +3,7 @@
 from typing import Any, Sequence
 
 from pydantic import BaseModel, ConfigDict, Field
-from pxr import Gf, Usd, UsdGeom
+from pxr import Gf, Sdf, Usd, UsdGeom
 
 
 class GraspGeometry(BaseModel):
@@ -41,7 +41,7 @@ class GraspMonitor:
         Returns:
             World-frame translation, or ``None`` when the prim is absent.
         """
-        prim = stage.GetPrimAtPath(path)
+        prim = stage.GetPrimAtPath(Sdf.Path(path))
         if not prim:
             return None
         return UsdGeom.Xformable(prim).ComputeLocalToWorldTransform(
@@ -66,7 +66,7 @@ class GraspMonitor:
         )
         points = []
         for path in self.geometry.finger_prim_paths:
-            prim = stage.GetPrimAtPath(path)
+            prim = stage.GetPrimAtPath(Sdf.Path(path))
             if not prim:
                 return None
             points.append(cache.GetLocalToWorldTransform(prim).Transform(local))

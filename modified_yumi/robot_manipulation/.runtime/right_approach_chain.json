@@ -1,0 +1,11 @@
+{
+  "passed": false,
+  "counts": {
+    "approach": 9,
+    "pregrasp": 17,
+    "grasp": 12,
+    "home_links": 0,
+    "pre_links": 0
+  },
+  "best": null
+}

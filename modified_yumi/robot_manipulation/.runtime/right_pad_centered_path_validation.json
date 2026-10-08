@@ -1,0 +1,1088 @@
+{
+  "passed": false,
+  "grasp_valid": true,
+  "candidate_results": [
+    {
+      "candidate_index": 0,
+      "offset_m": [
+        -0.025,
+        0.0,
+        0.0
+      ],
+      "pregrasp_valid": false,
+      "ingress_valid": false
+    },
+    {
+      "candidate_index": 1,
+      "offset_m": [
+        -0.025,
+        0.0,
+        0.0
+      ],
+      "pregrasp_valid": true,
+      "ingress_valid": true,
+      "ingress_samples_deg": [
+        [
+          106.34526849734304,
+          -111.22365822485656,
+          -104.75778940226056,
+          8.479246195222462,
+          -95.1505962447167,
+          -53.60450011937223,
+          73.62709252297012
+        ],
+        [
+          100.08442127558948,
+          -134.56790658611342,
+          -88.48484180888637,
+          13.193842106708896,
+          57.19607613725916,
+          30.909426118942864,
+          -96.85917877015326
+        ]
+      ]
+    },
+    {
+      "candidate_index": 2,
+      "offset_m": [
+        -0.025,
+        0.0,
+        0.0
+      ],
+      "pregrasp_valid": false,
+      "ingress_valid": false
+    },
+    {
+      "candidate_index": 3,
+      "offset_m": [
+        -0.025,
+        0.0,
+        0.0
+      ],
+      "pregrasp_valid": false,
+      "ingress_valid": false
+    },
+    {
+      "candidate_index": 4,
+      "offset_m": [
+        -0.025,
+        0.0,
+        0.0
+      ],
+      "pregrasp_valid": false,
+      "ingress_valid": false
+    },
+    {
+      "candidate_index": 5,
+      "offset_m": [
+        -0.025,
+        0.0,
+        0.0
+      ],
+      "pregrasp_valid": false,
+      "ingress_valid": false
+    },
+    {
+      "candidate_index": 6,
+      "offset_m": [
+        -0.025,
+        0.0,
+        0.0
+      ],
+      "pregrasp_valid": true,
+      "ingress_valid": true,
+      "ingress_samples_deg": [
+        [
+          101.54679901028348,
+          -133.6975918059422,
+          -89.04461880116172,
+          12.284600659471126,
+          -118.674873862136,
+          -31.95320296510792,
+          79.26810179951867
+        ],
+        [
+          100.08442127558948,
+          -134.56790658611342,
+          -88.48484180888637,
+          13.193842106708896,
+          57.19607613725916,
+          30.909426118942864,
+          -96.85917877015326
+        ]
+      ]
+    },
+    {
+      "candidate_index": 7,
+      "offset_m": [
+        -0.025,
+        0.0,
+        0.0
+      ],
+      "pregrasp_valid": true,
+      "ingress_valid": true,
+      "ingress_samples_deg": [
+        [
+          101.51283859339658,
+          -135.59813106435763,
+          -87.59107519266506,
+          12.395614521908044,
+          -122.15004409259835,
+          -30.43401782883184,
+          81.44531550408493
+        ],
+        [
+          100.08442127558948,
+          -134.56790658611342,
+          -88.48484180888637,
+          13.193842106708896,
+          57.19607613725916,
+          30.909426118942864,
+          -96.85917877015326
+        ]
+      ]
+    },
+    {
+      "candidate_index": 8,
+      "offset_m": [
+        -0.025,
+        0.0,
+        0.0
+      ],
+      "pregrasp_valid": false,
+      "ingress_valid": false
+    },
+    {
+      "candidate_index": 9,
+      "offset_m": [
+        -0.025,
+        0.0,
+        0.0
+      ],
+      "pregrasp_valid": false,
+      "ingress_valid": false
+    },
+    {
+      "candidate_index": 10,
+      "offset_m": [
+        -0.025,
+        0.0,
+        0.0
+      ],
+      "pregrasp_valid": false,
+      "ingress_valid": false
+    },
+    {
+      "candidate_index": 11,
+      "offset_m": [
+        -0.025,
+        0.0,
+        0.0
+      ],
+      "pregrasp_valid": false,
+      "ingress_valid": false
+    },
+    {
+      "candidate_index": 12,
+      "offset_m": [
+        -0.025,
+        0.0,
+        0.0
+      ],
+      "pregrasp_valid": false,
+      "ingress_valid": false
+    },
+    {
+      "candidate_index": 13,
+      "offset_m": [
+        -0.025,
+        0.0,
+        0.0
+      ],
+      "pregrasp_valid": false,
+      "ingress_valid": false
+    },
+    {
+      "candidate_index": 14,
+      "offset_m": [
+        -0.025,
+        0.0,
+        0.0
+      ],
+      "pregrasp_valid": false,
+      "ingress_valid": false
+    },
+    {
+      "candidate_index": 15,
+      "offset_m": [
+        -0.025,
+        0.0,
+        0.0
+      ],
+      "pregrasp_valid": true,
+      "ingress_valid": true,
+      "ingress_samples_deg": [
+        [
+          101.86692427956156,
+          -130.92231813772293,
+          -90.93183960734115,
+          11.64058649650402,
+          -115.51862278537082,
+          -34.55402956280097,
+          78.11807534753514
+        ],
+        [
+          100.08442127558948,
+          -134.56790658611342,
+          -88.48484180888637,
+          13.193842106708896,
+          57.19607613725916,
+          30.909426118942864,
+          -96.85917877015326
+        ]
+      ]
+    },
+    {
+      "candidate_index": 16,
+      "offset_m": [
+        -0.025,
+        0.0,
+        0.0
+      ],
+      "pregrasp_valid": false,
+      "ingress_valid": false
+    },
+    {
+      "candidate_index": 17,
+      "offset_m": [
+        -0.025,
+        0.0,
+        0.0
+      ],
+      "pregrasp_valid": false,
+      "ingress_valid": false
+    },
+    {
+      "candidate_index": 18,
+      "offset_m": [
+        -0.025,
+        0.0,
+        0.0
+      ],
+      "pregrasp_valid": false,
+      "ingress_valid": false
+    },
+    {
+      "candidate_index": 19,
+      "offset_m": [
+        -0.025,
+        0.0,
+        0.0
+      ],
+      "pregrasp_valid": false,
+      "ingress_valid": false
+    },
+    {
+      "candidate_index": 20,
+      "offset_m": [
+        -0.04,
+        0.0,
+        0.0
+      ],
+      "pregrasp_valid": false,
+      "ingress_valid": false
+    },
+    {
+      "candidate_index": 21,
+      "offset_m": [
+        -0.04,
+        0.0,
+        0.0
+      ],
+      "pregrasp_valid": false,
+      "ingress_valid": false
+    },
+    {
+      "candidate_index": 22,
+      "offset_m": [
+        -0.04,
+        0.0,
+        0.0
+      ],
+      "pregrasp_valid": false,
+      "ingress_valid": false
+    },
+    {
+      "candidate_index": 23,
+      "offset_m": [
+        -0.04,
+        0.0,
+        0.0
+      ],
+      "pregrasp_valid": false,
+      "ingress_valid": false
+    },
+    {
+      "candidate_index": 24,
+      "offset_m": [
+        -0.04,
+        0.0,
+        0.0
+      ],
+      "pregrasp_valid": false,
+      "ingress_valid": false
+    },
+    {
+      "candidate_index": 25,
+      "offset_m": [
+        -0.04,
+        0.0,
+        0.0
+      ],
+      "pregrasp_valid": false,
+      "ingress_valid": false
+    },
+    {
+      "candidate_index": 26,
+      "offset_m": [
+        -0.04,
+        0.0,
+        0.0
+      ],
+      "pregrasp_valid": false,
+      "ingress_valid": false
+    },
+    {
+      "candidate_index": 27,
+      "offset_m": [
+        -0.04,
+        0.0,
+        0.0
+      ],
+      "pregrasp_valid": false,
+      "ingress_valid": false
+    },
+    {
+      "candidate_index": 28,
+      "offset_m": [
+        -0.04,
+        0.0,
+        0.0
+      ],
+      "pregrasp_valid": false,
+      "ingress_valid": false
+    },
+    {
+      "candidate_index": 29,
+      "offset_m": [
+        -0.04,
+        0.0,
+        0.0
+      ],
+      "pregrasp_valid": false,
+      "ingress_valid": false
+    },
+    {
+      "candidate_index": 30,
+      "offset_m": [
+        -0.04,
+        0.0,
+        0.0
+      ],
+      "pregrasp_valid": false,
+      "ingress_valid": false
+    },
+    {
+      "candidate_index": 31,
+      "offset_m": [
+        -0.04,
+        0.0,
+        0.0
+      ],
+      "pregrasp_valid": false,
+      "ingress_valid": false
+    },
+    {
+      "candidate_index": 32,
+      "offset_m": [
+        -0.04,
+        0.0,
+        0.0
+      ],
+      "pregrasp_valid": false,
+      "ingress_valid": false
+    },
+    {
+      "candidate_index": 33,
+      "offset_m": [
+        -0.04,
+        0.0,
+        0.0
+      ],
+      "pregrasp_valid": false,
+      "ingress_valid": false
+    },
+    {
+      "candidate_index": 34,
+      "offset_m": [
+        -0.04,
+        0.0,
+        0.0
+      ],
+      "pregrasp_valid": false,
+      "ingress_valid": false
+    },
+    {
+      "candidate_index": 35,
+      "offset_m": [
+        -0.05,
+        0.0,
+        0.03
+      ],
+      "pregrasp_valid": false,
+      "ingress_valid": false
+    },
+    {
+      "candidate_index": 36,
+      "offset_m": [
+        -0.05,
+        0.0,
+        0.03
+      ],
+      "pregrasp_valid": false,
+      "ingress_valid": false
+    },
+    {
+      "candidate_index": 37,
+      "offset_m": [
+        -0.05,
+        0.0,
+        0.03
+      ],
+      "pregrasp_valid": false,
+      "ingress_valid": false
+    },
+    {
+      "candidate_index": 38,
+      "offset_m": [
+        -0.05,
+        0.0,
+        0.03
+      ],
+      "pregrasp_valid": false,
+      "ingress_valid": false
+    },
+    {
+      "candidate_index": 39,
+      "offset_m": [
+        -0.05,
+        0.0,
+        0.03
+      ],
+      "pregrasp_valid": false,
+      "ingress_valid": false
+    },
+    {
+      "candidate_index": 40,
+      "offset_m": [
+        -0.05,
+        0.0,
+        0.03
+      ],
+      "pregrasp_valid": false,
+      "ingress_valid": false
+    },
+    {
+      "candidate_index": 41,
+      "offset_m": [
+        -0.05,
+        0.0,
+        0.03
+      ],
+      "pregrasp_valid": false,
+      "ingress_valid": false
+    },
+    {
+      "candidate_index": 42,
+      "offset_m": [
+        -0.05,
+        0.0,
+        0.03
+      ],
+      "pregrasp_valid": false,
+      "ingress_valid": false
+    },
+    {
+      "candidate_index": 43,
+      "offset_m": [
+        -0.05,
+        0.0,
+        0.03
+      ],
+      "pregrasp_valid": false,
+      "ingress_valid": false
+    },
+    {
+      "candidate_index": 44,
+      "offset_m": [
+        -0.05,
+        0.0,
+        0.03
+      ],
+      "pregrasp_valid": false,
+      "ingress_valid": false
+    },
+    {
+      "candidate_index": 45,
+      "offset_m": [
+        -0.05,
+        0.0,
+        0.03
+      ],
+      "pregrasp_valid": false,
+      "ingress_valid": false
+    },
+    {
+      "candidate_index": 46,
+      "offset_m": [
+        -0.05,
+        0.0,
+        0.03
+      ],
+      "pregrasp_valid": false,
+      "ingress_valid": false
+    },
+    {
+      "candidate_index": 47,
+      "offset_m": [
+        -0.05,
+        0.0,
+        0.03
+      ],
+      "pregrasp_valid": false,
+      "ingress_valid": false
+    },
+    {
+      "candidate_index": 48,
+      "offset_m": [
+        -0.07,
+        0.0,
+        0.05
+      ],
+      "pregrasp_valid": false,
+      "ingress_valid": false
+    },
+    {
+      "candidate_index": 49,
+      "offset_m": [
+        -0.07,
+        0.0,
+        0.05
+      ],
+      "pregrasp_valid": false,
+      "ingress_valid": false
+    },
+    {
+      "candidate_index": 50,
+      "offset_m": [
+        -0.07,
+        0.0,
+        0.05
+      ],
+      "pregrasp_valid": false,
+      "ingress_valid": false
+    },
+    {
+      "candidate_index": 51,
+      "offset_m": [
+        -0.07,
+        0.0,
+        0.05
+      ],
+      "pregrasp_valid": false,
+      "ingress_valid": false
+    },
+    {
+      "candidate_index": 52,
+      "offset_m": [
+        -0.07,
+        0.0,
+        0.05
+      ],
+      "pregrasp_valid": false,
+      "ingress_valid": false
+    },
+    {
+      "candidate_index": 53,
+      "offset_m": [
+        -0.07,
+        0.0,
+        0.05
+      ],
+      "pregrasp_valid": false,
+      "ingress_valid": false
+    },
+    {
+      "candidate_index": 54,
+      "offset_m": [
+        -0.07,
+        0.0,
+        0.05
+      ],
+      "pregrasp_valid": false,
+      "ingress_valid": false
+    },
+    {
+      "candidate_index": 55,
+      "offset_m": [
+        -0.07,
+        0.0,
+        0.05
+      ],
+      "pregrasp_valid": false,
+      "ingress_valid": false
+    },
+    {
+      "candidate_index": 56,
+      "offset_m": [
+        -0.07,
+        0.0,
+        0.05
+      ],
+      "pregrasp_valid": true,
+      "ingress_valid": false
+    },
+    {
+      "candidate_index": 57,
+      "offset_m": [
+        -0.07,
+        0.0,
+        0.05
+      ],
+      "pregrasp_valid": false,
+      "ingress_valid": false
+    },
+    {
+      "candidate_index": 58,
+      "offset_m": [
+        -0.07,
+        0.0,
+        0.05
+      ],
+      "pregrasp_valid": false,
+      "ingress_valid": false
+    },
+    {
+      "candidate_index": 59,
+      "offset_m": [
+        -0.09,
+        0.0,
+        0.07
+      ],
+      "pregrasp_valid": false,
+      "ingress_valid": false
+    },
+    {
+      "candidate_index": 60,
+      "offset_m": [
+        -0.09,
+        0.0,
+        0.07
+      ],
+      "pregrasp_valid": false,
+      "ingress_valid": false
+    },
+    {
+      "candidate_index": 61,
+      "offset_m": [
+        -0.09,
+        0.0,
+        0.07
+      ],
+      "pregrasp_valid": false,
+      "ingress_valid": false
+    },
+    {
+      "candidate_index": 62,
+      "offset_m": [
+        -0.09,
+        0.0,
+        0.07
+      ],
+      "pregrasp_valid": false,
+      "ingress_valid": false
+    },
+    {
+      "candidate_index": 63,
+      "offset_m": [
+        -0.09,
+        0.0,
+        0.07
+      ],
+      "pregrasp_valid": false,
+      "ingress_valid": false
+    },
+    {
+      "candidate_index": 64,
+      "offset_m": [
+        -0.09,
+        0.0,
+        0.07
+      ],
+      "pregrasp_valid": false,
+      "ingress_valid": false
+    },
+    {
+      "candidate_index": 65,
+      "offset_m": [
+        -0.09,
+        0.0,
+        0.07
+      ],
+      "pregrasp_valid": false,
+      "ingress_valid": false
+    },
+    {
+      "candidate_index": 66,
+      "offset_m": [
+        -0.09,
+        0.0,
+        0.07
+      ],
+      "pregrasp_valid": false,
+      "ingress_valid": false
+    },
+    {
+      "candidate_index": 67,
+      "offset_m": [
+        -0.09,
+        0.0,
+        0.07
+      ],
+      "pregrasp_valid": false,
+      "ingress_valid": false
+    },
+    {
+      "candidate_index": 68,
+      "offset_m": [
+        -0.09,
+        0.0,
+        0.07
+      ],
+      "pregrasp_valid": false,
+      "ingress_valid": false
+    },
+    {
+      "candidate_index": 69,
+      "offset_m": [
+        -0.09,
+        0.0,
+        0.07
+      ],
+      "pregrasp_valid": false,
+      "ingress_valid": false
+    },
+    {
+      "candidate_index": 70,
+      "offset_m": [
+        -0.09,
+        0.0,
+        0.07
+      ],
+      "pregrasp_valid": false,
+      "ingress_valid": false
+    },
+    {
+      "candidate_index": 71,
+      "offset_m": [
+        -0.09,
+        0.0,
+        0.07
+      ],
+      "pregrasp_valid": false,
+      "ingress_valid": false
+    },
+    {
+      "candidate_index": 72,
+      "offset_m": [
+        -0.09,
+        0.0,
+        0.07
+      ],
+      "pregrasp_valid": false,
+      "ingress_valid": false
+    },
+    {
+      "candidate_index": 73,
+      "offset_m": [
+        -0.06,
+        -0.025,
+        0.035
+      ],
+      "pregrasp_valid": false,
+      "ingress_valid": false
+    },
+    {
+      "candidate_index": 74,
+      "offset_m": [
+        -0.06,
+        -0.025,
+        0.035
+      ],
+      "pregrasp_valid": false,
+      "ingress_valid": false
+    },
+    {
+      "candidate_index": 75,
+      "offset_m": [
+        -0.06,
+        -0.025,
+        0.035
+      ],
+      "pregrasp_valid": false,
+      "ingress_valid": false
+    },
+    {
+      "candidate_index": 76,
+      "offset_m": [
+        -0.06,
+        -0.025,
+        0.035
+      ],
+      "pregrasp_valid": false,
+      "ingress_valid": false
+    },
+    {
+      "candidate_index": 77,
+      "offset_m": [
+        -0.06,
+        -0.025,
+        0.035
+      ],
+      "pregrasp_valid": false,
+      "ingress_valid": false
+    },
+    {
+      "candidate_index": 78,
+      "offset_m": [
+        -0.06,
+        -0.025,
+        0.035
+      ],
+      "pregrasp_valid": false,
+      "ingress_valid": false
+    },
+    {
+      "candidate_index": 79,
+      "offset_m": [
+        -0.06,
+        -0.025,
+        0.035
+      ],
+      "pregrasp_valid": false,
+      "ingress_valid": false
+    },
+    {
+      "candidate_index": 80,
+      "offset_m": [
+        -0.06,
+        -0.025,
+        0.035
+      ],
+      "pregrasp_valid": false,
+      "ingress_valid": false
+    },
+    {
+      "candidate_index": 81,
+      "offset_m": [
+        -0.06,
+        -0.025,
+        0.035
+      ],
+      "pregrasp_valid": false,
+      "ingress_valid": false
+    },
+    {
+      "candidate_index": 82,
+      "offset_m": [
+        -0.06,
+        -0.025,
+        0.035
+      ],
+      "pregrasp_valid": false,
+      "ingress_valid": false
+    },
+    {
+      "candidate_index": 83,
+      "offset_m": [
+        -0.06,
+        -0.025,
+        0.035
+      ],
+      "pregrasp_valid": false,
+      "ingress_valid": false
+    },
+    {
+      "candidate_index": 84,
+      "offset_m": [
+        -0.06,
+        -0.025,
+        0.035
+      ],
+      "pregrasp_valid": false,
+      "ingress_valid": false
+    },
+    {
+      "candidate_index": 85,
+      "offset_m": [
+        -0.06,
+        -0.025,
+        0.035
+      ],
+      "pregrasp_valid": false,
+      "ingress_valid": false
+    },
+    {
+      "candidate_index": 86,
+      "offset_m": [
+        -0.06,
+        -0.025,
+        0.035
+      ],
+      "pregrasp_valid": false,
+      "ingress_valid": false
+    },
+    {
+      "candidate_index": 87,
+      "offset_m": [
+        -0.06,
+        -0.025,
+        0.035
+      ],
+      "pregrasp_valid": false,
+      "ingress_valid": false
+    },
+    {
+      "candidate_index": 88,
+      "offset_m": [
+        -0.06,
+        -0.025,
+        0.035
+      ],
+      "pregrasp_valid": false,
+      "ingress_valid": false
+    },
+    {
+      "candidate_index": 89,
+      "offset_m": [
+        -0.06,
+        0.025,
+        0.035
+      ],
+      "pregrasp_valid": false,
+      "ingress_valid": false
+    },
+    {
+      "candidate_index": 90,
+      "offset_m": [
+        -0.06,
+        0.025,
+        0.035
+      ],
+      "pregrasp_valid": false,
+      "ingress_valid": false
+    },
+    {
+      "candidate_index": 91,
+      "offset_m": [
+        -0.06,
+        0.025,
+        0.035
+      ],
+      "pregrasp_valid": false,
+      "ingress_valid": false
+    },
+    {
+      "candidate_index": 92,
+      "offset_m": [
+        -0.06,
+        0.025,
+        0.035
+      ],
+      "pregrasp_valid": false,
+      "ingress_valid": false
+    },
+    {
+      "candidate_index": 93,
+      "offset_m": [
+        -0.06,
+        0.025,
+        0.035
+      ],
+      "pregrasp_valid": false,
+      "ingress_valid": false
+    },
+    {
+      "candidate_index": 94,
+      "offset_m": [
+        -0.06,
+        0.025,
+        0.035
+      ],
+      "pregrasp_valid": false,
+      "ingress_valid": false
+    },
+    {
+      "candidate_index": 95,
+      "offset_m": [
+        -0.06,
+        0.025,
+        0.035
+      ],
+      "pregrasp_valid": false,
+      "ingress_valid": false
+    },
+    {
+      "candidate_index": 96,
+      "offset_m": [
+        -0.06,
+        0.025,
+        0.035
+      ],
+      "pregrasp_valid": false,
+      "ingress_valid": false
+    },
+    {
+      "candidate_index": 97,
+      "offset_m": [
+        -0.06,
+        0.025,
+        0.035
+      ],
+      "pregrasp_valid": false,
+      "ingress_valid": false
+    },
+    {
+      "candidate_index": 98,
+      "offset_m": [
+        -0.06,
+        0.025,
+        0.035
+      ],
+      "pregrasp_valid": false,
+      "ingress_valid": false
+    },
+    {
+      "candidate_index": 99,
+      "offset_m": [
+        -0.06,
+        0.025,
+        0.035
+      ],
+      "pregrasp_valid": false,
+      "ingress_valid": false
+    }
+  ],
+  "connections": [],
+  "best": null
+}

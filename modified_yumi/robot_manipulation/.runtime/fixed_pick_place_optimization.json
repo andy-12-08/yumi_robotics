@@ -1,0 +1,282 @@
+{
+  "fixed": {
+    "home_deg": [
+      -30.0,
+      -143.5,
+      90.0,
+      0.0,
+      0.0,
+      75.0,
+      45.0
+    ],
+    "grasp_deg": [
+      -103.20533893675251,
+      -68.36076204748971,
+      137.14539449480256,
+      23.420597210064052,
+      -130.31989417001068,
+      132.58585569221881,
+      19.903250743786117
+    ],
+    "drop_deg": [
+      -45.66560289680639,
+      -22.141568940515572,
+      92.61997115162745,
+      16.25766378251372,
+      -163.36659928893113,
+      86.7825754704985,
+      -23.070039871866058
+    ]
+  },
+  "routes": {
+    "verified": {
+      "ingress": [
+        {
+          "allowed": true,
+          "samples": 245,
+          "minimum_self_clearance_m": 0.08316960895337094,
+          "minimum_cross_arm_clearance_m": 0.035000000000000024,
+          "minimum_body_clearance_m": -0.13194723731824273,
+          "first_rejection": null,
+          "length_l2_deg": 180.9175258096223,
+          "length_l1_deg": 425.1101169202585,
+          "maximum_joint_change_deg": 121.66065715482797
+        },
+        {
+          "allowed": true,
+          "samples": 81,
+          "minimum_self_clearance_m": 0.08316960895337094,
+          "minimum_cross_arm_clearance_m": 0.035000000000000024,
+          "minimum_body_clearance_m": -0.1278725405570991,
+          "first_rejection": null,
+          "length_l2_deg": 13.206057712315847,
+          "length_l1_deg": 29.781475655370336,
+          "maximum_joint_change_deg": 8.659237015182711
+        }
+      ],
+      "loaded": [
+        {
+          "allowed": true,
+          "samples": 81,
+          "minimum_self_clearance_m": 0.08372777375785107,
+          "minimum_cross_arm_clearance_m": 0.035000000000000024,
+          "minimum_body_clearance_m": -0.13084873872303238,
+          "first_rejection": null,
+          "length_l2_deg": 12.095591566821838,
+          "length_l1_deg": 24.72496403597445,
+          "maximum_joint_change_deg": 9.75661006293145
+        },
+        {
+          "allowed": true,
+          "samples": 111,
+          "minimum_self_clearance_m": 0.08372777375785107,
+          "minimum_cross_arm_clearance_m": 0.035000000000000024,
+          "minimum_body_clearance_m": -0.1331141667669547,
+          "first_rejection": null,
+          "length_l2_deg": 111.4136277181958,
+          "length_l1_deg": 284.23252923572096,
+          "maximum_joint_change_deg": 54.52182556856435
+        }
+      ],
+      "return": [
+        {
+          "allowed": true,
+          "samples": 111,
+          "minimum_self_clearance_m": 0.08372777375785107,
+          "minimum_cross_arm_clearance_m": 0.035000000000000024,
+          "minimum_body_clearance_m": -0.1331141667669547,
+          "first_rejection": null,
+          "length_l2_deg": 111.4136277181958,
+          "length_l1_deg": 284.23252923572096,
+          "maximum_joint_change_deg": 54.52182556856435
+        },
+        {
+          "allowed": true,
+          "samples": 257,
+          "minimum_self_clearance_m": 0.08372777375785107,
+          "minimum_cross_arm_clearance_m": 0.035000000000000024,
+          "minimum_body_clearance_m": -0.136506133422955,
+          "first_rejection": null,
+          "length_l2_deg": 187.64934915011884,
+          "length_l1_deg": 443.14603634239495,
+          "maximum_joint_change_deg": 127.84353536140063
+        }
+      ],
+      "allowed": true,
+      "total_l2_joint_travel_deg": 616.6957796752704,
+      "total_l1_joint_travel_deg": 1491.2276514254402
+    },
+    "all_direct": {
+      "ingress": [
+        {
+          "allowed": true,
+          "samples": 262,
+          "minimum_self_clearance_m": 0.08619232849981451,
+          "minimum_cross_arm_clearance_m": 0.035000000000000024,
+          "minimum_body_clearance_m": -0.13733099754328448,
+          "first_rejection": null,
+          "length_l2_deg": 186.29383172878406,
+          "length_l1_deg": 431.9130677125728,
+          "maximum_joint_change_deg": 130.31989417001068
+        }
+      ],
+      "loaded": [
+        {
+          "allowed": true,
+          "samples": 117,
+          "minimum_self_clearance_m": 0.08619232849981451,
+          "minimum_cross_arm_clearance_m": 0.035000000000000024,
+          "minimum_body_clearance_m": -0.12872135506501453,
+          "first_rejection": null,
+          "length_l2_deg": 111.88201320501226,
+          "length_l1_deg": 277.2705618739387,
+          "maximum_joint_change_deg": 57.53973603994612
+        }
+      ],
+      "return": [
+        {
+          "allowed": true,
+          "samples": 328,
+          "minimum_self_clearance_m": 0.10961120568156824,
+          "minimum_cross_arm_clearance_m": 0.035000000000000024,
+          "minimum_body_clearance_m": 0.16988889936716967,
+          "first_rejection": null,
+          "length_l2_deg": 216.11446263484152,
+          "length_l1_deg": 399.1208835217277,
+          "maximum_joint_change_deg": 163.36659928893113
+        }
+      ],
+      "allowed": true,
+      "total_l2_joint_travel_deg": 514.2903075686379,
+      "total_l1_joint_travel_deg": 1108.304513108239
+    },
+    "safe_ingress_direct_loaded_return": {
+      "ingress": [
+        {
+          "allowed": true,
+          "samples": 245,
+          "minimum_self_clearance_m": 0.08316960895337094,
+          "minimum_cross_arm_clearance_m": 0.035000000000000024,
+          "minimum_body_clearance_m": -0.13194723731824273,
+          "first_rejection": null,
+          "length_l2_deg": 180.9175258096223,
+          "length_l1_deg": 425.1101169202585,
+          "maximum_joint_change_deg": 121.66065715482797
+        },
+        {
+          "allowed": true,
+          "samples": 81,
+          "minimum_self_clearance_m": 0.08316960895337094,
+          "minimum_cross_arm_clearance_m": 0.035000000000000024,
+          "minimum_body_clearance_m": -0.1278725405570991,
+          "first_rejection": null,
+          "length_l2_deg": 13.206057712315847,
+          "length_l1_deg": 29.781475655370336,
+          "maximum_joint_change_deg": 8.659237015182711
+        }
+      ],
+      "loaded": [
+        {
+          "allowed": true,
+          "samples": 117,
+          "minimum_self_clearance_m": 0.08619232849981451,
+          "minimum_cross_arm_clearance_m": 0.035000000000000024,
+          "minimum_body_clearance_m": -0.12872135506501453,
+          "first_rejection": null,
+          "length_l2_deg": 111.88201320501226,
+          "length_l1_deg": 277.2705618739387,
+          "maximum_joint_change_deg": 57.53973603994612
+        }
+      ],
+      "return": [
+        {
+          "allowed": true,
+          "samples": 328,
+          "minimum_self_clearance_m": 0.10961120568156824,
+          "minimum_cross_arm_clearance_m": 0.035000000000000024,
+          "minimum_body_clearance_m": 0.16988889936716967,
+          "first_rejection": null,
+          "length_l2_deg": 216.11446263484152,
+          "length_l1_deg": 399.1208835217277,
+          "maximum_joint_change_deg": 163.36659928893113
+        }
+      ],
+      "allowed": true,
+      "total_l2_joint_travel_deg": 522.1200593617918,
+      "total_l1_joint_travel_deg": 1131.2830379712952
+    },
+    "safe_ingress_lifted_loaded_direct_return": {
+      "ingress": [
+        {
+          "allowed": true,
+          "samples": 245,
+          "minimum_self_clearance_m": 0.08316960895337094,
+          "minimum_cross_arm_clearance_m": 0.035000000000000024,
+          "minimum_body_clearance_m": -0.13194723731824273,
+          "first_rejection": null,
+          "length_l2_deg": 180.9175258096223,
+          "length_l1_deg": 425.1101169202585,
+          "maximum_joint_change_deg": 121.66065715482797
+        },
+        {
+          "allowed": true,
+          "samples": 81,
+          "minimum_self_clearance_m": 0.08316960895337094,
+          "minimum_cross_arm_clearance_m": 0.035000000000000024,
+          "minimum_body_clearance_m": -0.1278725405570991,
+          "first_rejection": null,
+          "length_l2_deg": 13.206057712315847,
+          "length_l1_deg": 29.781475655370336,
+          "maximum_joint_change_deg": 8.659237015182711
+        }
+      ],
+      "loaded": [
+        {
+          "allowed": true,
+          "samples": 81,
+          "minimum_self_clearance_m": 0.08372777375785107,
+          "minimum_cross_arm_clearance_m": 0.035000000000000024,
+          "minimum_body_clearance_m": -0.13084873872303238,
+          "first_rejection": null,
+          "length_l2_deg": 12.095591566821838,
+          "length_l1_deg": 24.72496403597445,
+          "maximum_joint_change_deg": 9.75661006293145
+        },
+        {
+          "allowed": true,
+          "samples": 111,
+          "minimum_self_clearance_m": 0.08372777375785107,
+          "minimum_cross_arm_clearance_m": 0.035000000000000024,
+          "minimum_body_clearance_m": -0.1331141667669547,
+          "first_rejection": null,
+          "length_l2_deg": 111.4136277181958,
+          "length_l1_deg": 284.23252923572096,
+          "maximum_joint_change_deg": 54.52182556856435
+        }
+      ],
+      "return": [
+        {
+          "allowed": true,
+          "samples": 328,
+          "minimum_self_clearance_m": 0.10961120568156824,
+          "minimum_cross_arm_clearance_m": 0.035000000000000024,
+          "minimum_body_clearance_m": 0.16988889936716967,
+          "first_rejection": null,
+          "length_l2_deg": 216.11446263484152,
+          "length_l1_deg": 399.1208835217277,
+          "maximum_joint_change_deg": 163.36659928893113
+        }
+      ],
+      "allowed": true,
+      "total_l2_joint_travel_deg": 533.7472654417973,
+      "total_l1_joint_travel_deg": 1162.9699693690518
+    }
+  },
+  "best_analytical_route": "all_direct",
+  "improvement": {
+    "l2_reduction_percent": 16.60550882325731,
+    "l1_reduction_percent": 25.678382368458042,
+    "physx_full_task_verified": true,
+    "physical_result": "optimized_fixed_endpoint_physical_pick_place_verified"
+  }
+}

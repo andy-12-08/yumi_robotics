@@ -6,10 +6,11 @@ from functools import lru_cache
 from pathlib import Path
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
+from manipulation.capabilities import CapabilitySelector, WorkspaceCapability
 
 from project_paths import resolve_project_path
 
-from .configuration import PROJECT_ROOT, load_production_config
+from .configuration import PROJECT_ROOT, load_pick_place_config
 
 
 class QualifiedWorkspaceDataset(BaseModel):
@@ -52,7 +53,7 @@ def _dataset_path(arm: str) -> Path:
     """Resolve the configured qualified-workspace dataset for an arm.
 
     Args:
-        arm: Logical arm name present in the production configuration.
+        arm: Logical arm name present in the application configuration.
 
     Returns:
         Existing absolute path to the arm's JSON workspace dataset.
@@ -60,7 +61,7 @@ def _dataset_path(arm: str) -> Path:
     Raises:
         FileNotFoundError: If the configured project-relative dataset is absent.
     """
-    config = load_production_config()
+    config = load_pick_place_config()
     arm_config = getattr(config.arms, arm)
     return resolve_project_path(
         arm_config.qualified_workspace_dataset,
@@ -102,11 +103,11 @@ def qualified_spawn_points_xy_m(arm: str) -> tuple[tuple[float, float], ...]:
 def interior_qualified_spawn_points_xy_m(arm: str) -> tuple[tuple[float, float], ...]:
     """Return qualified lattice points separated from the measured boundary.
 
-    Random production runs use this eroded region; the complete qualified set
+    Random control runs use this eroded region; the complete qualified set
     remains available for dispatching a cube that is already in the scene.
     """
     dataset = load_qualified_workspace(arm)
-    clearance = load_production_config().shared.dispatcher_boundary_clearance_m
+    clearance = load_pick_place_config().shared.dispatcher_boundary_clearance_m
     layers = math.ceil(clearance / dataset.uniform_sampling_step_m - 1e-12)
     cells = set(dataset.qualified_cells)
     stride = round(dataset.uniform_sampling_step_m / dataset.grid_step_m)
@@ -157,10 +158,25 @@ def is_qualified_spawn_xy_m(arm: str, xy_m, tolerance_m: float = 1e-6) -> bool:
     )
 
 
-def nearest_qualified_distance_m(arm: str, xy_m) -> float:
-    """Return distance from XY to the nearest qualified point."""
-    x, y = float(xy_m[0]), float(xy_m[1])
-    return min(math.hypot(x - px, y - py) for px, py in qualified_spawn_points_xy_m(arm))
+class YumiWorkspaceCapabilityProvider:
+    """Expose configured YuMi arms through generic workspace capabilities."""
+
+    def capabilities(self) -> tuple[WorkspaceCapability, ...]:
+        """Build capabilities for every arm declared by configuration.
+
+        Returns:
+            One capability per configured arm, including measured points and
+            the arm-side anchor used to resolve overlapping workspaces.
+        """
+        arms = load_pick_place_config().arms
+        return tuple(
+            WorkspaceCapability(
+                executor_id=arm_name,
+                qualified_points_xy_m=qualified_spawn_points_xy_m(arm_name),
+                anchor_xy_m=tuple(getattr(arms, arm_name).initial_cube_xy_m),
+            )
+            for arm_name in arms.__class__.model_fields
+        )
 
 
 def select_arm_for_cube_xy_m(xy_m) -> tuple[str, dict]:
@@ -176,29 +192,15 @@ def select_arm_for_cube_xy_m(xy_m) -> tuple[str, dict]:
     Raises:
         ValueError: If the cube lies outside both qualified pickup regions.
     """
-    config = load_production_config()
+    config = load_pick_place_config()
     xy = (float(xy_m[0]), float(xy_m[1]))
-    tolerance = config.shared.dispatcher_workspace_tolerance_m
-    workspace_distances = {
-        arm: nearest_qualified_distance_m(arm, xy) for arm in ("right", "left")
-    }
-    eligible = [arm for arm, distance in workspace_distances.items() if distance <= tolerance]
-    if not eligible:
-        raise ValueError(
-            "cube is outside both qualified pickup regions: "
-            f"xy={xy}, distances_m={workspace_distances}"
-        )
-    anchor_distances = {
-        arm: math.dist(xy, getattr(config.arms, arm).initial_cube_xy_m)
-        for arm in eligible
-    }
-    selected = min(eligible, key=lambda arm: (anchor_distances[arm], arm))
-    return selected, {
-        "eligible_arms": eligible,
-        "workspace_distances_m": workspace_distances,
-        "anchor_distances_m": anchor_distances,
-        "selection_policy": "qualified-region eligibility then nearest arm-side anchor",
-    }
+    selector = CapabilitySelector(
+        YumiWorkspaceCapabilityProvider(),
+        config.shared.dispatcher_workspace_tolerance_m,
+    )
+    selected, details = selector.select(xy)
+    details["eligible_arms"] = list(details["eligible_executors"])
+    return selected, details
 
 
 def choose_separated_dual_arm_spawn_xy_m(previous_xy_m=None) -> tuple[float, float]:
@@ -212,15 +214,17 @@ def choose_separated_dual_arm_spawn_xy_m(previous_xy_m=None) -> tuple[float, flo
         When no candidate meets the configured separation, the farthest point
         from the previous sample is returned.
     """
+    capabilities = YumiWorkspaceCapabilityProvider().capabilities()
     candidates = tuple(set(
-        interior_qualified_spawn_points_xy_m("right")
-        + interior_qualified_spawn_points_xy_m("left")
+        point
+        for capability in capabilities
+        for point in interior_qualified_spawn_points_xy_m(capability.executor_id)
     ))
     chooser = random.SystemRandom()
     if previous_xy_m is None:
         return chooser.choice(candidates)
     previous = (float(previous_xy_m[0]), float(previous_xy_m[1]))
-    minimum = load_production_config().shared.dispatcher_minimum_sample_separation_m
+    minimum = load_pick_place_config().shared.dispatcher_minimum_sample_separation_m
     separated = [point for point in candidates if math.dist(point, previous) >= minimum]
     if separated:
         return chooser.choice(separated)

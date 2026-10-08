@@ -1,0 +1,134 @@
+[
+  {
+    "label": "pink_casing",
+    "root": "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__deloittesolderingCellraspberryPihousingHolder1_ka1MY0lL",
+    "rigid_body_enabled": true,
+    "kinematic": true,
+    "parts": [
+      {
+        "path": "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__deloittesolderingCellraspberryPihousingHolder1_ka1MY0lL/open_top_collision/bottom",
+        "minimum": [
+          0.04424645878783289,
+          -0.16346327289782456,
+          0.2453921451238451
+        ],
+        "maximum": [
+          0.2526771486819664,
+          0.07099575752151902,
+          0.2493921451238451
+        ],
+        "enabled": true
+      },
+      {
+        "path": "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__deloittesolderingCellraspberryPihousingHolder1_ka1MY0lL/open_top_collision/wall_x_max",
+        "minimum": [
+          0.2496771486819664,
+          -0.16346327289782456,
+          0.24539214512384508
+        ],
+        "maximum": [
+          0.2526771486819664,
+          0.07099575752151902,
+          0.3211397633549284
+        ],
+        "enabled": true
+      },
+      {
+        "path": "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__deloittesolderingCellraspberryPihousingHolder1_ka1MY0lL/open_top_collision/wall_y_min",
+        "minimum": [
+          0.0472464587878329,
+          -0.16346327289782453,
+          0.24539214512384508
+        ],
+        "maximum": [
+          0.2496771486819664,
+          -0.16046327289782453,
+          0.3211397633549284
+        ],
+        "enabled": true
+      },
+      {
+        "path": "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__deloittesolderingCellraspberryPihousingHolder1_ka1MY0lL/open_top_collision/wall_y_max",
+        "minimum": [
+          0.0472464587878329,
+          0.067995757521519,
+          0.24539214512384502
+        ],
+        "maximum": [
+          0.2496771486819664,
+          0.070995757521519,
+          0.32113976335492833
+        ],
+        "enabled": true
+      }
+    ],
+    "has_top_collider": false,
+    "has_front_x_min_collider": false
+  },
+  {
+    "label": "chip_housing",
+    "root": "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__deloitteproductionLineraspberryPihousingPlate1_ka1NZ0lL",
+    "rigid_body_enabled": true,
+    "kinematic": true,
+    "parts": [
+      {
+        "path": "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__deloitteproductionLineraspberryPihousingPlate1_ka1NZ0lL/open_top_collision/bottom",
+        "minimum": [
+          0.013963755545955853,
+          -0.17900982801149026,
+          0.2391760907276898
+        ],
+        "maximum": [
+          0.2560577297303278,
+          0.1002132264297321,
+          0.2431760907276898
+        ],
+        "enabled": true
+      },
+      {
+        "path": "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__deloitteproductionLineraspberryPihousingPlate1_ka1NZ0lL/open_top_collision/wall_x_max",
+        "minimum": [
+          0.25305772973032786,
+          -0.17900982801149026,
+          0.23917609072768975
+        ],
+        "maximum": [
+          0.25605772973032787,
+          0.1002132264297321,
+          0.2956884117581844
+        ],
+        "enabled": true
+      },
+      {
+        "path": "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__deloitteproductionLineraspberryPihousingPlate1_ka1NZ0lL/open_top_collision/wall_y_min",
+        "minimum": [
+          0.016963755545955875,
+          -0.17900982801149026,
+          0.2391760907276898
+        ],
+        "maximum": [
+          0.2530577297303278,
+          -0.17600982801149026,
+          0.29568841175818444
+        ],
+        "enabled": true
+      },
+      {
+        "path": "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__deloitteproductionLineraspberryPihousingPlate1_ka1NZ0lL/open_top_collision/wall_y_max",
+        "minimum": [
+          0.016963755545955903,
+          0.09721322642973206,
+          0.23917609072768975
+        ],
+        "maximum": [
+          0.2530577297303278,
+          0.10021322642973206,
+          0.2956884117581844
+        ],
+        "enabled": true
+      }
+    ],
+    "has_top_collider": false,
+    "has_front_x_min_collider": false
+  }
+]

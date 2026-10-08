@@ -1,4 +1,4 @@
-"""Trajectory composition shared by both production arms."""
+"""Trajectory composition shared by both validated arms."""
 
 import math
 

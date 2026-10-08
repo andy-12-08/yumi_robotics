@@ -1,0 +1,80 @@
+[
+  {
+    "path": "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__PI_HOUSING_05_26_211_xc0",
+    "type": "Xform",
+    "schemas": [
+      "PhysicsRigidBodyAPI",
+      "PhysxRigidBodyAPI",
+      "PhysxConvexHullCollisionAPI",
+      "PhysxConvexDecompositionCollisionAPI",
+      "PhysxTriangleMeshCollisionAPI",
+      "PhysxSDFMeshCollisionAPI",
+      "PhysicsMassAPI",
+      "PhysxContactReportAPI"
+    ],
+    "rigid": true,
+    "collision": false,
+    "rigid_enabled": true
+  },
+  {
+    "path": "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__PI_HOUSING_05_26_211_xc0/Body1",
+    "type": "Xform",
+    "schemas": [],
+    "rigid": false,
+    "collision": false,
+    "rigid_enabled": null
+  },
+  {
+    "path": "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__PI_HOUSING_05_26_211_xc0/Body1/Mesh",
+    "type": "Mesh",
+    "schemas": [
+      "PhysicsCollisionAPI",
+      "PhysicsMeshCollisionAPI",
+      "PhysxCollisionAPI",
+      "PhysxConvexDecompositionCollisionAPI",
+      "MaterialBindingAPI",
+      "PhysxContactReportAPI"
+    ],
+    "rigid": false,
+    "collision": true,
+    "rigid_enabled": null
+  },
+  {
+    "path": "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__PI_HOUSING_05_26_211_xc0/Body1/Looks",
+    "type": "Scope",
+    "schemas": [],
+    "rigid": false,
+    "collision": false,
+    "rigid_enabled": null
+  },
+  {
+    "path": "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__PI_HOUSING_05_26_211_xc0/Body1/Looks/Diffuse_3",
+    "type": "Material",
+    "schemas": [],
+    "rigid": false,
+    "collision": false,
+    "rigid_enabled": null
+  },
+  {
+    "path": "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__PI_HOUSING_05_26_211_xc0/Body1/Looks/Diffuse_3/PreviewSurface",
+    "type": "Shader",
+    "schemas": [
+      "NodeDefAPI"
+    ],
+    "rigid": false,
+    "collision": false,
+    "rigid_enabled": null
+  },
+  {
+    "path": "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__PI_HOUSING_05_26_211_xc0/dynamic_collision_proxy",
+    "type": "Cube",
+    "schemas": [
+      "PhysicsCollisionAPI",
+      "PhysxContactReportAPI",
+      "MaterialBindingAPI"
+    ],
+    "rigid": false,
+    "collision": true,
+    "rigid_enabled": null
+  }
+]

@@ -15,9 +15,9 @@ class RuntimeState(BaseModel):
     )
 
     requested_backend_arm: Literal["left", "right"] | None = None
-    production_task: Any = None
-    production_submission: dict[str, Any] | None = None
-    production_cycle_status: dict[str, Any] | None = None
+    control_task: Any = None
+    control_submission: dict[str, Any] | None = None
+    control_cycle_status: dict[str, Any] | None = None
     controllers: dict[str, Any] = Field(default_factory=dict)
     shared_camera: Any = None
     shared_camera_key: Any = None

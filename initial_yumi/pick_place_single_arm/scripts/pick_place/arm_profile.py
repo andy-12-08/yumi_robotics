@@ -1,10 +1,10 @@
-"""Declarative differences between the left and right production arms."""
+"""Declarative differences between the left and right validated arms."""
 
 from typing import Literal
 
 from pydantic import Field
 
-from .configuration import FrozenConfigModel, load_production_config
+from .configuration import FrozenConfigModel, load_pick_place_config
 
 
 class ArmProfile(FrozenConfigModel):
@@ -46,7 +46,7 @@ def get_arm_profile(name: str) -> ArmProfile:
     name = str(name).lower()
     if name not in ("left", "right"):
         raise ValueError("arm must be 'left' or 'right'")
-    config = load_production_config()
+    config = load_pick_place_config()
     arm = getattr(config.arms, name)
     suffix = "l" if name == "left" else "r"
     joint_order = ("1", "2", "7", "3", "4", "5", "6")
@@ -58,7 +58,7 @@ def get_arm_profile(name: str) -> ArmProfile:
         initial_cube_xy_m=arm.initial_cube_xy_m,
         # Workspace qualification used the baked fixed pose directly; it did
         # not move either active arm to a separate camera-clear pose. Starting
-        # every production plan from the same pose preserves the measured
+        # every control plan from the same pose preserves the measured
         # collision and reachability assumptions.
         observation_pose_deg=arm.fixed_park_deg,
         validated_anchor_pick_xy_m=arm.validated_anchor_pick_xy_m,

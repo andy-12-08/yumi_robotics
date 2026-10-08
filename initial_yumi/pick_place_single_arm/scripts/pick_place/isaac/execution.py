@@ -5,6 +5,7 @@ from typing import Any, Callable
 
 import carb
 from pydantic import BaseModel, ConfigDict, Field
+from manipulation.tasks import PickPlaceProgress, PickPlaceTaskOrchestrator
 
 from pick_place.core.control import JointPositionCommand, RobotCommand
 
@@ -36,6 +37,7 @@ class ExecutionCoordinator:
             config: Camera, retry, gripper, recovery, and timing dependencies.
         """
         self.config = config
+        self.orchestrator = PickPlaceTaskOrchestrator()
 
     def start_after_camera_warmup(self, owner: Any) -> bool:
         """Attempt perception and planning after bounded camera warmup.
@@ -204,26 +206,49 @@ class ExecutionCoordinator:
         """Advance one Isaac update through startup, recovery, and execution.
 
         Args:
-            owner: Active production controller updated by the Kit callback.
+            owner: Active pick-and-place controller updated by the Kit callback.
 
         Side Effects:
             Applies robot commands, records evidence, advances counters, and
-            may pause or finalize the production task.
+            may pause or finalize the control task.
         """
-        if not owner.timeline.is_playing() or owner.done:
+        running = owner.timeline.is_playing()
+        runtime_allowed = (
+            owner.supervisor.check_runtime(owner.frame, owner.attempt)
+            if running and not owner.done and owner.started
+            else True
+        )
+        transition = self.orchestrator.next_transition(PickPlaceProgress(
+            running=running,
+            done=owner.done,
+            was_running=owner.was_playing,
+            ready_for_run=owner.ready_for_play,
+            started=owner.started,
+            runtime_allowed=runtime_allowed,
+            recovery_active=bool(self.config.recovery.active),
+            frame=owner.frame,
+            attempt=owner.attempt,
+        ))
+        if transition.step == "inactive":
             return
-        if not owner.was_playing:
+        if transition.step == "initialize":
             owner.was_playing = True
             if not owner.ready_for_play:
                 owner.reset_scene_for_next_play(stop_timeline=False)
-        if not owner.started:
+            if not owner.started:
+                self.start_after_camera_warmup(owner)
+            return
+        if transition.step == "start_perception":
             self.start_after_camera_warmup(owner)
             return
-        if not owner.supervisor.check_runtime(owner.frame, owner.attempt):
+        if transition.step == "runtime_fault":
             owner.finish(False, owner.supervisor.faults[-1].code)
             owner.timeline.pause()
             return
-        if self.process_recovery(owner) or not self.command_current_frame(owner):
+        if transition.step == "recover":
+            self.process_recovery(owner)
+            return
+        if not self.command_current_frame(owner):
             return
         if owner.attempt_frame in self.config.phase_boundary_frames():
             owner.sample("boundary")

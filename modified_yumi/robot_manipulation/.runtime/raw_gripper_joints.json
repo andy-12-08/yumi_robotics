@@ -1,0 +1,50 @@
+{
+  "joint": {
+    "applied_schemas": [
+      "PhysicsJointStateAPI:linear",
+      "PhysxJointAPI",
+      "PhysicsDriveAPI:linear",
+      "IsaacJointAPI"
+    ],
+    "properties": {
+      "drive:linear:physics:damping": "2.527288415876683e-05",
+      "drive:linear:physics:maxForce": "20.0",
+      "drive:linear:physics:stiffness": "0.06318221241235733",
+      "drive:linear:physics:targetPosition": "0.02500000037252903",
+      "drive:linear:physics:targetVelocity": "0.0",
+      "drive:linear:physics:type": "force",
+      "isaac:physics:AccelerationLimit": "None",
+      "isaac:physics:JerkLimit": "None",
+      "physics:axis": "X",
+      "physics:body0": "None",
+      "physics:body1": "None",
+      "physics:lowerLimit": "0.0",
+      "physics:upperLimit": "0.02500000037252903"
+    }
+  },
+  "joint_m": {
+    "applied_schemas": [
+      "PhysicsJointStateAPI:linear",
+      "PhysxJointAPI",
+      "PhysxMimicJointAPI:rotX",
+      "IsaacJointAPI"
+    ],
+    "properties": {
+      "drive:linear:physics:targetPosition": "-0.004999999888241291",
+      "drive:linear:physics:targetVelocity": "0.0",
+      "isaac:physics:AccelerationLimit": "None",
+      "isaac:physics:JerkLimit": "None",
+      "physics:axis": "X",
+      "physics:body0": "None",
+      "physics:body1": "None",
+      "physics:lowerLimit": "-0.005000000353902578",
+      "physics:upperLimit": "0.030000001192092896",
+      "physxMimicJoint:rotX:dampingRatio": "0.004999999888241291",
+      "physxMimicJoint:rotX:gearing": "-1.0",
+      "physxMimicJoint:rotX:naturalFrequency": "25.0",
+      "physxMimicJoint:rotX:offset": "0.0",
+      "physxMimicJoint:rotX:referenceJoint": "None",
+      "physxMimicJoint:rotX:referenceJointAxis": "rotX"
+    }
+  }
+}

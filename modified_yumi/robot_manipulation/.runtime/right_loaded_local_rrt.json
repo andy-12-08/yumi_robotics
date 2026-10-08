@@ -1,0 +1,13 @@
+{
+  "passed": false,
+  "solution": null,
+  "attempts": [
+    {
+      "goal_kind": "transport",
+      "goal_index": 13,
+      "nodes": 498,
+      "found": false
+    }
+  ],
+  "validity_queries": 2192
+}

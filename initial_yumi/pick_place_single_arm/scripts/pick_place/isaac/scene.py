@@ -72,57 +72,29 @@ def bind_physics_material(prim: Any, material: Any) -> None:
         binding.Bind(material)
 
 
-def set_arm_pose(
-    stage: Usd.Stage,
-    joint_paths: Sequence[str],
-    pose_deg: Sequence[float],
-    update_state: bool = False,
-) -> None:
-    """Command joint drives and optionally synchronize joint state.
-
-    Args:
-        stage: Active USD stage.
-        joint_paths: Revolute-joint prim paths.
-        pose_deg: Joint targets in degrees.
-        update_state: Whether to write joint state immediately.
-    """
-    for path, value in zip(joint_paths, pose_deg):
-        prim = stage.GetPrimAtPath(path)
-        if not prim:
-            continue
-        set_attribute(prim, "drive:angular:physics:targetPosition", float(value), Sdf.ValueTypeNames.Float)
-        set_attribute(prim, "drive:angular:physics:targetVelocity", 0.0, Sdf.ValueTypeNames.Float)
-        set_attribute(prim, "drive:angular:physics:stiffness", 9000.0, Sdf.ValueTypeNames.Float)
-        set_attribute(prim, "drive:angular:physics:damping", 900.0, Sdf.ValueTypeNames.Float)
-        set_attribute(prim, "drive:angular:physics:maxForce", 10000.0, Sdf.ValueTypeNames.Float)
-        if update_state:
-            set_attribute(prim, "state:angular:physics:position", float(value), Sdf.ValueTypeNames.Float)
-            set_attribute(prim, "state:angular:physics:velocity", 0.0, Sdf.ValueTypeNames.Float)
-
-
-class SceneConfig(BaseModel):
-    """Immutable paths and physical properties for a pick/place scene."""
+class RigidObjectSceneConfig(BaseModel):
+    """Describe one box-shaped rigid object and its contact environment."""
 
     model_config = ConfigDict(frozen=True, extra="forbid")
 
     robot_root_path: str = Field(pattern=r"^/")
-    cube_path: str = Field(pattern=r"^/")
-    cube_material_path: str = Field(pattern=r"^/")
-    cube_visual_material_path: str = Field(pattern=r"^/")
+    object_path: str = Field(pattern=r"^/")
+    contact_material_path: str = Field(pattern=r"^/")
+    visual_material_path: str = Field(pattern=r"^/")
     ground_path: str = Field(pattern=r"^/")
     finger_collider_paths: tuple[str, str]
-    cube_size_m: float = Field(gt=0.0)
-    cube_mass_kg: float = Field(gt=0.0)
-    cube_color_rgb: tuple[float, float, float]
+    object_dimensions_m: tuple[float, float, float]
+    object_mass_kg: float = Field(gt=0.0)
+    object_color_rgb: tuple[float, float, float]
     static_friction: float = Field(ge=0.0)
     dynamic_friction: float = Field(ge=0.0)
     contact_offset_m: float = Field(ge=0.0)
 
 
-class PickPlaceScene:
-    """Build and query the USD entities used by pick/place tasks."""
+class RigidObjectSceneAdapter:
+    """Create and query a box-shaped USD rigid object for manipulation tasks."""
 
-    def __init__(self, config: SceneConfig) -> None:
+    def __init__(self, config: RigidObjectSceneConfig) -> None:
         """Initialize scene construction from immutable physical settings.
 
         Args:
@@ -156,7 +128,7 @@ class PickPlaceScene:
         )
 
     def setup_physics(self, stage: Usd.Stage) -> Any:
-        """Configure scene contacts and return the cube material.
+        """Configure scene contacts and return the object contact material.
 
         Args:
             stage: Active USD stage.
@@ -166,7 +138,7 @@ class PickPlaceScene:
         """
         if not stage.GetPrimAtPath("/physicsScene"):
             UsdPhysics.Scene.Define(stage, "/physicsScene")
-        material = UsdShade.Material.Define(stage, self.config.cube_material_path)
+        material = UsdShade.Material.Define(stage, self.config.contact_material_path)
         api = UsdPhysics.MaterialAPI.Apply(material.GetPrim())
         api.CreateStaticFrictionAttr().Set(self.config.static_friction)
         api.CreateDynamicFrictionAttr().Set(self.config.dynamic_friction)
@@ -186,40 +158,41 @@ class PickPlaceScene:
                 bind_physics_material(prim, material)
         return material
 
-    def create_cube(self, stage: Usd.Stage, material: Any, xy_m: Sequence[float], kinematic: bool = False) -> None:
-        """Create the dynamic task cube.
+    def create_rigid_object(self, stage: Usd.Stage, material: Any, xy_m: Sequence[float], kinematic: bool = False) -> None:
+        """Create or reset the configured dynamic box-shaped rigid object.
 
         Args:
             stage: Active USD stage.
             material: Contact material returned by ``setup_physics``.
-            xy_m: Cube-centre XY position in metres.
-            kinematic: Whether to hold the cube kinematic initially.
+            xy_m: Object-centre XY position in metres.
+            kinematic: Whether to hold the object kinematic initially.
         """
-        existing = stage.GetPrimAtPath(self.config.cube_path)
+        existing = stage.GetPrimAtPath(self.config.object_path)
         cube = (
             UsdGeom.Cube(existing)
             if existing and existing.GetTypeName() == "Cube"
-            else UsdGeom.Cube.Define(stage, self.config.cube_path)
+            else UsdGeom.Cube.Define(stage, self.config.object_path)
         )
         prim = cube.GetPrim()
         cube.CreateSizeAttr(1.0)
-        cube.CreateDisplayColorAttr([Gf.Vec3f(*self.config.cube_color_rgb)])
-        visual = UsdShade.Material.Define(stage, self.config.cube_visual_material_path)
-        shader = UsdShade.Shader.Define(stage, self.config.cube_visual_material_path + "/PreviewSurface")
+        cube.CreateDisplayColorAttr([Gf.Vec3f(*self.config.object_color_rgb)])
+        visual = UsdShade.Material.Define(stage, self.config.visual_material_path)
+        shader = UsdShade.Shader.Define(stage, self.config.visual_material_path + "/PreviewSurface")
         shader.CreateIdAttr("UsdPreviewSurface")
-        shader.CreateInput("diffuseColor", Sdf.ValueTypeNames.Color3f).Set(Gf.Vec3f(*self.config.cube_color_rgb))
+        shader.CreateInput("diffuseColor", Sdf.ValueTypeNames.Color3f).Set(Gf.Vec3f(*self.config.object_color_rgb))
         shader.CreateInput("roughness", Sdf.ValueTypeNames.Float).Set(0.35)
         shader.CreateInput("metallic", Sdf.ValueTypeNames.Float).Set(0.0)
         visual.CreateSurfaceOutput().ConnectToSource(shader.ConnectableAPI(), "surface")
         UsdShade.MaterialBindingAPI.Apply(prim).Bind(visual)
-        height = self.config.cube_size_m * 0.5
+        size_x, size_y, size_z = self.config.object_dimensions_m
+        height = size_z * 0.5
         set_translate(prim, [float(xy_m[0]), float(xy_m[1]), height])
-        set_scale(prim, [self.config.cube_size_m] * 3)
+        set_scale(prim, [size_x, size_y, size_z])
         UsdPhysics.CollisionAPI.Apply(prim)
         UsdPhysics.RigidBodyAPI.Apply(prim)
         mass_api = UsdPhysics.MassAPI.Apply(prim)
-        inertia = self.config.cube_mass_kg * self.config.cube_size_m**2 / 6.0
-        mass_api.CreateMassAttr(self.config.cube_mass_kg)
+        inertia = self.config.object_mass_kg * max(self.config.object_dimensions_m) ** 2 / 6.0
+        mass_api.CreateMassAttr(self.config.object_mass_kg)
         mass_api.CreateCenterOfMassAttr().Set(Gf.Vec3f(0.0))
         mass_api.CreateDiagonalInertiaAttr().Set(Gf.Vec3f(inertia))
         set_attribute(prim, "physics:kinematicEnabled", kinematic, Sdf.ValueTypeNames.Bool)

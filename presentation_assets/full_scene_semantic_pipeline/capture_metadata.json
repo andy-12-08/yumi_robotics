@@ -1,0 +1,49 @@
+{
+  "stage": "file:/C:/Users/okafo/OneDrive/Documents/projects/robotics/isaac_sim/yumi/initial_yumi/yumi/yumi_description/urdf/yumi_pick_up_place_stage4_flattened.usd",
+  "source": "single synchronized live Isaac Sim RGB-D frame plus semantic annotator",
+  "camera_position_m": [
+    1.6,
+    -1.6,
+    1.25
+  ],
+  "camera_look_at_m": [
+    0.18,
+    -0.05,
+    0.2
+  ],
+  "semantic_targets": {
+    "/yumi": "robot",
+    "/World/Hold_Test_Cube_35mm": "cube",
+    "/World/Stage4B_Place_Target": "target",
+    "/World/Stage4_Place_Target": "target",
+    "/World/defaultGroundPlane": "ground"
+  },
+  "semantic_id_to_class": {
+    "0": "background",
+    "1": "unlabelled",
+    "2": "cube",
+    "3": "robot",
+    "4": "ground",
+    "5": "target"
+  },
+  "semantic_info_keys": [
+    "idToLabels"
+  ],
+  "depth_range_m": [
+    1.887405276298523,
+    4.473207473754883
+  ],
+  "point_count": 79587,
+  "class_point_counts": {
+    "cube": 111,
+    "ground": 64365,
+    "robot": 15045,
+    "target": 66
+  },
+  "cube_center_m": [
+    0.34925940229485186,
+    -0.21037980605653028,
+    0.024060336025540252
+  ],
+  "cube_center_sample_count": 111
+}

@@ -57,7 +57,9 @@ else:
         ) from exc
     PROJECT_ROOT = discover_project_root(globals().get("__file__"))
 
-from atomic_json import write_json_atomic
+_atomic_json = importlib.import_module("atomic_json")
+_atomic_json = importlib.reload(_atomic_json)
+write_json_atomic = _atomic_json.write_json_atomic
 from controller_lifecycle import release_controller
 
 
@@ -137,20 +139,20 @@ def _clear_application_module_cache():
     moved or renamed on disk.
     """
     runtime = getattr(builtins, "_yumi_runtime_state", None)
-    active_task = getattr(runtime, "production_task", None)
+    active_task = getattr(runtime, "control_task", None)
     if active_task is not None and not active_task.done():
         raise RuntimeError(
             "Cannot reload the connector while a control cycle is running"
         )
     _release_known_application_resources(runtime)
-    roots = ("pick_place",)
+    # RuntimeState is a validated schema, so a source-level field rename must
+    # replace the persistent model rather than reuse an instance of the old
+    # class held by Isaac's long-lived interpreter.
+    setattr(builtins, "_yumi_runtime_state", None)
+    roots = ("manipulation", "pick_place")
     exact = {"project_paths"}
     removed = []
     for name in tuple(sys.modules):
-        # This module owns live Isaac resource handles. Its Pydantic class and
-        # singleton identity must survive reloads of ordinary application code.
-        if name == "pick_place.runtime_state":
-            continue
         if name in exact or any(
             name == root or name.startswith(f"{root}.") for root in roots
         ):
@@ -266,21 +268,6 @@ def _read_command_id():
     return payload.get("id")
 
 
-def _read_command_payload():
-    """Decode the current connector command when it is complete and readable.
-
-    Returns:
-        Decoded command dictionary, or ``None`` when the file is absent,
-        incomplete, locked, or invalid.
-    """
-    if not COMMAND_PATH.exists():
-        return None
-    try:
-        return json.loads(COMMAND_PATH.read_text())
-    except Exception:
-        return None
-
-
 def _write_json(path, payload):
     """Atomically publish connector state despite transient Windows locks.
 
@@ -361,12 +348,19 @@ def _is_allowed_script(path):
     try:
         resolved = Path(path).expanduser().resolve()
         project_root = PROJECT_ROOT.resolve()
+        repository_root = project_root.parents[1]
+        bimanual_root = (
+            repository_root / "modified_yumi" / "robot_manipulation" / "scripts"
+        ).resolve()
     except (OSError, RuntimeError, TypeError, ValueError):
         return False
     return (
         resolved.is_file()
         and resolved.suffix.lower() == ".py"
-        and resolved.is_relative_to(project_root)
+        and (
+            resolved.is_relative_to(project_root)
+            or resolved.is_relative_to(bimanual_root)
+        )
     )
 
 
@@ -516,6 +510,7 @@ def _on_update(_event):
         if now - float(state.get("last_status_time") or 0.0) >= 2.0:
             state["last_status_time"] = now
             _write_status({"heartbeat": True, "update_callback_alive": True})
+        state["last_update_error"] = None
     except BaseException as exc:
         # Never let a transient filesystem or command error unregister Kit's
         # update callback.  The next application update will retry.
@@ -603,7 +598,6 @@ def start_connector():
     # Critical safety behavior: never execute an existing command during connector
     # reload. Running a project script from Script Editor startup can block the
     # Isaac UI; commands should be sent only after this connector is ready.
-    existing = _read_command_payload()
     state["last_command_id"] = _read_command_id()
     stream = omni.kit.app.get_app().get_update_event_stream()
     subscription = stream.create_subscription_to_pop(_on_update, name=f"yumi_simple_file_connector_{int(time.time() * 1000)}")

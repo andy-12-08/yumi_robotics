@@ -1,0 +1,346 @@
+{
+  "next_job": 48,
+  "solutions": [],
+  "attempts": [
+    {
+      "job": 0,
+      "exit_index": 0,
+      "candidate_index": 1,
+      "seed": 0,
+      "found": false
+    },
+    {
+      "job": 1,
+      "exit_index": 0,
+      "candidate_index": 1,
+      "seed": 1,
+      "found": false
+    },
+    {
+      "job": 2,
+      "exit_index": 0,
+      "candidate_index": 1,
+      "seed": 2,
+      "found": false
+    },
+    {
+      "job": 3,
+      "exit_index": 0,
+      "candidate_index": 6,
+      "seed": 0,
+      "found": false
+    },
+    {
+      "job": 4,
+      "exit_index": 0,
+      "candidate_index": 6,
+      "seed": 1,
+      "found": false
+    },
+    {
+      "job": 5,
+      "exit_index": 0,
+      "candidate_index": 6,
+      "seed": 2,
+      "found": false
+    },
+    {
+      "job": 6,
+      "exit_index": 0,
+      "candidate_index": 7,
+      "seed": 0,
+      "found": false
+    },
+    {
+      "job": 7,
+      "exit_index": 0,
+      "candidate_index": 7,
+      "seed": 1,
+      "found": false
+    },
+    {
+      "job": 8,
+      "exit_index": 0,
+      "candidate_index": 7,
+      "seed": 2,
+      "found": false
+    },
+    {
+      "job": 9,
+      "exit_index": 0,
+      "candidate_index": 15,
+      "seed": 0,
+      "found": false
+    },
+    {
+      "job": 10,
+      "exit_index": 0,
+      "candidate_index": 15,
+      "seed": 1,
+      "found": false
+    },
+    {
+      "job": 11,
+      "exit_index": 0,
+      "candidate_index": 15,
+      "seed": 2,
+      "found": false
+    },
+    {
+      "job": 12,
+      "exit_index": 1,
+      "candidate_index": 1,
+      "seed": 0,
+      "found": false
+    },
+    {
+      "job": 13,
+      "exit_index": 1,
+      "candidate_index": 1,
+      "seed": 1,
+      "found": false
+    },
+    {
+      "job": 14,
+      "exit_index": 1,
+      "candidate_index": 1,
+      "seed": 2,
+      "found": false
+    },
+    {
+      "job": 15,
+      "exit_index": 1,
+      "candidate_index": 6,
+      "seed": 0,
+      "found": false
+    },
+    {
+      "job": 16,
+      "exit_index": 1,
+      "candidate_index": 6,
+      "seed": 1,
+      "found": false
+    },
+    {
+      "job": 17,
+      "exit_index": 1,
+      "candidate_index": 6,
+      "seed": 2,
+      "found": false
+    },
+    {
+      "job": 18,
+      "exit_index": 1,
+      "candidate_index": 7,
+      "seed": 0,
+      "found": false
+    },
+    {
+      "job": 19,
+      "exit_index": 1,
+      "candidate_index": 7,
+      "seed": 1,
+      "found": false
+    },
+    {
+      "job": 20,
+      "exit_index": 1,
+      "candidate_index": 7,
+      "seed": 2,
+      "found": false
+    },
+    {
+      "job": 21,
+      "exit_index": 1,
+      "candidate_index": 15,
+      "seed": 0,
+      "found": false
+    },
+    {
+      "job": 22,
+      "exit_index": 1,
+      "candidate_index": 15,
+      "seed": 1,
+      "found": false
+    },
+    {
+      "job": 23,
+      "exit_index": 1,
+      "candidate_index": 15,
+      "seed": 2,
+      "found": false
+    },
+    {
+      "job": 24,
+      "exit_index": 2,
+      "candidate_index": 1,
+      "seed": 0,
+      "found": false
+    },
+    {
+      "job": 25,
+      "exit_index": 2,
+      "candidate_index": 1,
+      "seed": 1,
+      "found": false
+    },
+    {
+      "job": 26,
+      "exit_index": 2,
+      "candidate_index": 1,
+      "seed": 2,
+      "found": false
+    },
+    {
+      "job": 27,
+      "exit_index": 2,
+      "candidate_index": 6,
+      "seed": 0,
+      "found": false
+    },
+    {
+      "job": 28,
+      "exit_index": 2,
+      "candidate_index": 6,
+      "seed": 1,
+      "found": false
+    },
+    {
+      "job": 29,
+      "exit_index": 2,
+      "candidate_index": 6,
+      "seed": 2,
+      "found": false
+    },
+    {
+      "job": 30,
+      "exit_index": 2,
+      "candidate_index": 7,
+      "seed": 0,
+      "found": false
+    },
+    {
+      "job": 31,
+      "exit_index": 2,
+      "candidate_index": 7,
+      "seed": 1,
+      "found": false
+    },
+    {
+      "job": 32,
+      "exit_index": 2,
+      "candidate_index": 7,
+      "seed": 2,
+      "found": false
+    },
+    {
+      "job": 33,
+      "exit_index": 2,
+      "candidate_index": 15,
+      "seed": 0,
+      "found": false
+    },
+    {
+      "job": 34,
+      "exit_index": 2,
+      "candidate_index": 15,
+      "seed": 1,
+      "found": false
+    },
+    {
+      "job": 35,
+      "exit_index": 2,
+      "candidate_index": 15,
+      "seed": 2,
+      "found": false
+    },
+    {
+      "job": 36,
+      "exit_index": 3,
+      "candidate_index": 1,
+      "seed": 0,
+      "found": false
+    },
+    {
+      "job": 37,
+      "exit_index": 3,
+      "candidate_index": 1,
+      "seed": 1,
+      "found": false
+    },
+    {
+      "job": 38,
+      "exit_index": 3,
+      "candidate_index": 1,
+      "seed": 2,
+      "found": false
+    },
+    {
+      "job": 39,
+      "exit_index": 3,
+      "candidate_index": 6,
+      "seed": 0,
+      "found": false
+    },
+    {
+      "job": 40,
+      "exit_index": 3,
+      "candidate_index": 6,
+      "seed": 1,
+      "found": false
+    },
+    {
+      "job": 41,
+      "exit_index": 3,
+      "candidate_index": 6,
+      "seed": 2,
+      "found": false
+    },
+    {
+      "job": 42,
+      "exit_index": 3,
+      "candidate_index": 7,
+      "seed": 0,
+      "found": false
+    },
+    {
+      "job": 43,
+      "exit_index": 3,
+      "candidate_index": 7,
+      "seed": 1,
+      "found": false
+    },
+    {
+      "job": 44,
+      "exit_index": 3,
+      "candidate_index": 7,
+      "seed": 2,
+      "found": false
+    },
+    {
+      "job": 45,
+      "exit_index": 3,
+      "candidate_index": 15,
+      "seed": 0,
+      "found": false
+    },
+    {
+      "job": 46,
+      "exit_index": 3,
+      "candidate_index": 15,
+      "seed": 1,
+      "found": false
+    },
+    {
+      "job": 47,
+      "exit_index": 3,
+      "candidate_index": 15,
+      "seed": 2,
+      "found": false
+    }
+  ],
+  "job_count": 48,
+  "complete": true,
+  "passed": false,
+  "best": null
+}

@@ -8,7 +8,7 @@ from pydantic import BaseModel, Field
 
 
 class SupervisorMode(str, Enum):
-    """Enumerate valid production-cycle lifecycle states."""
+    """Enumerate valid control-cycle lifecycle states."""
     INITIALIZING = "initializing"
     READY = "ready"
     RUNNING = "running"
@@ -28,7 +28,7 @@ class SupervisorPolicy(BaseModel):
 
 
 class FaultRecord(BaseModel):
-    """Record a timestamped production fault and its execution location."""
+    """Record a timestamped control fault and its execution location."""
     code: str
     message: str
     frame: int

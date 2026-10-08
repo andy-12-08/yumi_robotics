@@ -1,13 +1,22 @@
 """Sample the dual-arm workspace and dispatch the appropriate arm."""
 
 from pydantic import BaseModel, ConfigDict
+from manipulation.models import Pose3D
+from manipulation.tasks import PickPlaceTaskRequest
 
 from .launch import launch
-from .configuration import PROJECT_ROOT, load_production_config
+from .configuration import PROJECT_ROOT, load_pick_place_config
+from .object_profile import validated_cube_profile
+from .target_profile import validated_placement_target
 from .workspace import choose_separated_dual_arm_spawn_xy_m, select_arm_for_cube_xy_m
 
 
 HISTORY_PATH = PROJECT_ROOT / ".runtime" / "dispatcher_history.json"
+IDENTITY_ROTATION = (
+    (1.0, 0.0, 0.0),
+    (0.0, 1.0, 0.0),
+    (0.0, 0.0, 1.0),
+)
 
 
 class DispatcherHistory(BaseModel):
@@ -42,10 +51,10 @@ def launch_random_qualified_cube():
     """Sample an interior qualified point and dispatch its eligible arm.
 
     Returns:
-        Production submission metadata including arm-selection diagnostics.
+        Control-cycle submission metadata including arm-selection diagnostics.
 
     Side Effects:
-        Schedules an asynchronous production cycle and, when accepted, persists
+        Schedules an asynchronous control cycle and, when accepted, persists
         the sampled cube position for separation from the next run.
     """
     previous = _load_history().previous_sample_xy_m
@@ -59,10 +68,28 @@ def launch_random_qualified_cube():
             ((cube_xy[0] - previous[0]) ** 2 + (cube_xy[1] - previous[1]) ** 2) ** 0.5
         ),
         "minimum_sample_separation_m": (
-            load_production_config().shared.dispatcher_minimum_sample_separation_m
+            load_pick_place_config().shared.dispatcher_minimum_sample_separation_m
         ),
     })
-    result = launch(arm, initial_cube_xy_m=cube_xy, selection=selection)
+    object_profile = validated_cube_profile()
+    target_profile = validated_placement_target()
+    cube_z = object_profile.dimensions_m[2] * 0.5
+    task_request = PickPlaceTaskRequest(
+        object_id=object_profile.object_id,
+        source_pose=Pose3D(
+            frame="yumi_base",
+            position_m=(cube_xy[0], cube_xy[1], cube_z),
+            rotation=IDENTITY_ROTATION,
+        ),
+        target_pose=target_profile.pose,
+        arm_id=arm,
+        metadata={
+            "selection": selection,
+            "object_profile": object_profile.model_dump(mode="json"),
+            "target_profile": target_profile.model_dump(mode="json"),
+        },
+    )
+    result = launch(task_request, selection=selection)
     if result.get("accepted"):
         _save_sample(cube_xy)
     return result

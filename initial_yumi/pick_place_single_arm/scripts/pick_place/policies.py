@@ -166,12 +166,14 @@ def build_link_collision_policy(
 def build_verification_policy(
     config: VerificationConfig,
     timing: VerificationTiming,
+    placement_tolerance_m: float | None = None,
 ) -> VerificationPolicy:
     """Build physical grasp and placement verification checkpoints.
 
     Args:
         config: Validated grasp, lift, placement, and retry thresholds.
         timing: Current phase lengths used to derive absolute check frames.
+        placement_tolerance_m: Optional target-profile tolerance override.
 
     Returns:
         Verification policy synchronized with the active task sequence.
@@ -195,6 +197,10 @@ def build_verification_policy(
         maximum_pad_distance_m=config.maximum_pad_distance_m,
         maximum_finger_imbalance_m=config.maximum_finger_imbalance_m,
         minimum_lifted_cube_z_m=config.minimum_lifted_cube_z_m,
-        placement_tolerance_m=config.placement_tolerance_m,
+        placement_tolerance_m=(
+            config.placement_tolerance_m
+            if placement_tolerance_m is None
+            else float(placement_tolerance_m)
+        ),
         near_target_recovery_radius_m=config.near_target_recovery_radius_m,
     )

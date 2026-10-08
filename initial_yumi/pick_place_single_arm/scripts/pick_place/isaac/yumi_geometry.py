@@ -23,7 +23,6 @@ class YumiArmGeometry(BaseModel):
     inactive_suffix: Literal["l", "r"]
     active_joint_paths: tuple[str, ...]
     active_urdf_joint_names: tuple[str, ...]
-    inactive_joint_paths: tuple[str, ...]
     inactive_urdf_joint_names: tuple[str, ...]
     gripper_joint_paths: tuple[str, ...]
     finger_link_paths: tuple[str, ...]
@@ -92,9 +91,6 @@ def build_yumi_arm_geometry(arm_name: Literal["left", "right"]) -> YumiArmGeomet
         ),
         active_urdf_joint_names=tuple(
             f"yumi_joint_{joint}_{active}" for joint in _JOINT_ORDER
-        ),
-        inactive_joint_paths=tuple(
-            f"/yumi/joints/yumi_joint_{joint}_{inactive}" for joint in _JOINT_ORDER
         ),
         inactive_urdf_joint_names=tuple(
             f"yumi_joint_{joint}_{inactive}" for joint in _JOINT_ORDER

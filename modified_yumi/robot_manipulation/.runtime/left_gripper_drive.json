@@ -1,0 +1,18 @@
+{
+  "joint": {
+    "state:linear:physics:position": -0.007329283747822046,
+    "state:linear:physics:velocity": -0.006709245499223471,
+    "drive:linear:physics:targetPosition": 0.00800000037997961,
+    "drive:linear:physics:maxForce": 10.0,
+    "physics:lowerLimit": 0.0,
+    "physics:upperLimit": 0.02500000037252903
+  },
+  "joint_m": {
+    "state:linear:physics:position": 0.007850092835724354,
+    "state:linear:physics:velocity": 0.0014402406523004174,
+    "drive:linear:physics:targetPosition": 0.00800000037997961,
+    "drive:linear:physics:maxForce": 10.0,
+    "physics:lowerLimit": 0.0,
+    "physics:upperLimit": 0.02500000037252903
+  }
+}

@@ -1,0 +1,319 @@
+#usda 1.0
+(
+    customLayerData = {
+        string creator = "URDF USD Converter v0.1.3"
+    }
+    defaultPrim = "yumi"
+    doc = """Generated from Composed Stage of root layer C:\\Users\\okafo\\AppData\\Local\\Temp\\tmpw5nr2jx4\\yumi.usdc
+
+
+Generated from Composed Stage of root layer C:\\Users\\okafo\\AppData\\Local\\Temp\\urdf_import_yumi_bkmcsl2w\\usdex_yumi\\yumi.usdc
+
+
+Generated from Composed Stage of root layer C:\\Users\\okafo\\AppData\\Local\\Temp\\urdf_import_yumi_bkmcsl2w\\temp_yumi\\yumi.usd
+"""
+    kilogramsPerUnit = 1
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+over "yumi" (
+    prepend apiSchemas = ["IsaacRobotAPI"]
+)
+{
+    prepend rel isaac:physics:robotJoints = [
+        </yumi/Physics/yumi_base_link_to_body>,
+        </yumi/Physics/yumi_joint_1_r>,
+        </yumi/Physics/yumi_joint_1_l>,
+        </yumi/Physics/yumi_joint_2_r>,
+        </yumi/Physics/yumi_joint_7_r>,
+        </yumi/Physics/yumi_joint_3_r>,
+        </yumi/Physics/yumi_joint_4_r>,
+        </yumi/Physics/yumi_joint_5_r>,
+        </yumi/Physics/yumi_joint_6_r>,
+        </yumi/Physics/yumi_link_7_r_joint>,
+        </yumi/Physics/gripper_r_joint>,
+        </yumi/Physics/gripper_r_joint_m>,
+        </yumi/Physics/yumi_joint_2_l>,
+        </yumi/Physics/yumi_joint_7_l>,
+        </yumi/Physics/yumi_joint_3_l>,
+        </yumi/Physics/yumi_joint_4_l>,
+        </yumi/Physics/yumi_joint_5_l>,
+        </yumi/Physics/yumi_joint_6_l>,
+        </yumi/Physics/yumi_link_7_l_joint>,
+        </yumi/Physics/gripper_l_joint>,
+        </yumi/Physics/gripper_l_joint_m>,
+    ]
+    prepend rel isaac:physics:robotLinks = [
+        </yumi/Geometry/world/yumi_base_link/yumi_body>,
+        </yumi/Geometry/world/yumi_base_link/yumi_body/yumi_link_1_r>,
+        </yumi/Geometry/world/yumi_base_link/yumi_body/yumi_link_1_r/yumi_link_2_r>,
+        </yumi/Geometry/world/yumi_base_link/yumi_body/yumi_link_1_r/yumi_link_2_r/yumi_link_3_r>,
+        </yumi/Geometry/world/yumi_base_link/yumi_body/yumi_link_1_r/yumi_link_2_r/yumi_link_3_r/yumi_link_4_r>,
+        </yumi/Geometry/world/yumi_base_link/yumi_body/yumi_link_1_r/yumi_link_2_r/yumi_link_3_r/yumi_link_4_r/yumi_link_5_r>,
+        </yumi/Geometry/world/yumi_base_link/yumi_body/yumi_link_1_r/yumi_link_2_r/yumi_link_3_r/yumi_link_4_r/yumi_link_5_r/yumi_link_6_r>,
+        </yumi/Geometry/world/yumi_base_link/yumi_body/yumi_link_1_r/yumi_link_2_r/yumi_link_3_r/yumi_link_4_r/yumi_link_5_r/yumi_link_6_r/yumi_link_7_r>,
+        </yumi/Geometry/world/yumi_base_link/yumi_body/yumi_link_1_r/yumi_link_2_r/yumi_link_3_r/yumi_link_4_r/yumi_link_5_r/yumi_link_6_r/yumi_link_7_r/gripper_r_base>,
+        </yumi/Geometry/world/yumi_base_link/yumi_body/yumi_link_1_r/yumi_link_2_r/yumi_link_3_r/yumi_link_4_r/yumi_link_5_r/yumi_link_6_r/yumi_link_7_r/gripper_r_base/gripper_r_finger_r>,
+        </yumi/Geometry/world/yumi_base_link/yumi_body/yumi_link_1_r/yumi_link_2_r/yumi_link_3_r/yumi_link_4_r/yumi_link_5_r/yumi_link_6_r/yumi_link_7_r/gripper_r_base/gripper_r_finger_l>,
+        </yumi/Geometry/world/yumi_base_link/yumi_body/yumi_link_1_l>,
+        </yumi/Geometry/world/yumi_base_link/yumi_body/yumi_link_1_l/yumi_link_2_l>,
+        </yumi/Geometry/world/yumi_base_link/yumi_body/yumi_link_1_l/yumi_link_2_l/yumi_link_3_l>,
+        </yumi/Geometry/world/yumi_base_link/yumi_body/yumi_link_1_l/yumi_link_2_l/yumi_link_3_l/yumi_link_4_l>,
+        </yumi/Geometry/world/yumi_base_link/yumi_body/yumi_link_1_l/yumi_link_2_l/yumi_link_3_l/yumi_link_4_l/yumi_link_5_l>,
+        </yumi/Geometry/world/yumi_base_link/yumi_body/yumi_link_1_l/yumi_link_2_l/yumi_link_3_l/yumi_link_4_l/yumi_link_5_l/yumi_link_6_l>,
+        </yumi/Geometry/world/yumi_base_link/yumi_body/yumi_link_1_l/yumi_link_2_l/yumi_link_3_l/yumi_link_4_l/yumi_link_5_l/yumi_link_6_l/yumi_link_7_l>,
+        </yumi/Geometry/world/yumi_base_link/yumi_body/yumi_link_1_l/yumi_link_2_l/yumi_link_3_l/yumi_link_4_l/yumi_link_5_l/yumi_link_6_l/yumi_link_7_l/gripper_l_base>,
+        </yumi/Geometry/world/yumi_base_link/yumi_body/yumi_link_1_l/yumi_link_2_l/yumi_link_3_l/yumi_link_4_l/yumi_link_5_l/yumi_link_6_l/yumi_link_7_l/gripper_l_base/gripper_l_finger_r>,
+        </yumi/Geometry/world/yumi_base_link/yumi_body/yumi_link_1_l/yumi_link_2_l/yumi_link_3_l/yumi_link_4_l/yumi_link_5_l/yumi_link_6_l/yumi_link_7_l/gripper_l_base/gripper_l_finger_l>,
+    ]
+    token isaac:robotType = "Default"
+
+    over "Geometry"
+    {
+        over "world"
+        {
+            over "yumi_base_link"
+            {
+                over "yumi_body" (
+                    prepend apiSchemas = ["IsaacLinkAPI"]
+                )
+                {
+                    over "yumi_link_1_r" (
+                        prepend apiSchemas = ["IsaacLinkAPI"]
+                    )
+                    {
+                        over "yumi_link_2_r" (
+                            prepend apiSchemas = ["IsaacLinkAPI"]
+                        )
+                        {
+                            over "yumi_link_3_r" (
+                                prepend apiSchemas = ["IsaacLinkAPI"]
+                            )
+                            {
+                                over "yumi_link_4_r" (
+                                    prepend apiSchemas = ["IsaacLinkAPI"]
+                                )
+                                {
+                                    over "yumi_link_5_r" (
+                                        prepend apiSchemas = ["IsaacLinkAPI"]
+                                    )
+                                    {
+                                        over "yumi_link_6_r" (
+                                            prepend apiSchemas = ["IsaacLinkAPI"]
+                                        )
+                                        {
+                                            over "yumi_link_7_r" (
+                                                prepend apiSchemas = ["IsaacLinkAPI"]
+                                            )
+                                            {
+                                                over "gripper_r_base" (
+                                                    prepend apiSchemas = ["IsaacLinkAPI"]
+                                                )
+                                                {
+                                                    over "gripper_r_finger_r" (
+                                                        prepend apiSchemas = ["IsaacLinkAPI"]
+                                                    )
+                                                    {
+                                                    }
+
+                                                    over "gripper_r_finger_l" (
+                                                        prepend apiSchemas = ["IsaacLinkAPI"]
+                                                    )
+                                                    {
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+
+                    over "yumi_link_1_l" (
+                        prepend apiSchemas = ["IsaacLinkAPI"]
+                    )
+                    {
+                        over "yumi_link_2_l" (
+                            prepend apiSchemas = ["IsaacLinkAPI"]
+                        )
+                        {
+                            over "yumi_link_3_l" (
+                                prepend apiSchemas = ["IsaacLinkAPI"]
+                            )
+                            {
+                                over "yumi_link_4_l" (
+                                    prepend apiSchemas = ["IsaacLinkAPI"]
+                                )
+                                {
+                                    over "yumi_link_5_l" (
+                                        prepend apiSchemas = ["IsaacLinkAPI"]
+                                    )
+                                    {
+                                        over "yumi_link_6_l" (
+                                            prepend apiSchemas = ["IsaacLinkAPI"]
+                                        )
+                                        {
+                                            over "yumi_link_7_l" (
+                                                prepend apiSchemas = ["IsaacLinkAPI"]
+                                            )
+                                            {
+                                                over "gripper_l_base" (
+                                                    prepend apiSchemas = ["IsaacLinkAPI"]
+                                                )
+                                                {
+                                                    over "gripper_l_finger_r" (
+                                                        prepend apiSchemas = ["IsaacLinkAPI"]
+                                                    )
+                                                    {
+                                                    }
+
+                                                    over "gripper_l_finger_l" (
+                                                        prepend apiSchemas = ["IsaacLinkAPI"]
+                                                    )
+                                                    {
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    over "Physics"
+    {
+        over "yumi_base_link_to_body" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "yumi_joint_1_r" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "yumi_joint_2_r" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "yumi_joint_7_r" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "yumi_joint_3_r" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "yumi_joint_4_r" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "yumi_joint_5_r" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "yumi_joint_6_r" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "yumi_joint_1_l" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "yumi_joint_2_l" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "yumi_joint_7_l" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "yumi_joint_3_l" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "yumi_joint_4_l" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "yumi_joint_5_l" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "yumi_joint_6_l" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "yumi_link_7_r_joint" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "gripper_r_joint" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "gripper_r_joint_m" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "yumi_link_7_l_joint" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "gripper_l_joint" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "gripper_l_joint_m" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+    }
+}
+

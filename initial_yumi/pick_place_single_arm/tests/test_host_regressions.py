@@ -1,4 +1,4 @@
-"""Host-side regression tests for production configuration and decisions."""
+"""Host-side regression tests for application configuration and decisions."""
 
 from __future__ import annotations
 
@@ -18,7 +18,7 @@ if str(SCRIPTS_DIR) not in sys.path:
 from connector.client import _write_command, format_response
 from connector.models import ConnectorRequest
 from pick_place.arm_profile import get_arm_profile
-from pick_place.configuration import load_production_config, validate_production_resources
+from pick_place.configuration import load_pick_place_config, validate_pick_place_resources
 from pick_place.core.perception import ObjectObservation, ObservationPolicy, validate_observation
 from pick_place.core.camera_perception import (
     CameraFrame,
@@ -46,12 +46,12 @@ from pick_place.workspace import (
 
 
 class ConfigurationTests(unittest.TestCase):
-    """Protect the authoritative production configuration and resources."""
+    """Protect the authoritative application configuration and resources."""
 
     def test_configuration_and_resources_are_valid(self) -> None:
         """Load the configuration and resolve every required repository asset."""
-        config = load_production_config()
-        resources = validate_production_resources()
+        config = load_pick_place_config()
+        resources = validate_pick_place_resources()
 
         self.assertEqual(config.schema_version, 1)
         self.assertEqual(set(resources), {"configuration", "right_workspace", "left_workspace", "yumi_urdf"})
@@ -75,7 +75,7 @@ class WorkspaceTests(unittest.TestCase):
     """Protect qualified-interior sampling and automatic arm selection."""
 
     def test_interior_points_are_qualified(self) -> None:
-        """Ensure production sampling cannot return an unqualified boundary point."""
+        """Ensure control sampling cannot return an unqualified boundary point."""
         for arm in ("right", "left"):
             points = interior_qualified_spawn_points_xy_m(arm)
             self.assertTrue(points)
@@ -83,7 +83,7 @@ class WorkspaceTests(unittest.TestCase):
 
     def test_home_side_points_select_expected_arm(self) -> None:
         """Select the right and left arms for their validated home-side anchors."""
-        config = load_production_config()
+        config = load_pick_place_config()
         self.assertEqual(select_arm_for_cube_xy_m(config.arms.right.initial_cube_xy_m)[0], "right")
         self.assertEqual(select_arm_for_cube_xy_m(config.arms.left.initial_cube_xy_m)[0], "left")
 
@@ -102,14 +102,14 @@ class ConnectorTests(unittest.TestCase):
             ConnectorRequest(project_root=PROJECT_ROOT, action="run_file")
 
     def test_submission_summary_exposes_arm_and_cube(self) -> None:
-        """Keep concise terminal output limited to production submission fields."""
+        """Keep concise terminal output limited to control submission fields."""
         response = {
             "ok": True,
             "task": {
                 "path": "run_pick_place.py",
                 "result": {
                     "submission": {
-                        "message": "Production cycle submitted",
+                        "message": "Control cycle submitted",
                         "arm": "right",
                         "initial_cube_xy_m": [0.34, -0.185],
                         "internal_detail": "hidden",
@@ -307,7 +307,7 @@ class SupervisorTests(unittest.TestCase):
 
 
 class PersistenceTests(unittest.TestCase):
-    """Protect atomic JSON persistence used by production runtime evidence."""
+    """Protect atomic JSON persistence used by control runtime evidence."""
 
     def test_atomic_json_round_trip(self) -> None:
         """Write and decode a complete JSON document without temporary residue."""
@@ -330,7 +330,7 @@ class PersistenceTests(unittest.TestCase):
 
 
 class ReportingTests(unittest.TestCase):
-    """Protect the stable production-result schema."""
+    """Protect the stable control-result schema."""
 
     def test_report_contains_terminal_and_safety_evidence(self) -> None:
         """Build a JSON-compatible report containing required audit fields."""

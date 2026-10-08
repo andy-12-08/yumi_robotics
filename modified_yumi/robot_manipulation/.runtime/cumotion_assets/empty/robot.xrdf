@@ -1,0 +1,64 @@
+format: xrdf
+format_version: 2.0
+
+default_joint_positions:
+  yumi_joint_1_l: -1.2042259935
+  yumi_joint_2_l: -0.8594832769
+  yumi_joint_7_l: 1.7530840669
+  yumi_joint_3_l: 0.4565990506
+  yumi_joint_4_l: -4.2090328374
+  yumi_joint_5_l: 0.7146131956
+  yumi_joint_6_l: -0.8555446896
+  yumi_joint_1_r: 0.0
+  yumi_joint_2_r: 0.0
+  yumi_joint_7_r: 0.0
+  yumi_joint_3_r: 0.0
+  yumi_joint_4_r: 0.0
+  yumi_joint_5_r: 0.0
+  yumi_joint_6_r: 0.0
+  gripper_r_joint: 0.025
+  gripper_l_joint: 0.025
+
+cspace:
+  joint_names:
+    - "yumi_joint_1_l"
+    - "yumi_joint_2_l"
+    - "yumi_joint_7_l"
+    - "yumi_joint_3_l"
+    - "yumi_joint_4_l"
+    - "yumi_joint_5_l"
+    - "yumi_joint_6_l"
+  acceleration_limits: [4.0, 4.0, 5.0, 5.0, 6.0, 6.0, 6.0]
+  jerk_limits: [400.0, 400.0, 500.0, 500.0, 600.0, 600.0, 600.0]
+
+tool_frames: ["gripper_l_tcp"]
+
+world_collision:
+  geometry: "yumi_left_arm_spheres"
+
+geometry:
+  yumi_left_arm_spheres:
+    spheres:
+      yumi_link_1_l:
+        - center: [0.0, 0.0, 0.05]
+          radius: 0.035
+      yumi_link_3_l:
+        - center: [0.0, 0.0, 0.04]
+          radius: 0.035
+      yumi_link_5_l:
+        - center: [0.0, 0.0, 0.03]
+          radius: 0.030
+      yumi_link_7_l:
+        - center: [0.0, 0.0, 0.02]
+          radius: 0.025
+      gripper_l_base:
+        - center: [0.0, 0.0, 0.015]
+          radius: 0.022
+        - center: [0.0, 0.0, 0.045]
+          radius: 0.018
+        - center: [0.0, 0.0, 0.075]
+          radius: 0.018
+        - center: [0.0, 0.0, 0.105]
+          radius: 0.017
+        - center: [0.0, 0.0, 0.130]
+          radius: 0.012

@@ -1,4 +1,4 @@
-"""Typed schema and loader for the single production configuration."""
+"""Typed schema and loader for the pick-and-place application configuration."""
 
 from functools import lru_cache
 from pathlib import Path
@@ -9,16 +9,16 @@ from project_paths import discover_project_root, resolve_project_path, resolve_y
 
 
 PROJECT_ROOT = discover_project_root(__file__)
-PRODUCTION_CONFIG_PATH = resolve_project_path(
+PICK_PLACE_CONFIG_PATH = resolve_project_path(
     "config/yumi_pick_place_config.json",
     project_root=PROJECT_ROOT,
-    description="production configuration",
+    description="pick-and-place configuration",
     must_exist=True,
 )
 
 
 class FrozenConfigModel(BaseModel):
-    """Base model for immutable production configuration."""
+    """Base model for immutable application configuration."""
     model_config = ConfigDict(extra="forbid", frozen=True, allow_inf_nan=False)
 
 
@@ -143,7 +143,7 @@ class PlanningConfig(FrozenConfigModel):
 
 
 class SharedConfig(FrozenConfigModel):
-    """Configuration shared by both production arms."""
+    """Configuration shared by both validated arms."""
     placement_target_xy_m: tuple[float, float]
     maximum_camera_association_distance_m: float = Field(gt=0.0)
     camera_detection_roi_half_width_m: float = Field(gt=0.02, le=0.10)
@@ -169,7 +169,6 @@ class ArmConfig(FrozenConfigModel):
     camera_relative_position_m: tuple[float, float, float]
     initial_cube_xy_m: tuple[float, float]
     fixed_park_deg: tuple[float, float, float, float, float, float, float]
-    camera_xy_calibration_m: tuple[float, float]
     validated_anchor_pick_xy_m: tuple[float, float]
     approach_frames: int = Field(gt=0)
     descend_frames: int = Field(gt=0)
@@ -213,8 +212,8 @@ class ArmsConfig(FrozenConfigModel):
     left: ArmConfig
 
 
-class ProductionConfig(FrozenConfigModel):
-    """Top-level production configuration schema."""
+class PickPlaceConfig(FrozenConfigModel):
+    """Top-level pick-and-place application configuration schema."""
     schema_version: Literal[1]
     name: str = Field(min_length=1)
     shared: SharedConfig
@@ -222,15 +221,15 @@ class ProductionConfig(FrozenConfigModel):
 
 
 @lru_cache(maxsize=1)
-def load_production_config() -> ProductionConfig:
-    """Load and validate the authoritative production configuration."""
-    return ProductionConfig.model_validate_json(
-        PRODUCTION_CONFIG_PATH.read_text(encoding="utf-8")
+def load_pick_place_config() -> PickPlaceConfig:
+    """Load and validate the authoritative pick-and-place configuration."""
+    return PickPlaceConfig.model_validate_json(
+        PICK_PLACE_CONFIG_PATH.read_text(encoding="utf-8")
     )
 
 
-def validate_production_resources() -> dict[str, str]:
-    """Resolve every repository-owned input required by production.
+def validate_pick_place_resources() -> dict[str, str]:
+    """Resolve every repository-owned input required by the application.
 
     Returns:
         Mapping from resource role to its resolved absolute filesystem path.
@@ -238,10 +237,10 @@ def validate_production_resources() -> dict[str, str]:
     Raises:
         FileNotFoundError: If the configuration, either qualified-workspace
             dataset, or the YuMi URDF cannot be found.
-        ValueError: If the production configuration fails schema validation.
+        ValueError: If the application configuration fails schema validation.
     """
-    config = load_production_config()
-    resources = {"configuration": PRODUCTION_CONFIG_PATH}
+    config = load_pick_place_config()
+    resources = {"configuration": PICK_PLACE_CONFIG_PATH}
     for arm_name in ("right", "left"):
         arm = getattr(config.arms, arm_name)
         resources[f"{arm_name}_workspace"] = resolve_project_path(

@@ -1,0 +1,1077 @@
+{
+  "passed": true,
+  "valid": [
+    {
+      "index": 7,
+      "midpoint_m": [
+        0.087,
+        -0.05,
+        0.3095
+      ],
+      "pose_deg": [
+        -98.3243819772206,
+        -85.46436200749532,
+        129.17539054461403,
+        21.78580269483241,
+        -104.88216457345847,
+        123.22846218587411,
+        68.00120236749925
+      ],
+      "contacts": {
+        "l_l": true,
+        "l_r": true,
+        "r_l": false,
+        "r_r": false
+      },
+      "bilateral": true,
+      "opposing": true,
+      "minimum_fixture_separation_m": -0.0005100093549117446,
+      "obstruction_paths": [
+        [
+          "/yumi/gripper_l_finger_r",
+          "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__deloittesolderingCellraspberryPihousingHolder1_ka1MY0lL/tn__H12M005MDM1_rGu4/tn__smallpneumaticpusher1_wLFvJ/Body1/Mesh",
+          "/yumi/gripper_l_finger_r/collisions/finger/node_STL_BINARY_",
+          "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__deloittesolderingCellraspberryPihousingHolder1_ka1MY0lL/tn__H12M005MDM1_rGu4/tn__smallpneumaticpusher1_wLFvJ/Body1/Mesh"
+        ],
+        [
+          "/yumi/gripper_l_finger_r",
+          "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__deloittesolderingCellraspberryPihousingHolder1_ka1MY0lL/tn__H12M005MDM1_rGu4/tn__smallpneumaticpusher1_wLFvJ/Body1/Mesh",
+          "/yumi/gripper_l_finger_r/collisions/finger/node_STL_BINARY_/mesh",
+          "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__deloittesolderingCellraspberryPihousingHolder1_ka1MY0lL/tn__H12M005MDM1_rGu4/tn__smallpneumaticpusher1_wLFvJ/Body1/Mesh"
+        ],
+        [
+          "/yumi/gripper_l_finger_l",
+          "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__deloittesolderingCellraspberryPihousingHolder1_ka1MY0lL/tn__H12M005MDM1_rGu4/tn__H12M005MDMBODY1_lMBX7/Body1/Mesh",
+          "/yumi/gripper_l_finger_l/collisions/finger/node_STL_BINARY_/mesh",
+          "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__deloittesolderingCellraspberryPihousingHolder1_ka1MY0lL/tn__H12M005MDM1_rGu4/tn__H12M005MDMBODY1_lMBX7/Body1/Mesh"
+        ],
+        [
+          "/yumi/gripper_l_finger_l",
+          "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__deloittesolderingCellraspberryPihousingHolder1_ka1MY0lL/tn__H12M005MDM1_rGu4/tn__H12M005MDMBODY1_lMBX7/Body1/Mesh",
+          "/yumi/gripper_l_finger_l/collisions/finger/node_STL_BINARY_",
+          "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__deloittesolderingCellraspberryPihousingHolder1_ka1MY0lL/tn__H12M005MDM1_rGu4/tn__H12M005MDMBODY1_lMBX7/Body1/Mesh"
+        ],
+        [
+          "/yumi/gripper_l_finger_r",
+          "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__deloittesolderingCellraspberryPihousingHolder1_ka1MY0lL/tn__H12M005MDM1_rGu4/tn__H12M005MDMBODY1_lMBX7/Body1/Mesh",
+          "/yumi/gripper_l_finger_r/collisions/finger/node_STL_BINARY_",
+          "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__deloittesolderingCellraspberryPihousingHolder1_ka1MY0lL/tn__H12M005MDM1_rGu4/tn__H12M005MDMBODY1_lMBX7/Body1/Mesh"
+        ],
+        [
+          "/yumi/gripper_l_finger_r",
+          "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__deloittesolderingCellraspberryPihousingHolder1_ka1MY0lL/tn__H12M005MDM1_rGu4/tn__H12M005MDMBODY1_lMBX7/Body1/Mesh",
+          "/yumi/gripper_l_finger_r/collisions/finger/node_STL_BINARY_/mesh",
+          "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__deloittesolderingCellraspberryPihousingHolder1_ka1MY0lL/tn__H12M005MDM1_rGu4/tn__H12M005MDMBODY1_lMBX7/Body1/Mesh"
+        ],
+        [
+          "/yumi/gripper_l_finger_l",
+          "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__deloittesolderingCellraspberryPihousingHolder1_ka1MY0lL/tn__H12M005MDM1_rGu4/tn__smallpneumaticpusher1_wLFvJ/Body1/Mesh",
+          "/yumi/gripper_l_finger_l/collisions/finger/node_STL_BINARY_",
+          "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__deloittesolderingCellraspberryPihousingHolder1_ka1MY0lL/tn__H12M005MDM1_rGu4/tn__smallpneumaticpusher1_wLFvJ/Body1/Mesh"
+        ],
+        [
+          "/yumi/gripper_l_finger_l",
+          "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__deloittesolderingCellraspberryPihousingHolder1_ka1MY0lL/tn__H12M005MDM1_rGu4/tn__smallpneumaticpusher1_wLFvJ/Body1/Mesh",
+          "/yumi/gripper_l_finger_l/collisions/finger/node_STL_BINARY_/mesh",
+          "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__deloittesolderingCellraspberryPihousingHolder1_ka1MY0lL/tn__H12M005MDM1_rGu4/tn__smallpneumaticpusher1_wLFvJ/Body1/Mesh"
+        ]
+      ]
+    }
+  ],
+  "best": {
+    "index": 7,
+    "midpoint_m": [
+      0.087,
+      -0.05,
+      0.3095
+    ],
+    "pose_deg": [
+      -98.3243819772206,
+      -85.46436200749532,
+      129.17539054461403,
+      21.78580269483241,
+      -104.88216457345847,
+      123.22846218587411,
+      68.00120236749925
+    ],
+    "contacts": {
+      "l_l": true,
+      "l_r": true,
+      "r_l": false,
+      "r_r": false
+    },
+    "bilateral": true,
+    "opposing": true,
+    "minimum_fixture_separation_m": -0.0005100093549117446,
+    "obstruction_paths": [
+      [
+        "/yumi/gripper_l_finger_r",
+        "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__deloittesolderingCellraspberryPihousingHolder1_ka1MY0lL/tn__H12M005MDM1_rGu4/tn__smallpneumaticpusher1_wLFvJ/Body1/Mesh",
+        "/yumi/gripper_l_finger_r/collisions/finger/node_STL_BINARY_",
+        "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__deloittesolderingCellraspberryPihousingHolder1_ka1MY0lL/tn__H12M005MDM1_rGu4/tn__smallpneumaticpusher1_wLFvJ/Body1/Mesh"
+      ],
+      [
+        "/yumi/gripper_l_finger_r",
+        "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__deloittesolderingCellraspberryPihousingHolder1_ka1MY0lL/tn__H12M005MDM1_rGu4/tn__smallpneumaticpusher1_wLFvJ/Body1/Mesh",
+        "/yumi/gripper_l_finger_r/collisions/finger/node_STL_BINARY_/mesh",
+        "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__deloittesolderingCellraspberryPihousingHolder1_ka1MY0lL/tn__H12M005MDM1_rGu4/tn__smallpneumaticpusher1_wLFvJ/Body1/Mesh"
+      ],
+      [
+        "/yumi/gripper_l_finger_l",
+        "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__deloittesolderingCellraspberryPihousingHolder1_ka1MY0lL/tn__H12M005MDM1_rGu4/tn__H12M005MDMBODY1_lMBX7/Body1/Mesh",
+        "/yumi/gripper_l_finger_l/collisions/finger/node_STL_BINARY_/mesh",
+        "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__deloittesolderingCellraspberryPihousingHolder1_ka1MY0lL/tn__H12M005MDM1_rGu4/tn__H12M005MDMBODY1_lMBX7/Body1/Mesh"
+      ],
+      [
+        "/yumi/gripper_l_finger_l",
+        "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__deloittesolderingCellraspberryPihousingHolder1_ka1MY0lL/tn__H12M005MDM1_rGu4/tn__H12M005MDMBODY1_lMBX7/Body1/Mesh",
+        "/yumi/gripper_l_finger_l/collisions/finger/node_STL_BINARY_",
+        "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__deloittesolderingCellraspberryPihousingHolder1_ka1MY0lL/tn__H12M005MDM1_rGu4/tn__H12M005MDMBODY1_lMBX7/Body1/Mesh"
+      ],
+      [
+        "/yumi/gripper_l_finger_r",
+        "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__deloittesolderingCellraspberryPihousingHolder1_ka1MY0lL/tn__H12M005MDM1_rGu4/tn__H12M005MDMBODY1_lMBX7/Body1/Mesh",
+        "/yumi/gripper_l_finger_r/collisions/finger/node_STL_BINARY_",
+        "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__deloittesolderingCellraspberryPihousingHolder1_ka1MY0lL/tn__H12M005MDM1_rGu4/tn__H12M005MDMBODY1_lMBX7/Body1/Mesh"
+      ],
+      [
+        "/yumi/gripper_l_finger_r",
+        "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__deloittesolderingCellraspberryPihousingHolder1_ka1MY0lL/tn__H12M005MDM1_rGu4/tn__H12M005MDMBODY1_lMBX7/Body1/Mesh",
+        "/yumi/gripper_l_finger_r/collisions/finger/node_STL_BINARY_/mesh",
+        "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__deloittesolderingCellraspberryPihousingHolder1_ka1MY0lL/tn__H12M005MDM1_rGu4/tn__H12M005MDMBODY1_lMBX7/Body1/Mesh"
+      ],
+      [
+        "/yumi/gripper_l_finger_l",
+        "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__deloittesolderingCellraspberryPihousingHolder1_ka1MY0lL/tn__H12M005MDM1_rGu4/tn__smallpneumaticpusher1_wLFvJ/Body1/Mesh",
+        "/yumi/gripper_l_finger_l/collisions/finger/node_STL_BINARY_",
+        "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__deloittesolderingCellraspberryPihousingHolder1_ka1MY0lL/tn__H12M005MDM1_rGu4/tn__smallpneumaticpusher1_wLFvJ/Body1/Mesh"
+      ],
+      [
+        "/yumi/gripper_l_finger_l",
+        "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__deloittesolderingCellraspberryPihousingHolder1_ka1MY0lL/tn__H12M005MDM1_rGu4/tn__smallpneumaticpusher1_wLFvJ/Body1/Mesh",
+        "/yumi/gripper_l_finger_l/collisions/finger/node_STL_BINARY_/mesh",
+        "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__deloittesolderingCellraspberryPihousingHolder1_ka1MY0lL/tn__H12M005MDM1_rGu4/tn__smallpneumaticpusher1_wLFvJ/Body1/Mesh"
+      ]
+    ]
+  },
+  "candidates": [
+    {
+      "index": 0,
+      "midpoint_m": [
+        0.078,
+        -0.05,
+        0.3095
+      ],
+      "pose_deg": [
+        -98.60789373809666,
+        -86.35362510531445,
+        130.3153325181666,
+        21.750347122367554,
+        -103.68431383887258,
+        124.24227705915096,
+        68.61723814946453
+      ],
+      "contacts": {
+        "l_l": true,
+        "l_r": true,
+        "r_l": false,
+        "r_r": false
+      },
+      "bilateral": true,
+      "opposing": false,
+      "minimum_fixture_separation_m": -0.010749897919595242,
+      "obstruction_paths": [
+        [
+          "/yumi/gripper_l_finger_r",
+          "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__deloittesolderingCellraspberryPihousingHolder1_ka1MY0lL/tn__H12M005MDM1_rGu4/tn__smallpneumaticpusher1_wLFvJ/Body1/Mesh",
+          "/yumi/gripper_l_finger_r/collisions/finger/node_STL_BINARY_/mesh",
+          "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__deloittesolderingCellraspberryPihousingHolder1_ka1MY0lL/tn__H12M005MDM1_rGu4/tn__smallpneumaticpusher1_wLFvJ/Body1/Mesh"
+        ],
+        [
+          "/yumi/gripper_l_finger_r",
+          "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__deloittesolderingCellraspberryPihousingHolder1_ka1MY0lL/tn__H12M005MDM1_rGu4/tn__smallpneumaticpusher1_wLFvJ/Body1/Mesh",
+          "/yumi/gripper_l_finger_r/collisions/finger/node_STL_BINARY_",
+          "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__deloittesolderingCellraspberryPihousingHolder1_ka1MY0lL/tn__H12M005MDM1_rGu4/tn__smallpneumaticpusher1_wLFvJ/Body1/Mesh"
+        ],
+        [
+          "/yumi/gripper_l_finger_r",
+          "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__deloittesolderingCellraspberryPihousingHolder1_ka1MY0lL/tn__H12M005MDM1_rGu4/tn__H12M005MDMPISTON1_iPBz7/Body1/Mesh",
+          "/yumi/gripper_l_finger_r/collisions/finger/node_STL_BINARY_/mesh",
+          "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__deloittesolderingCellraspberryPihousingHolder1_ka1MY0lL/tn__H12M005MDM1_rGu4/tn__H12M005MDMPISTON1_iPBz7/Body1/Mesh"
+        ],
+        [
+          "/yumi/gripper_l_finger_r",
+          "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__deloittesolderingCellraspberryPihousingHolder1_ka1MY0lL/tn__H12M005MDM1_rGu4/tn__H12M005MDMPISTON1_iPBz7/Body1/Mesh",
+          "/yumi/gripper_l_finger_r/collisions/finger/node_STL_BINARY_",
+          "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__deloittesolderingCellraspberryPihousingHolder1_ka1MY0lL/tn__H12M005MDM1_rGu4/tn__H12M005MDMPISTON1_iPBz7/Body1/Mesh"
+        ],
+        [
+          "/yumi/gripper_l_finger_r",
+          "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__deloittesolderingCellraspberryPihousingHolder1_ka1MY0lL/tn__H12M005MDM1_rGu4/tn__H12M005MDMBODY1_lMBX7/Body1/Mesh",
+          "/yumi/gripper_l_finger_r/collisions/finger/node_STL_BINARY_/mesh",
+          "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__deloittesolderingCellraspberryPihousingHolder1_ka1MY0lL/tn__H12M005MDM1_rGu4/tn__H12M005MDMBODY1_lMBX7/Body1/Mesh"
+        ],
+        [
+          "/yumi/gripper_l_finger_r",
+          "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__deloittesolderingCellraspberryPihousingHolder1_ka1MY0lL/tn__H12M005MDM1_rGu4/tn__H12M005MDMBODY1_lMBX7/Body1/Mesh",
+          "/yumi/gripper_l_finger_r/collisions/finger/node_STL_BINARY_",
+          "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__deloittesolderingCellraspberryPihousingHolder1_ka1MY0lL/tn__H12M005MDM1_rGu4/tn__H12M005MDMBODY1_lMBX7/Body1/Mesh"
+        ],
+        [
+          "/yumi/gripper_l_finger_r",
+          "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__deloitteproductionLineraspberryPihousingPlate1_ka1NZ0lL/Body1/Mesh",
+          "/yumi/gripper_l_finger_r/collisions/finger/node_STL_BINARY_/mesh",
+          "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__deloitteproductionLineraspberryPihousingPlate1_ka1NZ0lL/Body1/Mesh"
+        ],
+        [
+          "/yumi/gripper_l_finger_r",
+          "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__deloitteproductionLineraspberryPihousingPlate1_ka1NZ0lL/Body1/Mesh",
+          "/yumi/gripper_l_finger_r/collisions/finger/node_STL_BINARY_",
+          "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__deloitteproductionLineraspberryPihousingPlate1_ka1NZ0lL/Body1/Mesh"
+        ],
+        [
+          "/yumi/gripper_l_finger_l",
+          "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__deloittesolderingCellraspberryPihousingHolder1_ka1MY0lL/tn__H12M005MDM1_rGu4/tn__smallpneumaticpusher1_wLFvJ/Body1/Mesh",
+          "/yumi/gripper_l_finger_l/collisions/finger/node_STL_BINARY_/mesh",
+          "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__deloittesolderingCellraspberryPihousingHolder1_ka1MY0lL/tn__H12M005MDM1_rGu4/tn__smallpneumaticpusher1_wLFvJ/Body1/Mesh"
+        ],
+        [
+          "/yumi/gripper_l_finger_l",
+          "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__deloittesolderingCellraspberryPihousingHolder1_ka1MY0lL/tn__H12M005MDM1_rGu4/tn__smallpneumaticpusher1_wLFvJ/Body1/Mesh",
+          "/yumi/gripper_l_finger_l/collisions/finger/node_STL_BINARY_",
+          "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__deloittesolderingCellraspberryPihousingHolder1_ka1MY0lL/tn__H12M005MDM1_rGu4/tn__smallpneumaticpusher1_wLFvJ/Body1/Mesh"
+        ],
+        [
+          "/yumi/gripper_l_finger_l",
+          "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__deloittesolderingCellraspberryPihousingHolder1_ka1MY0lL/tn__H12M005MDM1_rGu4/tn__H12M005MDMBODY1_lMBX7/Body1/Mesh",
+          "/yumi/gripper_l_finger_l/collisions/finger/node_STL_BINARY_/mesh",
+          "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__deloittesolderingCellraspberryPihousingHolder1_ka1MY0lL/tn__H12M005MDM1_rGu4/tn__H12M005MDMBODY1_lMBX7/Body1/Mesh"
+        ],
+        [
+          "/yumi/gripper_l_finger_l",
+          "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__deloittesolderingCellraspberryPihousingHolder1_ka1MY0lL/tn__H12M005MDM1_rGu4/tn__H12M005MDMBODY1_lMBX7/Body1/Mesh",
+          "/yumi/gripper_l_finger_l/collisions/finger/node_STL_BINARY_",
+          "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__deloittesolderingCellraspberryPihousingHolder1_ka1MY0lL/tn__H12M005MDM1_rGu4/tn__H12M005MDMBODY1_lMBX7/Body1/Mesh"
+        ]
+      ]
+    },
+    {
+      "index": 1,
+      "midpoint_m": [
+        0.078,
+        -0.035,
+        0.3095
+      ],
+      "pose_deg": [
+        -96.35844050913815,
+        -85.82142891254165,
+        130.79076348359013,
+        22.60287017753083,
+        -103.14591274850096,
+        124.64821942007401,
+        67.54189768745206
+      ],
+      "contacts": {
+        "l_l": true,
+        "l_r": true,
+        "r_l": false,
+        "r_r": false
+      },
+      "bilateral": true,
+      "opposing": false,
+      "minimum_fixture_separation_m": -0.0010503120720386505,
+      "obstruction_paths": [
+        [
+          "/yumi/gripper_l_finger_l",
+          "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__deloittesolderingCellraspberryPihousingHolder1_ka1MY0lL/tn__H12M005MDM1_rGu4/tn__H12M005MDMBODY1_lMBX7/Body1/Mesh",
+          "/yumi/gripper_l_finger_l/collisions/finger/node_STL_BINARY_/mesh",
+          "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__deloittesolderingCellraspberryPihousingHolder1_ka1MY0lL/tn__H12M005MDM1_rGu4/tn__H12M005MDMBODY1_lMBX7/Body1/Mesh"
+        ],
+        [
+          "/yumi/gripper_l_finger_l",
+          "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__deloittesolderingCellraspberryPihousingHolder1_ka1MY0lL/tn__H12M005MDM1_rGu4/tn__H12M005MDMBODY1_lMBX7/Body1/Mesh",
+          "/yumi/gripper_l_finger_l/collisions/finger/node_STL_BINARY_",
+          "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__deloittesolderingCellraspberryPihousingHolder1_ka1MY0lL/tn__H12M005MDM1_rGu4/tn__H12M005MDMBODY1_lMBX7/Body1/Mesh"
+        ]
+      ]
+    },
+    {
+      "index": 2,
+      "midpoint_m": [
+        0.078,
+        -0.02,
+        0.3095
+      ],
+      "pose_deg": [
+        -93.7924823745716,
+        -85.00629197928936,
+        131.3259576829252,
+        23.691098981541998,
+        -102.83955707734056,
+        124.44035315235732,
+        65.73719836035178
+      ],
+      "contacts": {
+        "l_l": true,
+        "l_r": true,
+        "r_l": false,
+        "r_r": false
+      },
+      "bilateral": true,
+      "opposing": false,
+      "minimum_fixture_separation_m": -1.7530161358081386e-06,
+      "obstruction_paths": [
+        [
+          "/yumi/gripper_l_finger_r",
+          "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__deloitteproductionLineraspberryPihousingPlate1_ka1NZ0lL/Body1/Mesh",
+          "/yumi/gripper_l_finger_r/collisions/finger/node_STL_BINARY_/mesh",
+          "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__deloitteproductionLineraspberryPihousingPlate1_ka1NZ0lL/Body1/Mesh"
+        ],
+        [
+          "/yumi/gripper_l_finger_r",
+          "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__deloitteproductionLineraspberryPihousingPlate1_ka1NZ0lL/Body1/Mesh",
+          "/yumi/gripper_l_finger_r/collisions/finger/node_STL_BINARY_",
+          "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__deloitteproductionLineraspberryPihousingPlate1_ka1NZ0lL/Body1/Mesh"
+        ]
+      ]
+    },
+    {
+      "index": 3,
+      "midpoint_m": [
+        0.078,
+        -0.005,
+        0.3095
+      ],
+      "pose_deg": [
+        -91.31606113409752,
+        -84.25551917293429,
+        131.81850172369897,
+        24.606601097828293,
+        -102.55194334268126,
+        124.32076760839618,
+        63.978277350384225
+      ],
+      "contacts": {
+        "l_l": false,
+        "l_r": true,
+        "r_l": false,
+        "r_r": false
+      },
+      "bilateral": false,
+      "opposing": false,
+      "minimum_fixture_separation_m": 0.005456961691379547,
+      "obstruction_paths": [
+        [
+          "/yumi/gripper_l_finger_r",
+          "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__deloitteproductionLineraspberryPihousingPlate1_ka1NZ0lL/Body1/Mesh",
+          "/yumi/gripper_l_finger_r/collisions/finger/node_STL_BINARY_",
+          "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__deloitteproductionLineraspberryPihousingPlate1_ka1NZ0lL/Body1/Mesh"
+        ],
+        [
+          "/yumi/gripper_l_finger_r",
+          "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__deloitteproductionLineraspberryPihousingPlate1_ka1NZ0lL/Body1/Mesh",
+          "/yumi/gripper_l_finger_r/collisions/finger/node_STL_BINARY_/mesh",
+          "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__deloitteproductionLineraspberryPihousingPlate1_ka1NZ0lL/Body1/Mesh"
+        ]
+      ]
+    },
+    {
+      "index": 4,
+      "midpoint_m": [
+        0.078,
+        0.01,
+        0.3095
+      ],
+      "pose_deg": [
+        -88.87721730198213,
+        -83.52257690675955,
+        132.28078670778572,
+        25.36641313311167,
+        -102.31661101721836,
+        124.17935309074407,
+        62.117160638943226
+      ],
+      "contacts": {
+        "l_l": false,
+        "l_r": false,
+        "r_l": false,
+        "r_r": false
+      },
+      "bilateral": false,
+      "opposing": false,
+      "minimum_fixture_separation_m": 0.005476558580994606,
+      "obstruction_paths": [
+        [
+          "/yumi/gripper_l_finger_r",
+          "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__deloitteproductionLineraspberryPihousingPlate1_ka1NZ0lL/Body1/Mesh",
+          "/yumi/gripper_l_finger_r/collisions/finger/node_STL_BINARY_/mesh",
+          "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__deloitteproductionLineraspberryPihousingPlate1_ka1NZ0lL/Body1/Mesh"
+        ],
+        [
+          "/yumi/gripper_l_finger_r",
+          "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__deloitteproductionLineraspberryPihousingPlate1_ka1NZ0lL/Body1/Mesh",
+          "/yumi/gripper_l_finger_r/collisions/finger/node_STL_BINARY_",
+          "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__deloitteproductionLineraspberryPihousingPlate1_ka1NZ0lL/Body1/Mesh"
+        ]
+      ]
+    },
+    {
+      "index": 5,
+      "midpoint_m": [
+        0.078,
+        0.025,
+        0.3095
+      ],
+      "pose_deg": [
+        -86.47423540607542,
+        -82.80373851160984,
+        132.71371704648934,
+        25.978113740680172,
+        -102.13651444293154,
+        124.00597449993536,
+        60.14580155556877
+      ],
+      "contacts": {
+        "l_l": false,
+        "l_r": false,
+        "r_l": false,
+        "r_r": false
+      },
+      "bilateral": false,
+      "opposing": false,
+      "minimum_fixture_separation_m": 0.005592036992311478,
+      "obstruction_paths": [
+        [
+          "/yumi/gripper_l_finger_r",
+          "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__deloitteproductionLineraspberryPihousingPlate1_ka1NZ0lL/Body1/Mesh",
+          "/yumi/gripper_l_finger_r/collisions/finger/node_STL_BINARY_/mesh",
+          "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__deloitteproductionLineraspberryPihousingPlate1_ka1NZ0lL/Body1/Mesh"
+        ],
+        [
+          "/yumi/gripper_l_finger_r",
+          "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__deloitteproductionLineraspberryPihousingPlate1_ka1NZ0lL/Body1/Mesh",
+          "/yumi/gripper_l_finger_r/collisions/finger/node_STL_BINARY_",
+          "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__deloitteproductionLineraspberryPihousingPlate1_ka1NZ0lL/Body1/Mesh"
+        ],
+        [
+          "/yumi/gripper_l_finger_r",
+          "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__deloittesolderingCellraspberryPihousingHolder1_ka1MY0lL/tn__SLD123PNEU21_XId5/Body1/Mesh",
+          "/yumi/gripper_l_finger_r/collisions/finger/node_STL_BINARY_/mesh",
+          "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__deloittesolderingCellraspberryPihousingHolder1_ka1MY0lL/tn__SLD123PNEU21_XId5/Body1/Mesh"
+        ],
+        [
+          "/yumi/gripper_l_finger_r",
+          "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__deloittesolderingCellraspberryPihousingHolder1_ka1MY0lL/tn__SLD123PNEU21_XId5/Body1/Mesh",
+          "/yumi/gripper_l_finger_r/collisions/finger/node_STL_BINARY_",
+          "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__deloittesolderingCellraspberryPihousingHolder1_ka1MY0lL/tn__SLD123PNEU21_XId5/Body1/Mesh"
+        ]
+      ]
+    },
+    {
+      "index": 6,
+      "midpoint_m": [
+        0.078,
+        0.04,
+        0.3095
+      ],
+      "pose_deg": [
+        -84.11214400777466,
+        -82.10155782966595,
+        133.11650375175435,
+        26.441776837372778,
+        -102.01217385957614,
+        123.80084839940612,
+        58.069165003582135
+      ],
+      "contacts": {
+        "l_l": false,
+        "l_r": false,
+        "r_l": false,
+        "r_r": false
+      },
+      "bilateral": false,
+      "opposing": false,
+      "minimum_fixture_separation_m": 0.0057059600949287415,
+      "obstruction_paths": [
+        [
+          "/yumi/gripper_l_finger_r",
+          "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__deloittesolderingCellraspberryPihousingHolder1_ka1MY0lL/tn__SLD123PNEU21_XId5/Body1/Mesh",
+          "/yumi/gripper_l_finger_r/collisions/finger/node_STL_BINARY_/mesh",
+          "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__deloittesolderingCellraspberryPihousingHolder1_ka1MY0lL/tn__SLD123PNEU21_XId5/Body1/Mesh"
+        ],
+        [
+          "/yumi/gripper_l_finger_r",
+          "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__deloittesolderingCellraspberryPihousingHolder1_ka1MY0lL/tn__SLD123PNEU21_XId5/Body1/Mesh",
+          "/yumi/gripper_l_finger_r/collisions/finger/node_STL_BINARY_",
+          "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__deloittesolderingCellraspberryPihousingHolder1_ka1MY0lL/tn__SLD123PNEU21_XId5/Body1/Mesh"
+        ],
+        [
+          "/yumi/gripper_l_finger_r",
+          "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__deloitteproductionLineraspberryPihousingPlate1_ka1NZ0lL/Body1/Mesh",
+          "/yumi/gripper_l_finger_r/collisions/finger/node_STL_BINARY_/mesh",
+          "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__deloitteproductionLineraspberryPihousingPlate1_ka1NZ0lL/Body1/Mesh"
+        ],
+        [
+          "/yumi/gripper_l_finger_r",
+          "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__deloitteproductionLineraspberryPihousingPlate1_ka1NZ0lL/Body1/Mesh",
+          "/yumi/gripper_l_finger_r/collisions/finger/node_STL_BINARY_",
+          "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__deloitteproductionLineraspberryPihousingPlate1_ka1NZ0lL/Body1/Mesh"
+        ]
+      ]
+    },
+    {
+      "index": 7,
+      "midpoint_m": [
+        0.087,
+        -0.05,
+        0.3095
+      ],
+      "pose_deg": [
+        -98.3243819772206,
+        -85.46436200749532,
+        129.17539054461403,
+        21.78580269483241,
+        -104.88216457345847,
+        123.22846218587411,
+        68.00120236749925
+      ],
+      "contacts": {
+        "l_l": true,
+        "l_r": true,
+        "r_l": false,
+        "r_r": false
+      },
+      "bilateral": true,
+      "opposing": true,
+      "minimum_fixture_separation_m": -0.0005100093549117446,
+      "obstruction_paths": [
+        [
+          "/yumi/gripper_l_finger_r",
+          "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__deloittesolderingCellraspberryPihousingHolder1_ka1MY0lL/tn__H12M005MDM1_rGu4/tn__smallpneumaticpusher1_wLFvJ/Body1/Mesh",
+          "/yumi/gripper_l_finger_r/collisions/finger/node_STL_BINARY_",
+          "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__deloittesolderingCellraspberryPihousingHolder1_ka1MY0lL/tn__H12M005MDM1_rGu4/tn__smallpneumaticpusher1_wLFvJ/Body1/Mesh"
+        ],
+        [
+          "/yumi/gripper_l_finger_r",
+          "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__deloittesolderingCellraspberryPihousingHolder1_ka1MY0lL/tn__H12M005MDM1_rGu4/tn__smallpneumaticpusher1_wLFvJ/Body1/Mesh",
+          "/yumi/gripper_l_finger_r/collisions/finger/node_STL_BINARY_/mesh",
+          "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__deloittesolderingCellraspberryPihousingHolder1_ka1MY0lL/tn__H12M005MDM1_rGu4/tn__smallpneumaticpusher1_wLFvJ/Body1/Mesh"
+        ],
+        [
+          "/yumi/gripper_l_finger_l",
+          "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__deloittesolderingCellraspberryPihousingHolder1_ka1MY0lL/tn__H12M005MDM1_rGu4/tn__H12M005MDMBODY1_lMBX7/Body1/Mesh",
+          "/yumi/gripper_l_finger_l/collisions/finger/node_STL_BINARY_/mesh",
+          "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__deloittesolderingCellraspberryPihousingHolder1_ka1MY0lL/tn__H12M005MDM1_rGu4/tn__H12M005MDMBODY1_lMBX7/Body1/Mesh"
+        ],
+        [
+          "/yumi/gripper_l_finger_l",
+          "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__deloittesolderingCellraspberryPihousingHolder1_ka1MY0lL/tn__H12M005MDM1_rGu4/tn__H12M005MDMBODY1_lMBX7/Body1/Mesh",
+          "/yumi/gripper_l_finger_l/collisions/finger/node_STL_BINARY_",
+          "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__deloittesolderingCellraspberryPihousingHolder1_ka1MY0lL/tn__H12M005MDM1_rGu4/tn__H12M005MDMBODY1_lMBX7/Body1/Mesh"
+        ],
+        [
+          "/yumi/gripper_l_finger_r",
+          "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__deloittesolderingCellraspberryPihousingHolder1_ka1MY0lL/tn__H12M005MDM1_rGu4/tn__H12M005MDMBODY1_lMBX7/Body1/Mesh",
+          "/yumi/gripper_l_finger_r/collisions/finger/node_STL_BINARY_",
+          "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__deloittesolderingCellraspberryPihousingHolder1_ka1MY0lL/tn__H12M005MDM1_rGu4/tn__H12M005MDMBODY1_lMBX7/Body1/Mesh"
+        ],
+        [
+          "/yumi/gripper_l_finger_r",
+          "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__deloittesolderingCellraspberryPihousingHolder1_ka1MY0lL/tn__H12M005MDM1_rGu4/tn__H12M005MDMBODY1_lMBX7/Body1/Mesh",
+          "/yumi/gripper_l_finger_r/collisions/finger/node_STL_BINARY_/mesh",
+          "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__deloittesolderingCellraspberryPihousingHolder1_ka1MY0lL/tn__H12M005MDM1_rGu4/tn__H12M005MDMBODY1_lMBX7/Body1/Mesh"
+        ],
+        [
+          "/yumi/gripper_l_finger_l",
+          "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__deloittesolderingCellraspberryPihousingHolder1_ka1MY0lL/tn__H12M005MDM1_rGu4/tn__smallpneumaticpusher1_wLFvJ/Body1/Mesh",
+          "/yumi/gripper_l_finger_l/collisions/finger/node_STL_BINARY_",
+          "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__deloittesolderingCellraspberryPihousingHolder1_ka1MY0lL/tn__H12M005MDM1_rGu4/tn__smallpneumaticpusher1_wLFvJ/Body1/Mesh"
+        ],
+        [
+          "/yumi/gripper_l_finger_l",
+          "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__deloittesolderingCellraspberryPihousingHolder1_ka1MY0lL/tn__H12M005MDM1_rGu4/tn__smallpneumaticpusher1_wLFvJ/Body1/Mesh",
+          "/yumi/gripper_l_finger_l/collisions/finger/node_STL_BINARY_/mesh",
+          "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__deloittesolderingCellraspberryPihousingHolder1_ka1MY0lL/tn__H12M005MDM1_rGu4/tn__smallpneumaticpusher1_wLFvJ/Body1/Mesh"
+        ]
+      ]
+    },
+    {
+      "index": 8,
+      "midpoint_m": [
+        0.087,
+        -0.035,
+        0.3095
+      ],
+      "pose_deg": [
+        -96.07074137548472,
+        -84.95556969376767,
+        129.60770963390613,
+        22.646232826875703,
+        -104.36749868450242,
+        123.61422938141344,
+        66.93570959046242
+      ],
+      "contacts": {
+        "l_l": true,
+        "l_r": true,
+        "r_l": false,
+        "r_r": false
+      },
+      "bilateral": true,
+      "opposing": false,
+      "minimum_fixture_separation_m": 0.002629408612847328,
+      "obstruction_paths": [
+        [
+          "/yumi/gripper_l_finger_l",
+          "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__deloittesolderingCellraspberryPihousingHolder1_ka1MY0lL/tn__H12M005MDM1_rGu4/tn__H12M005MDMBODY1_lMBX7/Body1/Mesh",
+          "/yumi/gripper_l_finger_l/collisions/finger/node_STL_BINARY_",
+          "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__deloittesolderingCellraspberryPihousingHolder1_ka1MY0lL/tn__H12M005MDM1_rGu4/tn__H12M005MDMBODY1_lMBX7/Body1/Mesh"
+        ],
+        [
+          "/yumi/gripper_l_finger_l",
+          "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__deloittesolderingCellraspberryPihousingHolder1_ka1MY0lL/tn__H12M005MDM1_rGu4/tn__H12M005MDMBODY1_lMBX7/Body1/Mesh",
+          "/yumi/gripper_l_finger_l/collisions/finger/node_STL_BINARY_/mesh",
+          "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__deloittesolderingCellraspberryPihousingHolder1_ka1MY0lL/tn__H12M005MDM1_rGu4/tn__H12M005MDMBODY1_lMBX7/Body1/Mesh"
+        ]
+      ]
+    },
+    {
+      "index": 9,
+      "midpoint_m": [
+        0.087,
+        -0.02,
+        0.3095
+      ],
+      "pose_deg": [
+        -93.49357645235051,
+        -84.16334084126443,
+        130.09942813796175,
+        23.736917346456504,
+        -104.06265820608863,
+        123.37811993045823,
+        65.13847807348628
+      ],
+      "contacts": {
+        "l_l": true,
+        "l_r": true,
+        "r_l": false,
+        "r_r": false
+      },
+      "bilateral": true,
+      "opposing": false,
+      "minimum_fixture_separation_m": 1.0,
+      "obstruction_paths": []
+    },
+    {
+      "index": 10,
+      "midpoint_m": [
+        0.087,
+        -0.005,
+        0.3095
+      ],
+      "pose_deg": [
+        -91.0086248029939,
+        -83.43593166129702,
+        130.55224564492335,
+        24.651147029040864,
+        -103.77239101899809,
+        123.23262381112893,
+        63.38701479010986
+      ],
+      "contacts": {
+        "l_l": true,
+        "l_r": true,
+        "r_l": false,
+        "r_r": false
+      },
+      "bilateral": true,
+      "opposing": false,
+      "minimum_fixture_separation_m": 1.0,
+      "obstruction_paths": []
+    },
+    {
+      "index": 11,
+      "midpoint_m": [
+        0.087,
+        0.01,
+        0.3095
+      ],
+      "pose_deg": [
+        -88.56236541722278,
+        -82.72744886874007,
+        130.9770409762782,
+        25.408637510180327,
+        -103.53074892012813,
+        123.06499431974188,
+        61.53579851846517
+      ],
+      "contacts": {
+        "l_l": true,
+        "l_r": true,
+        "r_l": false,
+        "r_r": false
+      },
+      "bilateral": true,
+      "opposing": false,
+      "minimum_fixture_separation_m": 0.005899069830775261,
+      "obstruction_paths": [
+        [
+          "/yumi/gripper_l_finger_r",
+          "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__deloitteproductionLineraspberryPihousingPlate1_ka1NZ0lL/Body1/Mesh",
+          "/yumi/gripper_l_finger_r/collisions/finger/node_STL_BINARY_/mesh",
+          "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__deloitteproductionLineraspberryPihousingPlate1_ka1NZ0lL/Body1/Mesh"
+        ],
+        [
+          "/yumi/gripper_l_finger_r",
+          "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__deloitteproductionLineraspberryPihousingPlate1_ka1NZ0lL/Body1/Mesh",
+          "/yumi/gripper_l_finger_r/collisions/finger/node_STL_BINARY_",
+          "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__deloitteproductionLineraspberryPihousingPlate1_ka1NZ0lL/Body1/Mesh"
+        ]
+      ]
+    },
+    {
+      "index": 12,
+      "midpoint_m": [
+        0.087,
+        0.025,
+        0.3095
+      ],
+      "pose_deg": [
+        -86.15291253082933,
+        -82.03393905753838,
+        131.37475686919285,
+        26.01718297019051,
+        -103.3405849227992,
+        122.86494678313778,
+        59.57681117040541
+      ],
+      "contacts": {
+        "l_l": false,
+        "l_r": false,
+        "r_l": false,
+        "r_r": false
+      },
+      "bilateral": false,
+      "opposing": false,
+      "minimum_fixture_separation_m": 0.005409391596913338,
+      "obstruction_paths": [
+        [
+          "/yumi/gripper_l_finger_r",
+          "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__deloittesolderingCellraspberryPihousingHolder1_ka1MY0lL/tn__SLD123PNEU21_XId5/Body1/Mesh",
+          "/yumi/gripper_l_finger_r/collisions/finger/node_STL_BINARY_/mesh",
+          "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__deloittesolderingCellraspberryPihousingHolder1_ka1MY0lL/tn__SLD123PNEU21_XId5/Body1/Mesh"
+        ],
+        [
+          "/yumi/gripper_l_finger_r",
+          "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__deloittesolderingCellraspberryPihousingHolder1_ka1MY0lL/tn__SLD123PNEU21_XId5/Body1/Mesh",
+          "/yumi/gripper_l_finger_r/collisions/finger/node_STL_BINARY_",
+          "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__deloittesolderingCellraspberryPihousingHolder1_ka1MY0lL/tn__SLD123PNEU21_XId5/Body1/Mesh"
+        ],
+        [
+          "/yumi/gripper_l_finger_r",
+          "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__deloitteproductionLineraspberryPihousingPlate1_ka1NZ0lL/Body1/Mesh",
+          "/yumi/gripper_l_finger_r/collisions/finger/node_STL_BINARY_/mesh",
+          "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__deloitteproductionLineraspberryPihousingPlate1_ka1NZ0lL/Body1/Mesh"
+        ],
+        [
+          "/yumi/gripper_l_finger_r",
+          "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__deloitteproductionLineraspberryPihousingPlate1_ka1NZ0lL/Body1/Mesh",
+          "/yumi/gripper_l_finger_r/collisions/finger/node_STL_BINARY_",
+          "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__deloitteproductionLineraspberryPihousingPlate1_ka1NZ0lL/Body1/Mesh"
+        ]
+      ]
+    },
+    {
+      "index": 13,
+      "midpoint_m": [
+        0.087,
+        0.04,
+        0.3095
+      ],
+      "pose_deg": [
+        -83.78537539160381,
+        -81.35775413283108,
+        131.74480650611312,
+        26.47691302927373,
+        -103.20233872055414,
+        122.63288792301017,
+        57.51493564719056
+      ],
+      "contacts": {
+        "l_l": false,
+        "l_r": false,
+        "r_l": false,
+        "r_r": false
+      },
+      "bilateral": false,
+      "opposing": false,
+      "minimum_fixture_separation_m": 0.0036526666954159737,
+      "obstruction_paths": [
+        [
+          "/yumi/gripper_l_finger_r",
+          "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__deloittesolderingCellraspberryPihousingHolder1_ka1MY0lL/tn__SLD123PNEU21_XId5/Body1/Mesh",
+          "/yumi/gripper_l_finger_r/collisions/finger/node_STL_BINARY_/mesh",
+          "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__deloittesolderingCellraspberryPihousingHolder1_ka1MY0lL/tn__SLD123PNEU21_XId5/Body1/Mesh"
+        ],
+        [
+          "/yumi/gripper_l_finger_r",
+          "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__deloittesolderingCellraspberryPihousingHolder1_ka1MY0lL/tn__SLD123PNEU21_XId5/Body1/Mesh",
+          "/yumi/gripper_l_finger_r/collisions/finger/node_STL_BINARY_",
+          "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__deloittesolderingCellraspberryPihousingHolder1_ka1MY0lL/tn__SLD123PNEU21_XId5/Body1/Mesh"
+        ]
+      ]
+    },
+    {
+      "index": 14,
+      "midpoint_m": [
+        0.096,
+        -0.05,
+        0.3095
+      ],
+      "pose_deg": [
+        -98.05831399084735,
+        -84.60399746959729,
+        128.02475104320837,
+        21.76319499051552,
+        -106.09770238136018,
+        122.1968777067094,
+        67.39880044177444
+      ],
+      "contacts": {
+        "l_l": true,
+        "l_r": true,
+        "r_l": false,
+        "r_r": false
+      },
+      "bilateral": true,
+      "opposing": false,
+      "minimum_fixture_separation_m": -0.00017286627553403378,
+      "obstruction_paths": [
+        [
+          "/yumi/gripper_l_finger_r",
+          "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__deloittesolderingCellraspberryPihousingHolder1_ka1MY0lL/tn__H12M005MDM1_rGu4/tn__smallpneumaticpusher1_wLFvJ/Body1/Mesh",
+          "/yumi/gripper_l_finger_r/collisions/finger/node_STL_BINARY_/mesh",
+          "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__deloittesolderingCellraspberryPihousingHolder1_ka1MY0lL/tn__H12M005MDM1_rGu4/tn__smallpneumaticpusher1_wLFvJ/Body1/Mesh"
+        ],
+        [
+          "/yumi/gripper_l_finger_r",
+          "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__deloittesolderingCellraspberryPihousingHolder1_ka1MY0lL/tn__H12M005MDM1_rGu4/tn__smallpneumaticpusher1_wLFvJ/Body1/Mesh",
+          "/yumi/gripper_l_finger_r/collisions/finger/node_STL_BINARY_",
+          "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__deloittesolderingCellraspberryPihousingHolder1_ka1MY0lL/tn__H12M005MDM1_rGu4/tn__smallpneumaticpusher1_wLFvJ/Body1/Mesh"
+        ],
+        [
+          "/yumi/gripper_l_finger_l",
+          "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__deloittesolderingCellraspberryPihousingHolder1_ka1MY0lL/tn__H12M005MDM1_rGu4/tn__smallpneumaticpusher1_wLFvJ/Body1/Mesh",
+          "/yumi/gripper_l_finger_l/collisions/finger/node_STL_BINARY_",
+          "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__deloittesolderingCellraspberryPihousingHolder1_ka1MY0lL/tn__H12M005MDM1_rGu4/tn__smallpneumaticpusher1_wLFvJ/Body1/Mesh"
+        ],
+        [
+          "/yumi/gripper_l_finger_l",
+          "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__deloittesolderingCellraspberryPihousingHolder1_ka1MY0lL/tn__H12M005MDM1_rGu4/tn__smallpneumaticpusher1_wLFvJ/Body1/Mesh",
+          "/yumi/gripper_l_finger_l/collisions/finger/node_STL_BINARY_/mesh",
+          "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__deloittesolderingCellraspberryPihousingHolder1_ka1MY0lL/tn__H12M005MDM1_rGu4/tn__smallpneumaticpusher1_wLFvJ/Body1/Mesh"
+        ]
+      ]
+    },
+    {
+      "index": 15,
+      "midpoint_m": [
+        0.096,
+        -0.035,
+        0.3095
+      ],
+      "pose_deg": [
+        -95.80080710249423,
+        -84.11423256950437,
+        128.42234108697005,
+        22.62552078380807,
+        -105.5894503209073,
+        122.56607274754417,
+        66.33318967465307
+      ],
+      "contacts": {
+        "l_l": true,
+        "l_r": true,
+        "r_l": false,
+        "r_r": false
+      },
+      "bilateral": true,
+      "opposing": false,
+      "minimum_fixture_separation_m": 1.0,
+      "obstruction_paths": []
+    },
+    {
+      "index": 16,
+      "midpoint_m": [
+        0.096,
+        -0.02,
+        0.3095
+      ],
+      "pose_deg": [
+        -93.21417513474304,
+        -83.34523594565219,
+        128.87188493212534,
+        23.715759326157706,
+        -105.28395987091716,
+        122.30381788189298,
+        64.54240339254349
+      ],
+      "contacts": {
+        "l_l": true,
+        "l_r": true,
+        "r_l": false,
+        "r_r": false
+      },
+      "bilateral": true,
+      "opposing": false,
+      "minimum_fixture_separation_m": 1.0,
+      "obstruction_paths": []
+    },
+    {
+      "index": 17,
+      "midpoint_m": [
+        0.096,
+        -0.005,
+        0.3095
+      ],
+      "pose_deg": [
+        -90.721905738521,
+        -82.6414765665206,
+        129.2856702809666,
+        24.628434307725286,
+        -104.99108793033952,
+        122.13376917872563,
+        62.79942129214013
+      ],
+      "contacts": {
+        "l_l": true,
+        "l_r": true,
+        "r_l": false,
+        "r_r": false
+      },
+      "bilateral": true,
+      "opposing": false,
+      "minimum_fixture_separation_m": 1.0,
+      "obstruction_paths": []
+    },
+    {
+      "index": 18,
+      "midpoint_m": [
+        0.096,
+        0.01,
+        0.3095
+      ],
+      "pose_deg": [
+        -88.26947484483406,
+        -81.9577022507854,
+        129.6737259810645,
+        25.383504759570606,
+        -104.74331461119245,
+        121.94124676117629,
+        60.959155396952234
+      ],
+      "contacts": {
+        "l_l": true,
+        "l_r": true,
+        "r_l": false,
+        "r_r": false
+      },
+      "bilateral": true,
+      "opposing": false,
+      "minimum_fixture_separation_m": 1.0,
+      "obstruction_paths": []
+    },
+    {
+      "index": 19,
+      "midpoint_m": [
+        0.096,
+        0.025,
+        0.3095
+      ],
+      "pose_deg": [
+        -85.85486139396974,
+        -81.28976717525082,
+        130.0370487617268,
+        25.988841829738227,
+        -104.54329317554172,
+        121.7158716615,
+        59.013510171475666
+      ],
+      "contacts": {
+        "l_l": true,
+        "l_r": true,
+        "r_l": false,
+        "r_r": false
+      },
+      "bilateral": true,
+      "opposing": false,
+      "minimum_fixture_separation_m": 0.0037713900674134493,
+      "obstruction_paths": [
+        [
+          "/yumi/gripper_l_finger_r",
+          "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__deloittesolderingCellraspberryPihousingHolder1_ka1MY0lL/tn__SLD123PNEU21_XId5/Body1/Mesh",
+          "/yumi/gripper_l_finger_r/collisions/finger/node_STL_BINARY_/mesh",
+          "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__deloittesolderingCellraspberryPihousingHolder1_ka1MY0lL/tn__SLD123PNEU21_XId5/Body1/Mesh"
+        ],
+        [
+          "/yumi/gripper_l_finger_r",
+          "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__deloittesolderingCellraspberryPihousingHolder1_ka1MY0lL/tn__SLD123PNEU21_XId5/Body1/Mesh",
+          "/yumi/gripper_l_finger_r/collisions/finger/node_STL_BINARY_",
+          "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__deloittesolderingCellraspberryPihousingHolder1_ka1MY0lL/tn__SLD123PNEU21_XId5/Body1/Mesh"
+        ]
+      ]
+    },
+    {
+      "index": 20,
+      "midpoint_m": [
+        0.096,
+        0.04,
+        0.3095
+      ],
+      "pose_deg": [
+        -83.48323875745132,
+        -80.63982186967435,
+        130.37524831993363,
+        26.444628915900523,
+        -104.39138497206261,
+        121.4582300181051,
+        56.967268298219395
+      ],
+      "contacts": {
+        "l_l": false,
+        "l_r": false,
+        "r_l": false,
+        "r_r": false
+      },
+      "bilateral": false,
+      "opposing": false,
+      "minimum_fixture_separation_m": -2.6129382604267448e-05,
+      "obstruction_paths": [
+        [
+          "/yumi/gripper_l_finger_l",
+          "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__deloittesolderingCellraspberryPihousingHolder1_ka1MY0lL/tn__SLD123PNEU21_XId5/Body1/Mesh",
+          "/yumi/gripper_l_finger_l/collisions/finger/node_STL_BINARY_",
+          "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__deloittesolderingCellraspberryPihousingHolder1_ka1MY0lL/tn__SLD123PNEU21_XId5/Body1/Mesh"
+        ],
+        [
+          "/yumi/gripper_l_finger_l",
+          "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__deloittesolderingCellraspberryPihousingHolder1_ka1MY0lL/tn__SLD123PNEU21_XId5/Body1/Mesh",
+          "/yumi/gripper_l_finger_l/collisions/finger/node_STL_BINARY_/mesh",
+          "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__deloittesolderingCellraspberryPihousingHolder1_ka1MY0lL/tn__SLD123PNEU21_XId5/Body1/Mesh"
+        ],
+        [
+          "/yumi/gripper_l_finger_r",
+          "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__deloittesolderingCellraspberryPihousingHolder1_ka1MY0lL/tn__SLD123PNEU21_XId5/Body1/Mesh",
+          "/yumi/gripper_l_finger_r/collisions/finger/node_STL_BINARY_/mesh",
+          "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__deloittesolderingCellraspberryPihousingHolder1_ka1MY0lL/tn__SLD123PNEU21_XId5/Body1/Mesh"
+        ],
+        [
+          "/yumi/gripper_l_finger_r",
+          "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__deloittesolderingCellraspberryPihousingHolder1_ka1MY0lL/tn__SLD123PNEU21_XId5/Body1/Mesh",
+          "/yumi/gripper_l_finger_r/collisions/finger/node_STL_BINARY_",
+          "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__deloittesolderingCellraspberryPihousingHolder1_ka1MY0lL/tn__SLD123PNEU21_XId5/Body1/Mesh"
+        ]
+      ]
+    }
+  ]
+}

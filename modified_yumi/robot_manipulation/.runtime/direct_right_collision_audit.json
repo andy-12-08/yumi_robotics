@@ -1,0 +1,124 @@
+{
+  "home": {
+    "world_collision": true,
+    "self_collision": false,
+    "minimum_world_distance_m": -0.017613208846464223,
+    "self_collision_frames": [],
+    "collisions": [
+      {
+        "sphere_index": 7,
+        "sphere_frame": "yumi_link_3_r",
+        "sphere_center_base_m": [
+          -0.06950094995948308,
+          -0.21509568715698826,
+          0.5108927700414562
+        ],
+        "sphere_center_world_m": [
+          -0.38616848501196943,
+          -0.15963802551591694,
+          0.7082323346033
+        ],
+        "obstacle_index": 12,
+        "obstacle_path": "/planner/housing/3"
+      },
+      {
+        "sphere_index": 7,
+        "sphere_frame": "yumi_link_3_r",
+        "sphere_center_base_m": [
+          -0.06950094995948308,
+          -0.21509568715698826,
+          0.5108927700414562
+        ],
+        "sphere_center_world_m": [
+          -0.38616848501196943,
+          -0.15963802551591694,
+          0.7082323346033
+        ],
+        "obstacle_index": 13,
+        "obstacle_path": "/planner/housing/4"
+      }
+    ]
+  },
+  "home_clear": {
+    "world_collision": true,
+    "self_collision": false,
+    "minimum_world_distance_m": -0.017187801205022602,
+    "self_collision_frames": [],
+    "collisions": [
+      {
+        "sphere_index": 7,
+        "sphere_frame": "yumi_link_3_r",
+        "sphere_center_base_m": [
+          -0.0690133988412901,
+          -0.21673251949216493,
+          0.5116680921931115
+        ],
+        "sphere_center_world_m": [
+          -0.38628067120369514,
+          -0.16134223807446627,
+          0.7090076567549554
+        ],
+        "obstacle_index": 12,
+        "obstacle_path": "/planner/housing/3"
+      },
+      {
+        "sphere_index": 7,
+        "sphere_frame": "yumi_link_3_r",
+        "sphere_center_base_m": [
+          -0.0690133988412901,
+          -0.21673251949216493,
+          0.5116680921931115
+        ],
+        "sphere_center_world_m": [
+          -0.38628067120369514,
+          -0.16134223807446627,
+          0.7090076567549554
+        ],
+        "obstacle_index": 13,
+        "obstacle_path": "/planner/housing/4"
+      }
+    ]
+  },
+  "home_exit": {
+    "world_collision": false,
+    "self_collision": false,
+    "minimum_world_distance_m": 0.0010626314532360334,
+    "self_collision_frames": [],
+    "collisions": []
+  },
+  "grasp": {
+    "world_collision": false,
+    "self_collision": false,
+    "minimum_world_distance_m": 0.000138717592775367,
+    "self_collision_frames": [],
+    "collisions": []
+  },
+  "pregrasp_1": {
+    "world_collision": false,
+    "self_collision": false,
+    "minimum_world_distance_m": 0.0012237349181567214,
+    "self_collision_frames": [],
+    "collisions": []
+  },
+  "pregrasp_6": {
+    "world_collision": false,
+    "self_collision": false,
+    "minimum_world_distance_m": 0.002480706553572326,
+    "self_collision_frames": [],
+    "collisions": []
+  },
+  "pregrasp_7": {
+    "world_collision": false,
+    "self_collision": false,
+    "minimum_world_distance_m": 0.0017489811509547593,
+    "self_collision_frames": [],
+    "collisions": []
+  },
+  "pregrasp_15": {
+    "world_collision": false,
+    "self_collision": false,
+    "minimum_world_distance_m": 0.0035444088613963143,
+    "self_collision_frames": [],
+    "collisions": []
+  }
+}

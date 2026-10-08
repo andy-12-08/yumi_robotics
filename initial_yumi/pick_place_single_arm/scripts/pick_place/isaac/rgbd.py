@@ -202,7 +202,7 @@ class ChromaticCubeRgbdPoseEstimator:
         if self.minimum_green_blue_ratio is not None:
             green_blue_ratio = rgb[..., 1] / np.maximum(rgb[..., 2], 1e-9)
             mask &= green_blue_ratio >= self.minimum_green_blue_ratio
-        rows, columns = np.nonzero(mask)
+        rows, _ = np.nonzero(mask)
         self._last_rgb = rgb
         self._last_chromatic_pixel_count = len(rows)
         if len(rows) < self.minimum_pixels:

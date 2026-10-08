@@ -1,4 +1,4 @@
-"""Single production launch workflow shared by both YuMi arms."""
+"""Single control-cycle launch workflow shared by both YuMi arms."""
 
 import asyncio
 from uuid import uuid4
@@ -6,19 +6,19 @@ from uuid import uuid4
 import omni.kit.app
 import omni.timeline
 import omni.usd
-from .arm_profile import get_arm_profile
-from .configuration import PROJECT_ROOT, load_production_config
+from manipulation.tasks import PickPlaceTaskRequest
+from .configuration import PROJECT_ROOT, load_pick_place_config
 from .core.control import JointPositionCommand, RobotCommand
 from controller_lifecycle import release_controller
 
 from .controller import create_controller, load_backend
-from .isaac.scene import set_arm_pose
+from .isaac.yumi_robot import YumiRobotDefinition
 from atomic_json import write_json_atomic
 from .runtime_state import runtime_state
 
 
 RESULT_DIR = PROJECT_ROOT / ".runtime" / "results"
-ACTIVE_RUN_PATH = PROJECT_ROOT / ".runtime" / "active_production_run.json"
+ACTIVE_RUN_PATH = PROJECT_ROOT / ".runtime" / "active_control_run.json"
 RGBD_DIAGNOSTICS_PATH = PROJECT_ROOT / ".runtime" / "rgbd_estimator_diagnostics.json"
 
 
@@ -27,7 +27,7 @@ def _begin_run(arm: str, run_id: str, initial_cube_xy_m):
 
     Args:
         arm: Selected arm name.
-        run_id: Unique production-cycle identifier.
+        run_id: Unique control-cycle identifier.
         initial_cube_xy_m: Requested cube XY position in metres.
 
     Returns:
@@ -49,15 +49,15 @@ def _begin_run(arm: str, run_id: str, initial_cube_xy_m):
         "status": "submitted",
     }
     write_json_atomic(ACTIVE_RUN_PATH, payload)
-    runtime_state().production_cycle_status = payload
+    runtime_state().control_cycle_status = payload
     return payload
 
 
 def _complete_run(run_id: str, arm: str, passed: bool, returned_to_park: bool, reason=None):
-    """Publish terminal task and parking status for one production run.
+    """Publish terminal task and parking status for one control run.
 
     Args:
-        run_id: Unique production-cycle identifier.
+        run_id: Unique control-cycle identifier.
         arm: Arm that executed the cycle.
         passed: Whether pick-and-place verification succeeded.
         returned_to_park: Whether the arm safely reached its fixed park pose.
@@ -72,7 +72,7 @@ def _complete_run(run_id: str, arm: str, passed: bool, returned_to_park: bool, r
         "reason": reason,
     }
     write_json_atomic(ACTIVE_RUN_PATH, payload)
-    runtime_state().production_cycle_status = payload
+    runtime_state().control_cycle_status = payload
 
 
 async def run(arm: str, initial_cube_xy_m, run_id: str):
@@ -89,33 +89,35 @@ async def run(arm: str, initial_cube_xy_m, run_id: str):
     Side Effects:
         Resets the scene, runs simulation callbacks, and publishes terminal status.
     """
-    config = load_production_config()
-    profile = get_arm_profile(arm)
-    left_profile = get_arm_profile("left")
-    right_profile = get_arm_profile("right")
+    config = load_pick_place_config()
+    profile = YumiRobotDefinition.for_arm(arm).profile
     backend = load_backend(arm)
     app = omni.kit.app.get_app()
     stage = omni.usd.get_context().get_stage()
     timeline = omni.timeline.get_timeline_interface()
 
-    await _prepare_scene(app, stage, timeline, backend, left_profile, right_profile)
+    scene_adapters = tuple(
+        YumiRobotDefinition.for_arm(arm_name).create_adapter(stage)
+        for arm_name in ("left", "right")
+    )
+    await _prepare_scene(app, timeline, scene_adapters)
 
     backend, controller, profile = create_controller(
-        profile.name, initial_cube_xy_m, production_run_id=run_id
+        profile.name, initial_cube_xy_m, run_id=run_id
     )
     controller.run_id = run_id
     try:
         controller.prepare()
     finally:
-        backend.PRODUCTION_INITIAL_CUBE_XY = None
+        backend.INITIAL_OBJECT_XY = None
     controller.timeline.play()
-    return_path, return_plan_error = await _await_execution(app, controller, backend, profile)
-    task_passed = bool(getattr(controller, "production_task_passed", False))
-    task_reason = getattr(controller, "production_task_reason", None)
+    return_path, return_plan_error = await _await_execution(app, controller, backend)
+    task_passed = bool(getattr(controller, "control_task_passed", False))
+    task_reason = getattr(controller, "control_task_reason", None)
 
     try:
         await _return_to_park(
-            app, controller, backend, profile, return_path, return_plan_error
+            app, controller, backend, return_path, return_plan_error
         )
     except Exception as exc:
         park_reason = f"return_to_park_failed:{exc}"
@@ -126,20 +128,17 @@ async def run(arm: str, initial_cube_xy_m, run_id: str):
         return controller
 
     _complete_run(run_id, profile.name, task_passed, True, task_reason)
-    runtime_state().production_cycle_status["configuration_name"] = config.name
+    runtime_state().control_cycle_status["configuration_name"] = config.name
     return controller
 
 
-async def _prepare_scene(app, stage, timeline, backend, left_profile, right_profile):
+async def _prepare_scene(app, timeline, robot_adapters):
     """Stop stale control and restore both arms before controller creation.
 
     Args:
         app: Isaac application update interface.
-        stage: Active USD stage.
         timeline: Isaac timeline interface.
-        backend: Active arm backend module.
-        left_profile: Validated left-arm profile.
-        right_profile: Validated right-arm profile.
+        robot_adapters: Robot adapters for every arm restored before execution.
 
     Side Effects:
         Stops playback, releases prior controllers, commands both ready poses,
@@ -154,24 +153,19 @@ async def _prepare_scene(app, stage, timeline, backend, left_profile, right_prof
     timeline.stop()
     for _ in range(10):
         await app.next_update_async()
-    set_arm_pose(
-        stage, left_profile.joint_names, left_profile.ready_pose_deg, update_state=True
-    )
-    set_arm_pose(
-        stage, right_profile.joint_names, right_profile.ready_pose_deg, update_state=True
-    )
+    for robot_adapter in robot_adapters:
+        robot_adapter.set_park_pose(update_state=True)
     for _ in range(5):
         await app.next_update_async()
 
 
-async def _await_execution(app, controller, backend, profile):
+async def _await_execution(app, controller, backend):
     """Advance execution while opportunistically planning the final retreat.
 
     Args:
         app: Isaac application update interface.
-        controller: Active production controller.
+        controller: Active pick-and-place controller.
         backend: Active arm backend module.
-        profile: Selected arm profile.
 
     Returns:
         Optional planned return path and optional exception captured while planning.
@@ -182,12 +176,12 @@ async def _await_execution(app, controller, backend, profile):
         if return_path is None and return_plan_error is None and controller.phase == "retreat":
             try:
                 return_goal = _nearest_equivalent_goal(
-                    profile.ready_pose_deg,
+                    controller.robot_controller.park_pose_deg,
                     controller.place_above_pose,
-                    backend.JOINT_LIMITS_DEG,
+                    controller.robot_controller.joint_limits_deg,
                 )
                 return_path = controller.plan_cumotion_segment(
-                    f"{profile.name}_retreat_to_fixed_park",
+                    f"{controller.robot_controller.arm_id}_retreat_to_fixed_park",
                     controller.place_above_pose,
                     return_goal,
                 )
@@ -198,14 +192,13 @@ async def _await_execution(app, controller, backend, profile):
     return return_path, return_plan_error
 
 
-async def _return_to_park(app, controller, backend, profile, return_path, return_plan_error):
+async def _return_to_park(app, controller, backend, return_path, return_plan_error):
     """Plan any missing retreat and command the validated fixed park path.
 
     Args:
         app: Isaac application update interface.
-        controller: Completed production controller.
+        controller: Completed pick-and-place controller.
         backend: Active arm backend module.
-        profile: Selected arm profile containing the fixed park pose.
         return_path: Optional path preplanned during task retreat.
         return_plan_error: Optional preplanning exception to propagate.
 
@@ -213,16 +206,13 @@ async def _return_to_park(app, controller, backend, profile, return_path, return
         RuntimeError: If a required return path could not be planned safely.
     """
     return_goal = _nearest_equivalent_goal(
-        profile.ready_pose_deg, controller.last_command_pose, backend.JOINT_LIMITS_DEG
+        controller.robot_controller.park_pose_deg,
+        controller.last_command_pose,
+        controller.robot_controller.joint_limits_deg,
     )
     if not controller.started:
-        set_arm_pose(
-            controller.stage,
-            profile.joint_names,
-            profile.ready_pose_deg,
-            update_state=True,
-        )
-        controller.last_command_pose = list(profile.ready_pose_deg)
+        controller.robot_controller.set_park_pose(update_state=True)
+        controller.last_command_pose = list(controller.robot_controller.park_pose_deg)
         for _ in range(2):
             await app.next_update_async()
         return
@@ -237,7 +227,7 @@ async def _return_to_park(app, controller, backend, profile, return_path, return
                 f"Preplanned return to fixed park failed: {return_plan_error}"
             ) from return_plan_error
         return_path = controller.plan_cumotion_segment(
-            f"{profile.name}_retreat_to_fixed_park",
+            f"{controller.robot_controller.arm_id}_retreat_to_fixed_park",
             controller.last_command_pose,
             return_goal,
         )
@@ -278,30 +268,33 @@ def _nearest_equivalent_goal(goal_deg, reference_deg, joint_limits_deg):
     return result
 
 
-def launch(arm: str, initial_cube_xy_m, selection=None):
-    """Schedule one asynchronous production cycle if no cycle is active.
+def launch(request: PickPlaceTaskRequest, selection=None):
+    """Schedule one asynchronous control cycle if no cycle is active.
 
     Args:
-        arm: Selected logical arm name.
-        initial_cube_xy_m: Expected initial cube XY position in metres.
+        request: Neutral object-transfer request with selected arm and poses.
         selection: Optional automatic-dispatch diagnostics.
 
     Returns:
         Accepted submission metadata, or a rejection explaining that another
-        production cycle remains active.
+        control cycle remains active.
     """
-    old_task = runtime_state().production_task
+    if request.arm_id not in ("left", "right"):
+        raise ValueError("pick-place request must select the left or right arm")
+    arm = request.arm_id
+    initial_cube_xy_m = tuple(request.source_pose.position_m[:2])
+    old_task = runtime_state().control_task
     if old_task is not None and not old_task.done():
         return {
             "accepted": False,
             "arm": arm,
-            "message": "A production cycle is already running; wait for it to finish",
+            "message": "A control cycle is already running; wait for it to finish",
         }
     initial_cube_xy_m = tuple(float(value) for value in initial_cube_xy_m)
-    run_id = f"production-{uuid4().hex}"
+    run_id = f"control-{uuid4().hex}"
     _begin_run(arm, run_id, initial_cube_xy_m)
     task = asyncio.ensure_future(run(arm, initial_cube_xy_m, run_id))
-    runtime_state().production_task = task
+    runtime_state().control_task = task
 
     def record_unhandled_failure(completed_task):
         """Publish cancellation or exceptions escaping asynchronous execution.
@@ -314,7 +307,7 @@ def launch(arm: str, initial_cube_xy_m, selection=None):
             cancelled or raised outside normal controller reporting.
         """
         if completed_task.cancelled():
-            _complete_run(run_id, arm, False, False, "production_task_cancelled")
+            _complete_run(run_id, arm, False, False, "control_task_cancelled")
             return
         exception = completed_task.exception()
         if exception is not None:
@@ -327,9 +320,11 @@ def launch(arm: str, initial_cube_xy_m, selection=None):
         "arm": arm,
         "initial_cube_xy_m": list(initial_cube_xy_m),
         "position_source": "automatic_qualified_workspace_dispatch",
-        "message": "Production cycle submitted",
+        "object_id": request.object_id,
+        "target_position_m": list(request.target_pose.position_m),
+        "message": "Control cycle submitted",
     }
     if selection is not None:
         submission["selection"] = selection
-    runtime_state().production_submission = submission
+    runtime_state().control_submission = submission
     return submission

@@ -1,6 +1,6 @@
 """Single validated RGB-D camera configuration shared by both YuMi arms."""
 
-CAMERA_PATH = "/World/YumiProductionRgbdCamera"
+CAMERA_PATH = "/World/YumiControlRgbdCamera"
 CAMERA_RESOLUTION = (1920, 1440)
 CAMERA_FREQUENCY_HZ = 20
 CAMERA_FOCAL_LENGTH_MM = 2.7
@@ -20,7 +20,7 @@ CAMERA_ORIENTATION_WXYZ = (1.0, 0.0, 0.0, 0.0)
 RGBD_XY_CALIBRATION_M = (0.0, 0.0)
 CAMERA_WORLD_XY_SCALE = (1.0, 1.0)
 CAMERA_WORLD_XY_OFFSET = (0.0, 0.0)
-# The production camera is now placed directly above each observation region.
+# The control camera is placed directly above each observation region.
 # Isaac's depth back-projection is already expressed in world coordinates for
 # this geometry. The former affine/residual calibration belonged to the old
 # fixed, oblique camera and shifted a true x=0.340 cube to approximately 0.326.

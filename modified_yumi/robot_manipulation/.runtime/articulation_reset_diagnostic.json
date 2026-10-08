@@ -1,0 +1,45 @@
+{
+  "joint_names": [
+    "yumi_base_link_to_body",
+    "yumi_joint_1_l",
+    "yumi_joint_1_r",
+    "yumi_joint_2_l",
+    "yumi_joint_2_r",
+    "yumi_joint_7_l",
+    "yumi_joint_7_r",
+    "yumi_joint_3_l",
+    "yumi_joint_3_r",
+    "yumi_joint_4_l",
+    "yumi_joint_4_r",
+    "yumi_joint_5_l",
+    "yumi_joint_5_r",
+    "yumi_joint_6_l",
+    "yumi_joint_6_r",
+    "yumi_link_7_l_joint",
+    "yumi_link_7_r_joint",
+    "gripper_l_joint",
+    "gripper_l_joint_m",
+    "gripper_r_joint",
+    "gripper_r_joint_m"
+  ],
+  "runtime_left_deg": [
+    [
+      -30.00737190246582,
+      -143.49996948242188,
+      90.00547790527344,
+      -0.0022076768800616264,
+      -0.00010603856208035722,
+      74.99988555908203,
+      44.99998474121094
+    ]
+  ],
+  "usd_left_deg": [
+    -30.007373809814453,
+    -143.49998474121094,
+    90.00547790527344,
+    -0.00220767711289227,
+    -0.00010603856935631484,
+    74.99989318847656,
+    44.9999885559082
+  ]
+}

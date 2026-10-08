@@ -1,7 +1,7 @@
 {
   "schema": "fixed_camera_spatial_residual_idw_v1",
   "generated_utc": "2026-09-10T14:15:34.553831+00:00",
-  "camera_prim": "/World/YumiProductionRgbdCamera",
+  "camera_prim": "/World/YumiControlRgbdCamera",
   "camera_pose_changed": false,
   "source_report": "closed_red_boundary_expansion_validation.json",
   "source_files": [

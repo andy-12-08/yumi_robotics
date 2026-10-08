@@ -1,0 +1,24 @@
+api_version: 1.0
+cspace:
+  - yumi_joint_1_l
+  - yumi_joint_2_l
+  - yumi_joint_7_l
+  - yumi_joint_3_l
+  - yumi_joint_4_l
+  - yumi_joint_5_l
+  - yumi_joint_6_l
+root_link: yumi_base_link
+default_q: [0, 0, 0, 0, 0, 0, 0]
+acceleration_limits: [10, 10, 10, 10, 10, 10, 10]
+jerk_limits: [1000, 1000, 1000, 1000, 1000, 1000, 1000]
+cspace_to_urdf_rules:
+  - {name: yumi_joint_1_r, rule: fixed, value: 0.0}
+  - {name: yumi_joint_2_r, rule: fixed, value: 0.0}
+  - {name: yumi_joint_7_r, rule: fixed, value: 0.0}
+  - {name: yumi_joint_3_r, rule: fixed, value: 0.0}
+  - {name: yumi_joint_4_r, rule: fixed, value: 0.0}
+  - {name: yumi_joint_5_r, rule: fixed, value: 0.0}
+  - {name: yumi_joint_6_r, rule: fixed, value: 0.0}
+collision_spheres:
+  - yumi_body:
+    - {center: [0, 0, 0.2], radius: 0.05}

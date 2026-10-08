@@ -1,4 +1,4 @@
-"""cuMotion specialization of the shared production controller."""
+"""cuMotion specialization of the shared pick-and-place controller."""
 
 import json
 import math
@@ -9,14 +9,33 @@ from pick_place.core.task_sequence import minimum_jerk
 from atomic_json import write_json_atomic
 from pick_place.kinematics import lerp_pose
 from pick_place.isaac.controller import (
-    ACTIVE_ARM_URDF_JOINTS, ACTIVE_READY_POSE, ACTIVE_SUFFIX,
-    APPROACH_FRAMES, ARM_NAME, IK_FRAME, IK_PLANNER,
-    INACTIVE_ARM_URDF_JOINTS, OUT, PLANNER_MODE,
-    ProductionPickPlaceController, RUNTIME_DIR, RUNTIME_STATE,
-    TASK_SEQUENCE, TRANSPORT_FRAMES, DYNAMIC_LIMIT_POLICY,
-    link_collision_preflight_samples, refresh_task_verifier_timing,
+    CONTEXT,
+    PREFLIGHT,
+    PickPlaceController,
 )
 from pick_place.isaac.cumotion import CumotionConfig, CumotionPlanner
+from pick_place.isaac.service_adapters import CumotionPlannerAdapter
+from manipulation.models import MotionPlanRequest
+
+
+ARM_NAME = CONTEXT.arm_name
+GEOMETRY = CONTEXT.robot_definition.geometry
+PROFILE = CONTEXT.robot_definition.profile
+SERVICES = CONTEXT.services
+TASK_SEQUENCE = SERVICES.task_sequence
+DYNAMIC_LIMIT_POLICY = SERVICES.dynamic_limit_policy
+IK_PLANNER = SERVICES.ik_planner
+RUNTIME_STATE = CONTEXT.runtime_state
+RUNTIME_DIR = CONTEXT.runtime_dir
+OUT = CONTEXT.output_path
+PLANNER_MODE = CONTEXT.planner_mode
+ACTIVE_SUFFIX = GEOMETRY.active_suffix
+IK_FRAME = GEOMETRY.ik_frame
+ACTIVE_ARM_URDF_JOINTS = GEOMETRY.active_urdf_joint_names
+INACTIVE_ARM_URDF_JOINTS = GEOMETRY.inactive_urdf_joint_names
+ACTIVE_READY_POSE = PROFILE.ready_pose_deg
+APPROACH_FRAMES = PROFILE.approach_frames
+TRANSPORT_FRAMES = CONTEXT.configuration.shared.task_sequence.transport_frames
 
 
 CUMOTION_DIR = RUNTIME_DIR / f"cumotion_yumi_{ARM_NAME}_arm"
@@ -31,7 +50,7 @@ CUMOTION_PLANNER = CumotionPlanner(
         ready_pose_deg=tuple(ACTIVE_READY_POSE),
         maximum_velocity_rad_s=0.55,
         maximum_acceleration_rad_s2=1.2,
-        cache_version="production-v2",
+        cache_version="control-v3",
     ),
     IK_PLANNER,
     RUNTIME_STATE,
@@ -78,7 +97,7 @@ def _required_time_scale(report) -> float:
     return max(1.0, velocity, acceleration, jerk)
 
 
-class CumotionPickPlaceController(ProductionPickPlaceController):
+class CumotionPickPlaceController(PickPlaceController):
     """Run the shared task controller with cuMotion free-space paths."""
 
     def __init__(self) -> None:
@@ -101,7 +120,7 @@ class CumotionPickPlaceController(ProductionPickPlaceController):
         """Restore validated baseline phase lengths before planning a new run."""
         for name, frames in _BASE_MOTION_FRAMES.items():
             setattr(TASK_SEQUENCE.config, name, frames)
-        refresh_task_verifier_timing()
+        PREFLIGHT.refresh_verifier_timing()
 
     def _time_scale_sequence_to_limits(self) -> None:
         """Lengthen free-space phases until sequence dynamics satisfy limits.
@@ -117,7 +136,7 @@ class CumotionPickPlaceController(ProductionPickPlaceController):
                 raise_on_failure=False
             )
             if report.allowed:
-                refresh_task_verifier_timing()
+                PREFLIGHT.refresh_verifier_timing()
                 return
             scale = _required_time_scale(report) * 1.05
             if scale > 3.0:
@@ -145,14 +164,26 @@ class CumotionPickPlaceController(ProductionPickPlaceController):
 
         def validate(segment, rows):
             """Validate and record one generated cuMotion path."""
-            report = link_collision_preflight_samples(segment, rows, self.stage)
+            report = PREFLIGHT.validate_link_samples(segment, rows, self.stage)
             self.link_collision_reports.append(report.model_dump())
             return report
 
-        return CUMOTION_PLANNER.plan_segment(
-            self.stage, name, start_deg, goal_deg,
-            TASK_SEQUENCE.config.control_period_s, validate,
+        adapter = CumotionPlannerAdapter(
+            CUMOTION_PLANNER,
+            self.stage,
+            TASK_SEQUENCE.config.control_period_s,
+            validate,
         )
+        plan = adapter.plan(MotionPlanRequest(
+            arm_id=ARM_NAME,
+            start_positions_rad=tuple(math.radians(value) for value in start_deg),
+            goal_positions_rad=tuple(math.radians(value) for value in goal_deg),
+            segment_name=name,
+        ))
+        return [
+            [math.degrees(value) for value in waypoint]
+            for waypoint in plan.waypoints_rad
+        ]
 
     def plan_from_perception(self, update_state: bool = False) -> None:
         """Build task poses and validated free-space paths from perception.
@@ -255,7 +286,7 @@ class CumotionPickPlaceController(ProductionPickPlaceController):
             result = json.loads(OUT.read_text(encoding="utf-8"))
         except Exception:
             return
-        result["script"] = "production_arm_controller.py"
+        result["script"] = "pick_place_controller.py"
         result["arm"] = ARM_NAME
         result["planner"] = self.planner_mode
         result["cumotion_diagnostics"] = self.cumotion_diagnostics

@@ -1,0 +1,118 @@
+{
+  "cumotion": [
+    "CollisionFreeIkSolver",
+    "CollisionFreeIkSolverConfig",
+    "CollisionSphereGenerator",
+    "RobotWorldInspector",
+    "WorldInspector",
+    "create_collision_free_ik_solver",
+    "create_collision_sphere_generator",
+    "create_default_collision_free_ik_solver_config",
+    "create_robot_world_inspector",
+    "create_world_inspector",
+    "generate_collision_spheres"
+  ],
+  "world": [
+    "__getstate__",
+    "_debug_collision_prim_name_generate",
+    "_extend_collider_data",
+    "_extend_objects_to_colliders_matrix",
+    "_validate_prim_paths"
+  ],
+  "graph": [
+    "__getstate__"
+  ],
+  "robot_world_inspector": {
+    "clear_world_view": {
+      "signature": null,
+      "doc": "clear_world_view(self: _cumotion.RobotWorldInspector) -> None\n\nClear the existing world view from `RobotWorldInspector`."
+    },
+    "distance_to_obstacle": {
+      "signature": null,
+      "doc": "distance_to_obstacle(self: _cumotion.RobotWorldInspector, obstacle: cumotion::World::ObstacleHandle, world_collision_sphere_index: typing.SupportsInt, cspace_position: typing.Annotated[numpy.typing.NDArray[numpy.float64], \"[m, 1]\"]) -> float\n\nCompute the distance between a given obstacle and collision sphere for the provided position in configuration space.\nIf the collision sphere intersects the `obstacle`, a distance of zero is returned."
+    },
+    "frames_in_self_collision": {
+      "signature": null,
+      "doc": "frames_in_self_collision(self: _cumotion.RobotWorldInspector, cspace_position: typing.Annotated[numpy.typing.NDArray[numpy.float64], \"[m, 1]\"]) -> list[tuple[str, str]]\n\nReturn pairs of frames for which self-collision occurs at the given `cspace_position`.\nEach pair of self-collision frames will be returned once in arbitrary order (e.g., the pair {\"linkA\", \"linkB\"} may be returned *OR* the pair {\"linkB\", \"linkA\"} may be returned, but not both."
+    },
+    "in_collision_with_obstacle": {
+      "signature": null,
+      "doc": "in_collision_with_obstacle(self: _cumotion.RobotWorldInspector, cspace_position: typing.Annotated[numpy.typing.NDArray[numpy.float64], \"[m, 1]\"]) -> bool\n\nDetermine whether a specified joint configuration puts the robot into collision with an obstacle."
+    },
+    "in_self_collision": {
+      "signature": null,
+      "doc": "in_self_collision(self: _cumotion.RobotWorldInspector, cspace_position: typing.Annotated[numpy.typing.NDArray[numpy.float64], \"[m, 1]\"]) -> bool\n\nIndicate whether the robot is in self-collision at the given `cspace_position`.\nThe robot is considered to be in self-collision if any collision sphere on any frame intersects a collision sphere from another frame for which collisions have not been masked."
+    },
+    "min_distance_to_obstacle": {
+      "signature": null,
+      "doc": "min_distance_to_obstacle(self: _cumotion.RobotWorldInspector, cspace_position: typing.Annotated[numpy.typing.NDArray[numpy.float64], \"[m, 1]\"]) -> float\n\nCompute the minimum pair-wise signed distance between the set of robot spheres and the set of obstacles for the provided position in configuration space. A positive distance implies that the obstacle and the robot are *NOT* in collision.\nNOTE: A distance of zero implies that the closest robot sphere to any obstacle intersects the obstacle at a point."
+    },
+    "num_self_collision_spheres": {
+      "signature": null,
+      "doc": "num_self_collision_spheres(self: _cumotion.RobotWorldInspector) -> int\n\nReturn the number of self-collision spheres in the robot representation."
+    },
+    "num_world_collision_spheres": {
+      "signature": null,
+      "doc": "num_world_collision_spheres(self: _cumotion.RobotWorldInspector) -> int\n\nReturn the number of world-collision spheres in the robot representation."
+    },
+    "self_collision_sphere_frame_name": {
+      "signature": null,
+      "doc": "self_collision_sphere_frame_name(self: _cumotion.RobotWorldInspector, self_collision_sphere_index: typing.SupportsInt) -> str\n\nReturn the name of the frame associated with the self-collision sphere corresponding to `self_collision_sphere_index`"
+    },
+    "self_collision_sphere_positions": {
+      "signature": null,
+      "doc": "self_collision_sphere_positions(self: _cumotion.RobotWorldInspector, cspace_position: typing.Annotated[numpy.typing.NDArray[numpy.float64], \"[m, 1]\"]) -> list[typing.Annotated[numpy.typing.NDArray[numpy.float64], \"[3, 1]\"]]\n\nCompute positions of all self-collision spheres on the robot at the specified `cspace_position`"
+    },
+    "self_collision_sphere_radii": {
+      "signature": null,
+      "doc": "self_collision_sphere_radii(self: _cumotion.RobotWorldInspector) -> list[float]\n\nReturn the radii of each self-collision sphere on the robot."
+    },
+    "set_world_view": {
+      "signature": null,
+      "doc": "set_world_view(self: _cumotion.RobotWorldInspector, world_view: cumotion::WorldViewHandle) -> None\n\nSet the internal world view used by `RobotWorldInspector`."
+    },
+    "world_collision_sphere_frame_name": {
+      "signature": null,
+      "doc": "world_collision_sphere_frame_name(self: _cumotion.RobotWorldInspector, world_collision_sphere_index: typing.SupportsInt) -> str\n\nReturn the name of the frame associated with the world-collision sphere corresponding to `world_collision_sphere_index`"
+    },
+    "world_collision_sphere_positions": {
+      "signature": null,
+      "doc": "world_collision_sphere_positions(self: _cumotion.RobotWorldInspector, cspace_position: typing.Annotated[numpy.typing.NDArray[numpy.float64], \"[m, 1]\"]) -> list[typing.Annotated[numpy.typing.NDArray[numpy.float64], \"[3, 1]\"]]\n\nCompute positions of all world-collision spheres on the robot at the specified `cspace_position`"
+    },
+    "world_collision_sphere_radii": {
+      "signature": null,
+      "doc": "world_collision_sphere_radii(self: _cumotion.RobotWorldInspector) -> list[float]\n\nReturn the radii of each world-collision sphere on the robot."
+    }
+  },
+  "world_inspector": {
+    "distance_to": {
+      "signature": null,
+      "doc": "distance_to(self: _cumotion.WorldInspector, obstacle: _cumotion.World.ObstacleHandle, point: typing.Annotated[numpy.typing.ArrayLike, numpy.float64, \"[3, 1]\"], gradient: typing.Annotated[numpy.typing.NDArray[numpy.float64], \"[3, 1]\", \"flags.writeable\"] | None = None) -> float\n\nCompute the distance from `point` to the obstacle specified by `obstacle`."
+    },
+    "distances_to": {
+      "signature": null,
+      "doc": "distances_to(self: _cumotion.WorldInspector, point: typing.Annotated[numpy.typing.ArrayLike, numpy.float64, \"[3, 1]\"], compute_distance_gradients: bool = True) -> tuple[list[float], list[typing.Annotated[numpy.typing.NDArray[numpy.float64], \"[3, 1]\"]] | None]\n\nCompute distances from `point` to all enabled obstacles."
+    },
+    "in_collision": {
+      "signature": null,
+      "doc": "in_collision(*args, **kwargs)\nOverloaded function.\n\n1. in_collision(self: _cumotion.WorldInspector, center: typing.Annotated[numpy.typing.ArrayLike, numpy.float64, \"[3, 1]\"], radius: typing.SupportsFloat) -> bool\n\nTest whether a sphere defined by `center` and `radius` is in collision with **any** enabled obstacle in the world.\n\n2. in_collision(self: _cumotion.WorldInspector, obstacle: _cumotion.World.ObstacleHandle, center: typing.Annotated[numpy.typing.ArrayLike, numpy.float64, \"[3, 1]\"], radius: typing.SupportsFloat) -> bool\n\nTest whether a sphere defined by `center` and `radius` is in collision with the obstacle specified by `obstacle`."
+    },
+    "is_enabled": {
+      "signature": null,
+      "doc": "is_enabled(self: _cumotion.WorldInspector, obstacle: _cumotion.World.ObstacleHandle) -> bool\n\nReturn whether the obstacle specified by `obstacle` is enabled in the current view of the world."
+    },
+    "min_distance": {
+      "signature": null,
+      "doc": "min_distance(self: _cumotion.WorldInspector, point: typing.Annotated[numpy.typing.ArrayLike, numpy.float64, \"[3, 1]\"], gradient: typing.Annotated[numpy.typing.NDArray[numpy.float64], \"[3, 1]\", \"flags.writeable\"] | None = None) -> float\n\nCompute the minimum distance from `point` to ANY enabled obstacles in the current view of the world."
+    },
+    "num_enabled_obstacles": {
+      "signature": null,
+      "doc": "num_enabled_obstacles(self: _cumotion.WorldInspector) -> int\n\nReturn the number of enabled obstacles in the current view of the world."
+    },
+    "pose": {
+      "signature": null,
+      "doc": "pose(self: _cumotion.WorldInspector, obstacle: _cumotion.World.ObstacleHandle) -> _cumotion.Pose3\n\nReturn the pose of the obstacle specified by `obstacle`."
+    }
+  },
+  "create_robot_world_inspector_doc": "create_robot_world_inspector(robot_description: _cumotion.RobotDescription, world_view: cumotion::WorldViewHandle | None = None) -> _cumotion.RobotWorldInspector\n\nCreate a `RobotWorldInspector` for a given `robot_description` and `world_view`."
+}

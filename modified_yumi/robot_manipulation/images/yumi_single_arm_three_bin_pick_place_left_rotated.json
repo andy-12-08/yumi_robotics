@@ -1,0 +1,92 @@
+{
+  "mp4": "C:\\Users\\okafo\\OneDrive\\Documents\\projects\\robotics\\isaac_sim\\yumi\\modified_yumi\\robot_manipulation\\images\\yumi_single_arm_three_bin_pick_place_left_rotated.mp4",
+  "gif": "C:\\Users\\okafo\\OneDrive\\Documents\\projects\\robotics\\isaac_sim\\yumi\\modified_yumi\\robot_manipulation\\images\\yumi_single_arm_three_bin_pick_place_left_rotated.gif",
+  "frame_count": 1017,
+  "frames_per_second": 24,
+  "duration_seconds": 42.375,
+  "resolution": [
+    1920,
+    1080
+  ],
+  "source_crop_box": [
+    384,
+    144,
+    1920,
+    1008
+  ],
+  "media_properties": {
+    "mp4": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 1920,
+          "height": 1080,
+          "color_space": "bt709",
+          "r_frame_rate": "24/1",
+          "nb_frames": "1017"
+        }
+      ],
+      "format": {
+        "duration": "42.375000",
+        "size": "7424478"
+      }
+    },
+    "gif": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "gif",
+          "width": 960,
+          "height": 540,
+          "r_frame_rate": "12/1",
+          "nb_frames": "509"
+        }
+      ],
+      "format": {
+        "duration": "42.410000",
+        "size": "47230770"
+      }
+    }
+  },
+  "runs": {
+    "right": {
+      "passed": true,
+      "reason": "lift_and_place_verified",
+      "destination_bin_path": "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__Binv53_f6x5",
+      "final_object_position_m": [
+        0.3282929568993509,
+        -0.30735532286854406,
+        0.21538386929653167
+      ],
+      "measured_lift_m": 0.26445509795153627,
+      "landed_in_destination_bin": true
+    },
+    "center": {
+      "passed": true,
+      "reason": "lift_and_place_verified",
+      "destination_bin_path": "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__Binv51_f6x5",
+      "final_object_position_m": [
+        0.4745109892067822,
+        -0.08545817222604644,
+        0.2153838617113956
+      ],
+      "measured_lift_m": 0.26513510456342043,
+      "landed_in_destination_bin": true
+    },
+    "left": {
+      "passed": true,
+      "reason": "lift_and_place_verified",
+      "destination_bin_path": "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__Binv52_f6x5",
+      "final_object_position_m": [
+        0.4766447404721915,
+        0.16130257943427806,
+        0.21859845322550847
+      ],
+      "measured_lift_m": 0.26380289539513085,
+      "landed_in_destination_bin": true
+    }
+  }
+}

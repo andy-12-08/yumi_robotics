@@ -1,0 +1,129 @@
+{
+  "offsets": [
+    [
+      -0.02,
+      -0.01,
+      0.0
+    ],
+    [
+      -0.03,
+      0.0,
+      0.03
+    ],
+    [
+      -0.05,
+      0.0,
+      0.03
+    ],
+    [
+      -0.08,
+      0.0,
+      0.03
+    ],
+    [
+      -0.1,
+      0.01,
+      0.06
+    ]
+  ],
+  "results": {
+    "none": [
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "all": [
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "fixture": [
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "housing": [
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "bin": [
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "table": [
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "robot_body": [
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "left_arm": [
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "all_except_fixture": [
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "all_except_housing": [
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "all_except_bin": [
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "all_except_table": [
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "all_except_robot_body": [
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "all_except_left_arm": [
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  }
+}

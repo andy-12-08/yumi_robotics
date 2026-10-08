@@ -1,0 +1,13 @@
+{
+  "saved_stage": "C:\\Users\\okafo\\OneDrive\\Documents\\projects\\robotics\\isaac_sim\\yumi\\modified_yumi\\yumi\\yumi_description\\urdf\\yumi\\robot_and_env_with_tuned_yumi_v8.usd",
+  "collider_path": "/World/YuMiBodyCollision",
+  "source_mesh": "C:\\Users\\okafo\\OneDrive\\Documents\\projects\\robotics\\isaac_sim\\yumi\\modified_yumi\\yumi\\yumi_description\\meshes\\coarse\\body.stl",
+  "triangles": 1466,
+  "collision_enabled": true,
+  "approximation": "none",
+  "filtered_attachment_links": [
+    "/yumi/yumi_link_1_l/collisions/link_1/node_STL_BINARY_",
+    "/yumi/yumi_link_1_r/collisions/link_1/node_STL_BINARY_"
+  ],
+  "articulation_wide_self_collisions_enabled": false
+}

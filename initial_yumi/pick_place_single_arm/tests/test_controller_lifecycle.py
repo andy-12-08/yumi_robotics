@@ -25,7 +25,7 @@ class _Subscription:
 
 
 class _Controller:
-    """Provide lifecycle attributes owned by a production controller."""
+    """Provide lifecycle attributes owned by a pick-and-place controller."""
 
     def __init__(self) -> None:
         """Initialize active update and timeline subscriptions."""

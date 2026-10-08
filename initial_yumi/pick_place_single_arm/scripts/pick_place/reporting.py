@@ -1,4 +1,4 @@
-"""Reusable production-cycle result assembly and persistence."""
+"""Reusable control-cycle result assembly and persistence."""
 
 from pathlib import Path
 from typing import Any
@@ -18,6 +18,7 @@ class ReportConfig(BaseModel):
     max_attempts: int = Field(gt=0)
     place_xy: list[float]
     place_tolerance_m: float = Field(gt=0.0)
+    target_id: str = Field(default="placement_target", min_length=1)
     workspace_x: list[float]
     workspace_y: list[float]
     pickup_workspace_x: list[float]
@@ -38,7 +39,7 @@ class ReportConfig(BaseModel):
 
 
 class ResultReporter:
-    """Build and persist structured production-cycle evidence."""
+    """Build and persist structured control-cycle evidence."""
 
     def __init__(self, config: ReportConfig) -> None:
         """Initialize structured result assembly and persistence.
@@ -53,18 +54,18 @@ class ResultReporter:
         controller: Any,
         passed: bool,
         reason: str | None,
-        final_cube: Any,
-        final_cube_to_pad_m: float | None,
+        final_object: Any,
+        final_object_to_gripper_m: float | None,
         final_place_error_m: float | None,
     ) -> dict[str, Any]:
         """Build a serializable cycle report.
 
         Args:
-            controller: Completed production controller.
+            controller: Completed pick-and-place controller.
             passed: Whether the task passed verification.
             reason: Optional failure reason.
-            final_cube: Final cube world translation.
-            final_cube_to_pad_m: Final cube-to-gripper distance.
+            final_object: Final object world translation.
+            final_object_to_gripper_m: Final object-to-gripper distance.
             final_place_error_m: Final planar placement error.
 
         Returns:
@@ -76,14 +77,17 @@ class ResultReporter:
             "passed": bool(passed), "failure_reason": reason,
             "run_id": controller.run_id, "frames": controller.frame,
             "attempts_used": controller.attempt, "max_attempts": c.max_attempts,
-            "initial_cube_xy": controller.initial_cube_xy,
+            "initial_object_xy_m": controller.initial_cube_xy,
+            "placement_target_id": c.target_id,
             "place_xy": c.place_xy, "place_xy_tolerance_m": c.place_tolerance_m,
             "workspace_x": c.workspace_x, "workspace_y": c.workspace_y,
             "pickup_workspace_x": c.pickup_workspace_x,
             "pickup_workspace_y": c.pickup_workspace_y,
             "validated_pickup_area": c.validated_pickup_area,
             "experiment_conditions": dict(controller.experiment_conditions),
-            "perception": "rendered_rgbd_blue_cube_pose_estimator",
+            "perception": controller.experiment_conditions.get(
+                "perception_label", "unspecified_object_perception"
+            ),
             "camera": {
                 "prim_path": c.camera_path, "resolution": c.camera_resolution,
                 "frequency_hz": c.camera_frequency_hz,
@@ -115,7 +119,7 @@ class ResultReporter:
             "cell_safety_state": controller.cell_safety_state.model_dump(),
             "cell_safety_layer": "simulation_only_not_safety_rated",
             "safety_events": controller.safety_events,
-            "robot_controller_adapter": "IsaacJointDriveController",
+            "robot_controller_adapter": type(controller.robot_controller).__name__,
             "robot_command_count": controller.robot_controller.command_count,
             "collision_preflight_policy": c.collision_policy.model_dump(),
             "collision_preflight_reports": controller.collision_preflight_reports,
@@ -129,14 +133,17 @@ class ResultReporter:
             "trajectory_control_period_s": c.task_sequence.config.control_period_s,
             "trajectory_phase_durations_s": c.task_sequence.config.phase_durations_s,
             "start_pose": f"{c.arm_name}_arm_ready_pose_then_perceived_cube_approach",
-            "final_cube_center": [float(final_cube[i]) for i in range(3)] if final_cube else None,
-            "final_cube_to_pad_m": final_cube_to_pad_m,
+            "final_object_center_m": (
+                [float(final_object[i]) for i in range(3)]
+                if final_object else None
+            ),
+            "final_object_to_gripper_m": final_object_to_gripper_m,
             "final_place_xy_error_m": final_place_error_m,
             "attempts": controller.attempts, "samples": controller.samples,
         }
 
     def write(self, result: dict[str, Any]) -> None:
-        """Persist a complete production report using atomic replacement.
+        """Persist a complete control report using atomic replacement.
 
         Args:
             result: JSON-compatible result dictionary.

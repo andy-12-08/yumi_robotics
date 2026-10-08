@@ -1,0 +1,637 @@
+{
+  "passed": false,
+  "reason": "pregrasp_alignment_rejected: finger_midpoint_m=(0.3187059381691934, 0.10217402032767389, 0.33293805851296643)",
+  "phase": "pregrasp",
+  "initial_object_position_m": [
+    0.1806639616,
+    -0.0279729686,
+    0.2849387942
+  ],
+  "final_object_position_m": [
+    0.1806761937067608,
+    -0.027993747985006968,
+    0.28494210640571743
+  ],
+  "maximum_object_height_m": 0.28494210640571743,
+  "measured_lift_m": 3.3122057174206354e-06,
+  "destination_xy_error_m": 0.28740765317210004,
+  "destination_3d_error_m": 0.344014601771787,
+  "destination_bin_path": "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__Binv53_f6x5",
+  "destination_bin_bounds_m": {
+    "minimum": [
+      0.15970295169496185,
+      -0.48679516753277974,
+      0.19503956227692126
+    ],
+    "maximum": [
+      0.5667049556983764,
+      -0.16124552434691314,
+      0.34743956227692124
+    ]
+  },
+  "landed_in_destination_bin": false,
+  "fixture_support_stability": {
+    "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__deloittesolderingCellraspberryPihousingHolder1_ka1MY0lL": {
+      "rigid_body_enabled": false,
+      "stationary_mode": "static_visual_noncolliding",
+      "collision_enabled_at_finish": true,
+      "maximum_bound_corner_drift_m": 0.0
+    },
+    "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__PI_LID_V4_31_qN": {
+      "rigid_body_enabled": false,
+      "stationary_mode": "static_visual_noncolliding",
+      "collision_enabled_at_finish": true,
+      "maximum_bound_corner_drift_m": 0.0
+    },
+    "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__deloitteproductionLineraspberryPihousingPlate1_ka1NZ0lL": {
+      "rigid_body_enabled": false,
+      "stationary_mode": "static_visual_noncolliding",
+      "collision_enabled_at_finish": true,
+      "maximum_bound_corner_drift_m": 0.0
+    }
+  },
+  "close_finger_distances_m": null,
+  "close_finger_centers_m": null,
+  "close_joint_tracking_error_deg": null,
+  "close_contact_evidence": null,
+  "left_gripper_hold_targets_m": null,
+  "left_gripper_initial_hold_targets_m": null,
+  "contact_recovery_adjustments_m": {
+    "joint": 0.0,
+    "joint_m": 0.0
+  },
+  "contact_recovery_policy": {
+    "step_m": 0.0001,
+    "maximum_m": 0.002,
+    "loss_timeout_frames": 120
+  },
+  "carry_gripper_force_n": 30.0,
+  "left_contact_pose_deg": null,
+  "post_grasp_replan": null,
+  "physical_finger_contacts": {
+    "l_l": false,
+    "l_r": false,
+    "r_l": false,
+    "r_r": false
+  },
+  "physical_contact_evidence": {},
+  "finger_contact_diagnostics": {},
+  "left_arm_obstructions": {},
+  "all_contact_pairs": {
+    "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__PI_HOUSING_05_26_211_xc0 | /World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__PI_HOUSING_05_26_211_xc0/Body1/Mesh | /yumi/yumi_link_7_l | /yumi/yumi_link_7_l/collisions/link_7/node_STL_BINARY_": {
+      "last_update_frame": 45,
+      "maximum_impulse_ns": 0.0,
+      "paths": [
+        "/yumi/yumi_link_7_l",
+        "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__PI_HOUSING_05_26_211_xc0",
+        "/yumi/yumi_link_7_l/collisions/link_7/node_STL_BINARY_",
+        "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__PI_HOUSING_05_26_211_xc0/Body1/Mesh"
+      ],
+      "points": [
+        {
+          "position_m": [
+            0.21047410368919373,
+            0.030542220920324326,
+            0.2959090769290924
+          ],
+          "normal": [
+            0.42498257756233215,
+            0.6087245345115662,
+            0.6699584126472473
+          ],
+          "separation_m": 0.006424847058951855,
+          "impulse_ns": 0.0
+        }
+      ]
+    },
+    "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__PI_HOUSING_05_26_211_xc0 | /World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__PI_HOUSING_05_26_211_xc0/Body1/Mesh | /yumi/yumi_link_6_l | /yumi/yumi_link_6_l/collisions/link_6/node_STL_BINARY_": {
+      "last_update_frame": 659,
+      "maximum_impulse_ns": 0.0,
+      "paths": [
+        "/yumi/yumi_link_6_l",
+        "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__PI_HOUSING_05_26_211_xc0",
+        "/yumi/yumi_link_6_l/collisions/link_6/node_STL_BINARY_",
+        "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__PI_HOUSING_05_26_211_xc0/Body1/Mesh"
+      ],
+      "points": [
+        {
+          "position_m": [
+            0.18147797882556915,
+            0.04116695746779442,
+            0.30464887619018555
+          ],
+          "normal": [
+            0.09933268278837204,
+            0.8068550229072571,
+            -0.5823385119438171
+          ],
+          "separation_m": 0.002191743813455105,
+          "impulse_ns": 0.0
+        },
+        {
+          "position_m": [
+            0.18087300658226013,
+            0.041734207421541214,
+            0.30195218324661255
+          ],
+          "normal": [
+            0.09933268278837204,
+            0.8068550229072571,
+            -0.5823385119438171
+          ],
+          "separation_m": 0.00022032158449292183,
+          "impulse_ns": 0.0
+        },
+        {
+          "position_m": [
+            0.18518182635307312,
+            0.03980979323387146,
+            0.3035324811935425
+          ],
+          "normal": [
+            0.09933268278837204,
+            0.8068550229072571,
+            -0.5823385119438171
+          ],
+          "separation_m": 0.002272993326187134,
+          "impulse_ns": 0.0
+        },
+        {
+          "position_m": [
+            0.18389709293842316,
+            0.04062611237168312,
+            0.3010406792163849
+          ],
+          "normal": [
+            0.09933268278837204,
+            0.8068550229072571,
+            -0.5823385119438171
+          ],
+          "separation_m": 0.000286662281723693,
+          "impulse_ns": 0.0
+        },
+        {
+          "position_m": [
+            0.17063643038272858,
+            0.045139506459236145,
+            0.30791664123535156
+          ],
+          "normal": [
+            0.10149729996919632,
+            0.8074800968170166,
+            -0.5810975432395935
+          ],
+          "separation_m": 0.0019542446825653315,
+          "impulse_ns": 0.0
+        },
+        {
+          "position_m": [
+            0.18147797882556915,
+            0.04116695746779442,
+            0.30464887619018555
+          ],
+          "normal": [
+            0.10149729996919632,
+            0.8074800968170166,
+            -0.5810975432395935
+          ],
+          "separation_m": 0.0021920385770499706,
+          "impulse_ns": 0.0
+        },
+        {
+          "position_m": [
+            0.18087300658226013,
+            0.041734207421541214,
+            0.30195218324661255
+          ],
+          "normal": [
+            0.10149729996919632,
+            0.8074800968170166,
+            -0.5810975432395935
+          ],
+          "separation_m": 0.00022059946786612272,
+          "impulse_ns": 0.0
+        },
+        {
+          "position_m": [
+            0.17003145813941956,
+            0.04570676013827324,
+            0.30521994829177856
+          ],
+          "normal": [
+            0.10149729996919632,
+            0.8074800968170166,
+            -0.5810975432395935
+          ],
+          "separation_m": -1.719903593766503e-05,
+          "impulse_ns": 0.0
+        },
+        {
+          "position_m": [
+            0.16090530157089233,
+            0.04839913174510002,
+            0.3106302320957184
+          ],
+          "normal": [
+            0.09768779575824738,
+            0.8063220977783203,
+            -0.5833538770675659
+          ],
+          "separation_m": 0.0018592383712530136,
+          "impulse_ns": 0.0
+        },
+        {
+          "position_m": [
+            0.17003145813941956,
+            0.04570676013827324,
+            0.30521994829177856
+          ],
+          "normal": [
+            0.09768779575824738,
+            0.8063220977783203,
+            -0.5833538770675659
+          ],
+          "separation_m": -1.7462298274040222e-05,
+          "impulse_ns": 0.0
+        },
+        {
+          "position_m": [
+            0.15964095294475555,
+            0.0488947294652462,
+            0.3082435131072998
+          ],
+          "normal": [
+            0.09768779575824738,
+            0.8063220977783203,
+            -0.5833538770675659
+          ],
+          "separation_m": 0.00019082985818386078,
+          "impulse_ns": 0.0
+        }
+      ]
+    },
+    "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__PI_HOUSING_05_26_211_xc0 | /World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__PI_HOUSING_05_26_211_xc0/Body1/Mesh | /yumi/gripper_l_base | /yumi/gripper_l_base/collisions/base/node_STL_BINARY_": {
+      "last_update_frame": 0,
+      "maximum_impulse_ns": 0.0,
+      "paths": [
+        "/yumi/gripper_l_base",
+        "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__PI_HOUSING_05_26_211_xc0",
+        "/yumi/gripper_l_base/collisions/base/node_STL_BINARY_",
+        "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__PI_HOUSING_05_26_211_xc0/Body1/Mesh"
+      ],
+      "points": [
+        {
+          "position_m": [
+            0.221763014793396,
+            0.018305664882063866,
+            0.29148969054222107
+          ],
+          "normal": [
+            0.030343083664774895,
+            -0.05592047795653343,
+            0.9979739785194397
+          ],
+          "separation_m": 0.004938213154673576,
+          "impulse_ns": 0.0
+        },
+        {
+          "position_m": [
+            0.22203949093818665,
+            0.01815982349216938,
+            0.2914731204509735
+          ],
+          "normal": [
+            0.030343083664774895,
+            -0.05592047795653343,
+            0.9979739785194397
+          ],
+          "separation_m": 0.004952986724674702,
+          "impulse_ns": 0.0
+        },
+        {
+          "position_m": [
+            0.22208380699157715,
+            0.018326736986637115,
+            0.2914811074733734
+          ],
+          "normal": [
+            0.030343083664774895,
+            -0.05592047795653343,
+            0.9979739785194397
+          ],
+          "separation_m": 0.00497682299464941,
+          "impulse_ns": 0.0
+        },
+        {
+          "position_m": [
+            0.22124454379081726,
+            0.018252398818731308,
+            0.29156431555747986
+          ],
+          "normal": [
+            0.3771849572658539,
+            -0.17516636848449707,
+            0.9094218611717224
+          ],
+          "separation_m": 0.005327226594090462,
+          "impulse_ns": 0.0
+        },
+        {
+          "position_m": [
+            0.22026750445365906,
+            0.018783407285809517,
+            0.2920718491077423
+          ],
+          "normal": [
+            0.3771849572658539,
+            -0.17516636848449707,
+            0.9094218611717224
+          ],
+          "separation_m": 0.004777781665325165,
+          "impulse_ns": 0.0
+        },
+        {
+          "position_m": [
+            0.22006171941757202,
+            0.01840958371758461,
+            0.292085200548172
+          ],
+          "normal": [
+            0.3771849572658539,
+            -0.17516636848449707,
+            0.9094218611717224
+          ],
+          "separation_m": 0.00484713539481163,
+          "impulse_ns": 0.0
+        }
+      ]
+    },
+    "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__PI_HOUSING_05_26_211_xc0 | /World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__PI_HOUSING_05_26_211_xc0/Body1/Mesh | /yumi/yumi_link_5_l | /yumi/yumi_link_5_l/collisions/link_5/node_STL_BINARY_": {
+      "last_update_frame": 659,
+      "maximum_impulse_ns": 0.0,
+      "paths": [
+        "/yumi/yumi_link_5_l",
+        "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__PI_HOUSING_05_26_211_xc0",
+        "/yumi/yumi_link_5_l/collisions/link_5/node_STL_BINARY_",
+        "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__PI_HOUSING_05_26_211_xc0/Body1/Mesh"
+      ],
+      "points": [
+        {
+          "position_m": [
+            0.16277870535850525,
+            0.0395398810505867,
+            0.3102802038192749
+          ],
+          "normal": [
+            0.1855056881904602,
+            -0.03127908334136009,
+            0.9821452498435974
+          ],
+          "separation_m": 0.004274007864296436,
+          "impulse_ns": 0.0
+        },
+        {
+          "position_m": [
+            0.1623922437429428,
+            0.04072738066315651,
+            0.31039100885391235
+          ],
+          "normal": [
+            0.1855056881904602,
+            -0.03127908334136009,
+            0.9821452498435974
+          ],
+          "separation_m": 0.0042939577251672745,
+          "impulse_ns": 0.0
+        },
+        {
+          "position_m": [
+            0.162209153175354,
+            0.04071802273392677,
+            0.3104253113269806
+          ],
+          "normal": [
+            0.1855056881904602,
+            -0.03127908334136009,
+            0.9821452498435974
+          ],
+          "separation_m": 0.004320140928030014,
+          "impulse_ns": 0.0
+        },
+        {
+          "position_m": [
+            0.1622355580329895,
+            0.0369742251932621,
+            0.310171902179718
+          ],
+          "normal": [
+            0.26104068756103516,
+            0.4746887683868408,
+            0.8405524492263794
+          ],
+          "separation_m": 0.00512263597920537,
+          "impulse_ns": 0.0
+        },
+        {
+          "position_m": [
+            0.1586596667766571,
+            0.038083769381046295,
+            0.310655802488327
+          ],
+          "normal": [
+            0.4651455283164978,
+            0.40899375081062317,
+            0.7850884199142456
+          ],
+          "separation_m": 0.005826112348586321,
+          "impulse_ns": 0.0
+        },
+        {
+          "position_m": [
+            0.16916987299919128,
+            0.04016895964741707,
+            0.30917900800704956
+          ],
+          "normal": [
+            -0.025841034948825836,
+            -0.11789000779390335,
+            0.9926903247833252
+          ],
+          "separation_m": 0.005491824354976416,
+          "impulse_ns": 0.0
+        },
+        {
+          "position_m": [
+            0.16947467625141144,
+            0.03973594680428505,
+            0.30905020236968994
+          ],
+          "normal": [
+            -0.025841034948825836,
+            -0.11789000779390335,
+            0.9926903247833252
+          ],
+          "separation_m": 0.0055766357108950615,
+          "impulse_ns": 0.0
+        },
+        {
+          "position_m": [
+            0.16897135972976685,
+            0.03975600004196167,
+            0.30911168456077576
+          ],
+          "normal": [
+            -0.025841034948825836,
+            -0.11789000779390335,
+            0.9926903247833252
+          ],
+          "separation_m": 0.005505187436938286,
+          "impulse_ns": 0.0
+        }
+      ]
+    }
+  },
+  "contact_callback_count": 562,
+  "verified_physical_grasp": false,
+  "phase_samples": [
+    {
+      "phase": "spread_initial",
+      "object_position_m": [
+        0.1806761937067608,
+        -0.027993747985006968,
+        0.28494210640571743
+      ],
+      "joint_tracking_error_deg": {
+        "l": [
+          5.559975864551561,
+          -0.1948092100000025,
+          -1.2234493354273468,
+          -4.002657110644288,
+          0.3983987639124962,
+          -1.3426877468101566,
+          -0.0006591431242242152
+        ],
+        "r": [
+          0.01480865478515625,
+          1.52587890625e-05,
+          -0.0115203857421875,
+          -0.0045140888541936874,
+          5.092046922072768e-05,
+          -0.0003814697265625,
+          -0.00046539306640625
+        ]
+      },
+      "left_finger_centers_m": {
+        "l": [
+          0.32303356769378644,
+          0.06388602976160818,
+          0.3688939671756831
+        ],
+        "r": [
+          0.33474604413999964,
+          0.07765676818963807,
+          0.3374704109513634
+        ]
+      },
+      "left_finger_object_distance_m": {
+        "l": 0.042640068750969026,
+        "r": 0.04564792927313338
+      }
+    },
+    {
+      "phase": "clearance",
+      "object_position_m": [
+        0.1806761937067608,
+        -0.027993747985006968,
+        0.28494210640571743
+      ],
+      "joint_tracking_error_deg": {
+        "l": [
+          9.026851806449926,
+          13.218724288157418,
+          -32.19082062077592,
+          -35.07817627611046,
+          -9.532166639105029,
+          -9.008936313956255,
+          -0.012911143312848594
+        ],
+        "r": [
+          0.014812469482421875,
+          3.0517578125e-05,
+          -0.01152801513671875,
+          -0.004514067433774471,
+          5.086978489998728e-05,
+          -0.0003814697265625,
+          -0.0004730224609375
+        ]
+      },
+      "left_finger_centers_m": {
+        "l": [
+          0.3040597087419861,
+          0.08166739673951498,
+          0.38682509157156436
+        ],
+        "r": [
+          0.3159018485492996,
+          0.10327001306706725,
+          0.36019496579401344
+        ]
+      },
+      "left_finger_object_distance_m": {
+        "l": 0.04399560875043919,
+        "r": 0.039738269051766854
+      }
+    },
+    {
+      "phase": "pregrasp",
+      "object_position_m": [
+        0.1806761937067608,
+        -0.027993747985006968,
+        0.28494210640571743
+      ],
+      "joint_tracking_error_deg": {
+        "l": [
+          15.849137908005346,
+          14.862754916204452,
+          -35.935710653286804,
+          -6.107406584984959,
+          -8.112384470193163,
+          -15.66219637069237,
+          0.01638901457073416
+        ],
+        "r": [
+          0.01480865478515625,
+          1.52587890625e-05,
+          -0.01152801513671875,
+          -0.0045141177251935005,
+          5.088253601570614e-05,
+          -0.0003814697265625,
+          -0.0004730224609375
+        ]
+      },
+      "left_finger_centers_m": {
+        "l": [
+          0.3148672416529605,
+          0.09759583390270413,
+          0.35004453298830684
+        ],
+        "r": [
+          0.3225446346854263,
+          0.10675220675264364,
+          0.31583158403762607
+        ]
+      },
+      "left_finger_object_distance_m": {
+        "l": 0.036244255466126446,
+        "r": 0.04654977104102272
+      }
+    }
+  ],
+  "carry_assist": true,
+  "grasp_constraint": false,
+  "fixture_release": {
+    "held_until_opposing_contact": true,
+    "released": false,
+    "pre_settled_dynamic": true
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "chip": {
+    "root_path": "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__PI_HOUSING_05_26_211_xc0",
+    "exists": true,
+    "collision_count": 1,
+    "collisions": [
+      {
+        "path": "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__PI_HOUSING_05_26_211_xc0/Body1/Mesh",
+        "enabled": true,
+        "type": "Mesh"
+      }
+    ]
+  },
+  "housing": {
+    "root_path": "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__deloitteproductionLineraspberryPihousingPlate1_ka1NZ0lL",
+    "exists": true,
+    "collision_count": 1,
+    "collisions": [
+      {
+        "path": "/World/Yumi_Physical_AI_Cell_v4/Yumi_Physical_AI_Cell_v4/tn__RaspberryPi_Fixturev31_gNvJ/tn__deloitteproductionLineraspberryPihousingPlate1_ka1NZ0lL/Body1/Mesh",
+        "enabled": false,
+        "type": "Mesh"
+      }
+    ]
+  }
+}

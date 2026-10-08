@@ -1,0 +1,70 @@
+{
+  "none": {
+    "home": false,
+    "home_clear": true,
+    "obstacles": []
+  },
+  "fixture": {
+    "home": false,
+    "home_clear": true,
+    "obstacles": [
+      "/planner/fixture/0",
+      "/planner/fixture/1",
+      "/planner/fixture/2",
+      "/planner/fixture/3",
+      "/planner/fixture/4",
+      "/planner/fixture/5",
+      "/planner/fixture/6",
+      "/planner/fixture/7",
+      "/planner/fixture/8"
+    ]
+  },
+  "housing": {
+    "home": false,
+    "home_clear": false,
+    "obstacles": [
+      "/planner/housing/0",
+      "/planner/housing/1",
+      "/planner/housing/2",
+      "/planner/housing/3",
+      "/planner/housing/4",
+      "/planner/housing/5"
+    ]
+  },
+  "bin": {
+    "home": false,
+    "home_clear": true,
+    "obstacles": [
+      "/planner/bin/0",
+      "/planner/bin/1",
+      "/planner/bin/2",
+      "/planner/bin/3",
+      "/planner/bin/4"
+    ]
+  },
+  "table": {
+    "home": false,
+    "home_clear": true,
+    "obstacles": [
+      "/planner/table/0",
+      "/planner/table/1",
+      "/planner/table/2",
+      "/planner/table/3",
+      "/planner/table/4"
+    ]
+  },
+  "robot_body": {
+    "home": false,
+    "home_clear": true,
+    "obstacles": [
+      "/planner/robot_body/0",
+      "/planner/robot_body/1",
+      "/planner/robot_body/2"
+    ]
+  },
+  "left_arm": {
+    "home": false,
+    "home_clear": true,
+    "obstacles": []
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "names": [
+    "PhysxMeshMergeCollisionAPI",
+    "PhysxSDFMeshCollisionAPI",
+    "PhysxTriangleMeshCollisionAPI",
+    "PhysxTriangleMeshSimplificationCollisionAPI"
+  ],
+  "details": {
+    "PhysxMeshMergeCollisionAPI": [
+      "Apply",
+      "GetSchemaAttributeNames"
+    ],
+    "PhysxSDFMeshCollisionAPI": [
+      "Apply",
+      "CreateSdfBitsPerSubgridPixelAttr",
+      "CreateSdfEnableRemeshingAttr",
+      "CreateSdfMarginAttr",
+      "CreateSdfNarrowBandThicknessAttr",
+      "CreateSdfResolutionAttr",
+      "CreateSdfSubgridResolutionAttr",
+      "CreateSdfTriangleCountReductionFactorAttr",
+      "GetSchemaAttributeNames",
+      "GetSdfBitsPerSubgridPixelAttr",
+      "GetSdfEnableRemeshingAttr",
+      "GetSdfMarginAttr",
+      "GetSdfNarrowBandThicknessAttr",
+      "GetSdfResolutionAttr",
+      "GetSdfSubgridResolutionAttr",
+      "GetSdfTriangleCountReductionFactorAttr"
+    ],
+    "PhysxTriangleMeshCollisionAPI": [
+      "Apply",
+      "CreateWeldToleranceAttr",
+      "GetSchemaAttributeNames",
+      "GetWeldToleranceAttr"
+    ],
+    "PhysxTriangleMeshSimplificationCollisionAPI": [
+      "Apply",
+      "CreateSimplificationMetricAttr",
+      "CreateWeldToleranceAttr",
+      "GetSchemaAttributeNames",
+      "GetSimplificationMetricAttr",
+      "GetWeldToleranceAttr"
+    ]
+  }
+}

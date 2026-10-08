@@ -1,0 +1,60 @@
+{
+  "module": "c:/isaac-sim/isaac-sim/exts/isaacsim.robot_motion.cumotion/isaacsim/robot_motion/cumotion/__init__.py",
+  "objects": {
+    "CumotionWorldInterface": {
+      "signature": "(world_to_robot_base: 'tuple[wp.array, wp.array] | None' = None, visualize_debug_prims: 'bool' = False, visual_debug_enabled_prim_rgb: 'list[float] | None' = None, visual_debug_disabled_prim_rgb: 'list[float] | None' = None, visual_debug_prim_alpha: 'float' = 0.3, device: 'wp.DeviceLike' = None) -> 'None'",
+      "methods": {
+        "add_capsules": "(self, prim_paths: 'list[str]', axes: \"list[Literal['X', 'Y', 'Z']]\", radii: 'wp.array', lengths: 'wp.array', scales: 'wp.array', safety_tolerances: 'wp.array', poses: 'tuple[wp.array, wp.array]', enabled_array: 'wp.array') -> 'None'",
+        "add_cones": "(self, prim_paths: 'list[str]', axes: \"list[Literal['X', 'Y', 'Z']]\", radii: 'wp.array', lengths: 'wp.array', scales: 'wp.array', safety_tolerances: 'wp.array', poses: 'tuple[wp.array, wp.array]', enabled_array: 'wp.array') -> 'NoReturn'",
+        "add_cubes": "(self, prim_paths: 'list[str]', sizes: 'wp.array', scales: 'wp.array', safety_tolerances: 'wp.array', poses: 'tuple[wp.array, wp.array]', enabled_array: 'wp.array') -> 'None'",
+        "add_cylinders": "(self, prim_paths: 'list[str]', axes: \"list[Literal['X', 'Y', 'Z']]\", radii: 'wp.array', lengths: 'wp.array', scales: 'wp.array', safety_tolerances: 'wp.array', poses: 'tuple[wp.array, wp.array]', enabled_array: 'wp.array') -> 'NoReturn'",
+        "add_meshes": "(self, prim_paths: 'list[str]', points: 'list[wp.array]', face_vertex_indices: 'list[wp.array]', face_vertex_counts: 'list[wp.array]', normals: 'list[wp.array]', scales: 'wp.array', safety_tolerances: 'wp.array', poses: 'tuple[wp.array, wp.array]', enabled_array: 'wp.array') -> 'NoReturn'",
+        "add_oriented_bounding_boxes": "(self, prim_paths: 'list[str]', centers: 'wp.array', rotations: 'wp.array', half_side_lengths: 'wp.array', scales: 'wp.array', safety_tolerances: 'wp.array', poses: 'tuple[wp.array, wp.array]', enabled_array: 'wp.array') -> 'None'",
+        "add_planes": "(self, prim_paths: 'list[str]', axes: \"list[Literal['X', 'Y', 'Z']]\", lengths: 'wp.array', widths: 'wp.array', scales: 'wp.array', safety_tolerances: 'wp.array', poses: 'tuple[wp.array, wp.array]', enabled_array: 'wp.array') -> 'None'",
+        "add_spheres": "(self, prim_paths: 'list[str]', radii: 'wp.array', scales: 'wp.array', safety_tolerances: 'wp.array', poses: 'tuple[wp.array, wp.array]', enabled_array: 'wp.array') -> 'None'",
+        "add_triangulated_meshes": "(self, prim_paths: 'list[str]', points: 'list[wp.array]', face_vertex_indices: 'list[wp.array]', scales: 'wp.array', safety_tolerances: 'wp.array', poses: 'tuple[wp.array, wp.array]', enabled_array: 'wp.array') -> 'None'",
+        "get_world_to_robot_base_transform": "(self) -> 'tuple[wp.array, wp.array]'",
+        "update_capsule_properties": "(self, prim_paths: 'list[str]', axes: \"list[Literal['X', 'Y', 'Z']] | None\", radii: 'wp.array | None', lengths: 'wp.array | None') -> 'NoReturn'",
+        "update_cone_properties": "(self, prim_paths: 'list[str]', axes: \"list[Literal['X', 'Y', 'Z']] | None\", radii: 'wp.array | None', lengths: 'wp.array | None') -> 'NoReturn'",
+        "update_cube_properties": "(self, prim_paths: 'list[str]', sizes: 'wp.array | None') -> 'NoReturn'",
+        "update_cylinder_properties": "(self, prim_paths: 'list[str]', axes: \"list[Literal['X', 'Y', 'Z']] | None\", radii: 'wp.array | None', lengths: 'wp.array | None') -> 'NoReturn'",
+        "update_mesh_properties": "(self, prim_paths: 'list[str]', points: 'list[wp.array] | None', face_vertex_indices: 'list[wp.array] | None', face_vertex_counts: 'list[wp.array] | None', normals: 'list[wp.array] | None') -> 'NoReturn'",
+        "update_obstacle_enables": "(self, prim_paths: 'list[str]', enabled_array: 'wp.array') -> 'None'",
+        "update_obstacle_scales": "(self, prim_paths: 'list[str]', scales: 'wp.array') -> 'NoReturn'",
+        "update_obstacle_transforms": "(self, prim_paths: 'list[str]', poses: 'tuple[wp.array, wp.array]') -> 'None'",
+        "update_obstacle_twists": "(self, prim_paths: 'list[str]', poses: 'tuple[wp.array, wp.array]') -> 'NoReturn'",
+        "update_oriented_bounding_box_properties": "(self, prim_paths: 'list[str]', centers: 'wp.array | None', rotations: 'wp.array | None', half_side_lengths: 'wp.array | None') -> 'NoReturn'",
+        "update_plane_properties": "(self, prim_paths: 'list[str]', axes: \"list[Literal['X', 'Y', 'Z']] | None\", lengths: 'wp.array | None', widths: 'wp.array | None') -> 'NoReturn'",
+        "update_sphere_properties": "(self, prim_paths: 'list[str]', radii: 'wp.array | None') -> 'NoReturn'",
+        "update_triangulated_mesh_properties": "(self, prim_paths: 'list[str]', points: 'list[wp.array] | None', face_vertex_indices: 'list[wp.array] | None') -> 'NoReturn'",
+        "update_world_to_robot_root_transforms": "(self, poses: 'tuple[wp.array, wp.array]') -> 'None'"
+      }
+    },
+    "GraphBasedMotionPlanner": {
+      "signature": "(cumotion_robot: 'CumotionRobot', cumotion_world_interface: 'CumotionWorldInterface', tool_frame: 'str | None' = None, graph_planner_config_filename: 'pathlib.Path | str | None' = None) -> 'None'",
+      "methods": {
+        "get_cumotion_robot": "(self) -> 'CumotionRobot'",
+        "get_graph_planner_config": "(self) -> 'cumotion.MotionPlannerConfig'",
+        "plan_to_cspace_target": "(self, q_initial: 'wp.array | np.ndarray | list[float]', q_final: 'wp.array | np.ndarray | list[float]') -> 'Path | None'",
+        "plan_to_pose_target": "(self, q_initial: 'wp.array | np.ndarray | list[float]', position: 'wp.array | np.ndarray | list[float]', orientation: 'wp.array | np.ndarray | list[float]') -> 'Path | None'",
+        "plan_to_translation_target": "(self, q_initial: 'wp.array | np.ndarray | list[float]', translation_target: 'wp.array | np.ndarray | list[float]') -> 'Path | None'"
+      }
+    },
+    "TrajectoryOptimizer": {
+      "signature": "(cumotion_robot: 'CumotionRobot', robot_joint_space: 'list[str]', cumotion_world_interface: 'CumotionWorldInterface', tool_frame: 'str | None' = None, trajectory_optimizer_config_filename: 'pathlib.Path | str | None' = None) -> 'None'",
+      "methods": {
+        "get_cumotion_robot": "(self) -> 'CumotionRobot'",
+        "get_trajectory_optimizer_config": "(self) -> 'cumotion.TrajectoryOptimizerConfig'",
+        "plan_to_goal": "(self, initial_cspace_position: 'wp.array | np.ndarray | list[float]', goal: 'cumotion.TrajectoryOptimizer.CSpaceTarget | cumotion.TrajectoryOptimizer.TaskSpaceTargetGoalset | cumotion.TrajectoryOptimizer.TaskSpaceTarget') -> 'CumotionTrajectory | None'"
+      }
+    },
+    "CumotionRobot": {
+      "signature": "(directory: pathlib.Path, robot_description: _cumotion.RobotDescription, kinematics: _cumotion.Kinematics, controlled_joint_names: list[str]) -> None",
+      "methods": {}
+    },
+    "load_cumotion_robot": {
+      "signature": "(directory: pathlib.Path | str, urdf_filename: pathlib.Path | str = 'robot.urdf', xrdf_filename: pathlib.Path | str = 'robot.xrdf') -> isaacsim.robot_motion.cumotion.impl.configuration_loader.CumotionRobot",
+      "methods": {}
+    }
+  }
+}

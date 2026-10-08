@@ -1,0 +1,267 @@
+(world_to_robot_base: 'tuple[wp.array, wp.array] | None' = None, visualize_debug_prims: 'bool' = False, visual_debug_enabled_prim_rgb: 'list[float] | None' = None, visual_debug_disabled_prim_rgb: 'list[float] | None' = None, visual_debug_prim_alpha: 'float' = 0.3, device: 'wp.DeviceLike' = None) -> 'None'
+
+World interface for cuMotion collision checking and planning.
+
+    This class provides the bridge between Isaac Sim's USD scene representation and
+    cuMotion's collision world. It manages obstacle registration, updates, and
+    coordinate frame transformations between Isaac Sim (world frame) and cuMotion
+    (robot base frame).
+
+    Args:
+        world_to_robot_base: Transform from world frame to robot base frame. Defaults
+            to None (identity transform). This is a tuple of position and quaternion,
+            where the quaternion is in the form (w, x, y, z).
+        visualize_debug_prims: Whether to create visual debug primitives for collision
+            geometry. Defaults to False.
+        visual_debug_enabled_prim_rgb: RGB color for enabled obstacle debug visualization.
+            Defaults to None (red).
+        visual_debug_disabled_prim_rgb: RGB color for disabled obstacle debug visualization.
+            Defaults to None (green).
+        visual_debug_prim_alpha: Alpha transparency for debug visualization. Defaults to 0.3.
+        device: Device used by the interface for internally-allocated warp
+            arrays and for the per-frame collider transform composition.
+            Accepts the same values as :func:`wp.get_device` (``None``,
+            ``"cpu"``, ``"cuda"``, ``"cuda:0"``, or a :class:`wp.Device`);
+            ``None`` resolves to warp's current default device. CPU devices
+            run the transform composition in vectorized NumPy on the host;
+            CUDA devices run the Warp kernel path on the GPU.
+
+    Attributes:
+        world_view: cuMotion world view for collision queries.
+
+    Example:
+
+        .. code-block:: python
+
+            world_interface = CumotionWorldInterface(
+                visualize_debug_prims=True,
+                visual_debug_enabled_prim_rgb=[0.0, 1.0, 0.0],
+                visual_debug_prim_alpha=0.5,
+            )
+    
+
+    def __init__(
+        self,
+        world_to_robot_base: tuple[wp.array, wp.array] | None = None,
+        visualize_debug_prims: bool = False,
+        visual_debug_enabled_prim_rgb: list[float] | None = None,
+        visual_debug_disabled_prim_rgb: list[float] | None = None,
+        visual_debug_prim_alpha: float = 0.3,
+        device: wp.DeviceLike = None,
+    ) -> None:
+        self._device: wp.Device = wp.get_device(device)
+
+        self._world: cumotion.World = cumotion.create_world()
+        self.__world_view = self._world.add_world_view()
+        self.__world_inspector = cumotion.create_world_inspector(self.__world_view)
+        # want to be able to manipulate our internal world objects according to changes
+        # which occur to each prim:
+        self._prim_path_to_collision_data: dict[str, CollisionData] = {}
+
+        with wp.ScopedDevice(self._device):
+            # Transform of the robot Base Frame --> World Frame. It is useful to store
+            # in this way so we don't have to do as much matrix inversion. Assume identity.
+            self._position_base_to_world: wp.array = wp.zeros(
+                shape=[
+                    3,
+                ],
+                dtype=wp.float32,
+            )
+            self._quaternion_base_to_world: wp.array = wp.array([1.0, 0.0, 0.0, 0.0], dtype=wp.float32)
+            # Host mirrors of the base-to-world transform used by the CPU compute
+            # path. Reset to None whenever the wp.arrays above are reassigned.
+            self._position_base_to_world_np: np.ndarray | None = None
+            self._quaternion_base_to_world_np: np.ndarray | None = None
+
+            if world_to_robot_base is not None:
+                world_to_robot_base_cumotion = isaac_sim_to_cumotion_pose(
+                    world_to_robot_base[0], world_to_robot_base[1]
+                )
+                base_to_world_cumotion = world_to_robot_base_cumotion.inverse()
+                self._position_base_to_world, self._quaternion_base_to_world = cumotion_to_isaac_sim_pose(
+                    base_to_world_cumotion
+                )
+
+        # Memoized output of get_world_to_robot_base_transform; stays valid until
+        # the base-frame pose is updated via _update_world_to_robot_root_transforms.
+        self._cached_world_to_robot_base_transform: tuple[wp.array, wp.array] | None = None
+
+        # Storing Transforms from world frame --> object frames.
+        self._position_world_to_objects: np.ndarray = np.empty((0, 3))
+        self._quaternion_world_to_objects: np.ndarray = np.empty((0, 4))
+
+        # Storing Transforms from object frames --> collision geometry frames.
+        self._position_objects_to_colliders: np.ndarray = np.empty((0, 3))
+        self._quaternion_objects_to_colliders: np.ndarray = np.empty((0, 4))
+
+        # storing all of the obstacle data in pre-built arrays:
+        self._all_obstacle_handles: list[cumotion.World.ObstacleHandle] = []
+        self._all_debug_prim_paths: list[str] = []
+        self._n_colliders_in_each_object: np.ndarray = np.empty([0], dtype=np.int32)
+
+        # Cache of pre-allocated warp arrays for _update_prim_world_to_object_transforms.
+        # Set to None when the obstacle structure changes so it is rebuilt on next call.
+        self._transform_batch_cache: _TransformBatchCache | None = None
+
+        # if we want to do debug visuals, set those up here:
+        # Do we want to draw debug sphere for mesh files?
+        self._visualize_debug_prims = visualize_debug_prims
+
+        if not visualize_debug_prims:
+            return
+
+        # Set up the "disabled obstacle" material
+        if visual_debug_disabled_prim_rgb is None:
+            visual_debug_disabled_prim_rgb = [0.0, 1.0, 0.0]
+        self._visual_debug_disabled_prim_material = OmniPbrMaterial(
+            paths="/CumotionDebug/DisabledMaterial",
+        )
+        self._visual_debug_disabled_prim_material.set_input_values(
+            "diffuse_color_constant", visual_debug_disabled_prim_rgb
+        )
+        self._visual_debug_disabled_prim_material.set_input_values("enable_opacity", [True])
+        self._visual_debug_disabled_prim_material.set_input_values("opacity_constant", [visual_debug_prim_alpha])
+
+        # Set up the "enabled obstacle" material
+        if visual_debug_enabled_prim_rgb is None:
+            visual_debug_enabled_prim_rgb = [1.0, 0.0, 0.0]
+        self._visual_debug_enabled_prim_material = OmniPbrMaterial(
+            paths="/CumotionDebug/EnabledMaterial",
+        )
+        self._visual_debug_enabled_prim_material.set_input_values(
+            "diffuse_color_constant", visual_debug_enabled_prim_rgb
+        )
+        self._visual_debug_enabled_prim_material.set_input_values("enable_opacity", [True])
+        self._visual_debug_enabled_prim_material.set_input_values("opacity_constant", [visual_debug_prim_alpha])
+
+
+WORLD METHODS
+__class__
+__delattr__
+__dict__
+__dir__
+__doc__
+__eq__
+__format__
+__ge__
+__getattribute__
+__getstate__
+__gt__
+__hash__
+__init__
+__init_subclass__
+__le__
+__lt__
+__module__
+__ne__
+__new__
+__reduce__
+__reduce_ex__
+__repr__
+__setattr__
+__sizeof__
+__str__
+__subclasshook__
+__weakref__
+_debug_collision_prim_name_generate
+_extend_collider_data
+_extend_objects_to_colliders_matrix
+_extend_world_to_objects_matrix
+_get_base_to_world_numpy
+_rebuild_transform_cache
+_set_debug_material
+_update_prim_enabled_value
+_update_prim_world_to_object_transforms
+_update_world_to_robot_root_transforms
+_validate_prim_paths
+add_capsules
+add_cones
+add_cubes
+add_cylinders
+add_meshes
+add_oriented_bounding_boxes
+add_planes
+add_spheres
+add_triangulated_meshes
+get_world_to_robot_base_transform
+update_capsule_properties
+update_cone_properties
+update_cube_properties
+update_cylinder_properties
+update_mesh_properties
+update_obstacle_enables
+update_obstacle_scales
+update_obstacle_transforms
+update_obstacle_twists
+update_oriented_bounding_box_properties
+update_plane_properties
+update_sphere_properties
+update_triangulated_mesh_properties
+update_world_to_robot_root_transforms
+world_view
+
+GRAPH METHODS
+__class__
+__delattr__
+__dict__
+__dir__
+__doc__
+__eq__
+__format__
+__ge__
+__getattribute__
+__getstate__
+__gt__
+__hash__
+__init__
+__init_subclass__
+__le__
+__lt__
+__module__
+__ne__
+__new__
+__reduce__
+__reduce_ex__
+__repr__
+__setattr__
+__sizeof__
+__str__
+__subclasshook__
+__weakref__
+get_cumotion_robot
+get_graph_planner_config
+plan_to_cspace_target
+plan_to_pose_target
+plan_to_translation_target
+
+ADD MESHES
+(self, prim_paths: 'list[str]', points: 'list[wp.array]', face_vertex_indices: 'list[wp.array]', face_vertex_counts: 'list[wp.array]', normals: 'list[wp.array]', scales: 'wp.array', safety_tolerances: 'wp.array', poses: 'tuple[wp.array, wp.array]', enabled_array: 'wp.array') -> 'NoReturn'
+    def add_meshes(
+        self,
+        prim_paths: list[str],
+        points: list[wp.array],
+        face_vertex_indices: list[wp.array],
+        face_vertex_counts: list[wp.array],
+        normals: list[wp.array],
+        scales: wp.array,
+        safety_tolerances: wp.array,
+        poses: tuple[wp.array, wp.array],
+        enabled_array: wp.array,
+    ) -> NoReturn:
+        """Add mesh obstacles to the planning world.
+
+        Args:
+            prim_paths: USD prim paths for each mesh.
+            points: Vertex positions for each mesh.
+            face_vertex_indices: Face vertex indices for each mesh.
+            face_vertex_counts: Number of vertices per face for each mesh.
+            normals: Face normals for each mesh.
+            scales: Local scale factors for each mesh.
+            safety_tolerances: Safety margin around each mesh.
+            poses: Tuple of (positions, orientations) arrays.
+            enabled_array: Collision enabled state for each mesh.
+
+        Raises:
+            NotImplementedError: If not overridden by subclass.
+        """
+        raise NotImplementedError("add_meshes not implemented by the planning world child class.")

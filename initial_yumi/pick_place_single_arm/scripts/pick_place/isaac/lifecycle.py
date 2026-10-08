@@ -14,7 +14,6 @@ from pydantic import BaseModel, ConfigDict
 from pick_place.core.control import JointPositionCommand, RobotCommand
 from pick_place.core.supervisor import SupervisorMode
 from atomic_json import write_json_atomic
-from pick_place.isaac.scene import set_arm_pose
 
 
 class LifecycleConfig(BaseModel):
@@ -28,15 +27,15 @@ class LifecycleConfig(BaseModel):
     placement_marker_path: str
     perception_marker_path: str
     placement_marker_half_size_m: float
+    placement_marker_color_rgb: tuple[float, float, float]
     default_place_xy_m: tuple[float, float]
     placement_xy_state: list[float]
     active_observation_pose_deg: tuple[float, ...]
-    inactive_joint_paths: tuple[str, ...]
-    inactive_park_pose_deg: tuple[float, ...]
     gripper_open_m: float
     maximum_attempts: int
     validated_pickup_area: dict[str, Any]
     cube_config: Any
+    target_profile: Any
     observation_policy: Any
     supervisor_policy: Any
     scene: Any
@@ -98,11 +97,11 @@ class ControllerLifecycle:
         controller.supervisor.reset()
         controller.initial_cube_xy = c.initial_cube_xy()
         controller.run_id = getattr(
-            controller, "production_run_id", f"final-{int(time.time() * 1000)}"
+            controller, "run_id", f"control-{int(time.time() * 1000)}"
         )
         controller.experiment_conditions = c.cube_config.model_dump()
         material = c.scene.setup_physics(controller.stage)
-        c.scene.create_cube(
+        c.scene.create_rigid_object(
             controller.stage, material, controller.initial_cube_xy, kinematic=False
         )
         controller._replace_rgbd_camera()
@@ -110,7 +109,7 @@ class ControllerLifecycle:
             controller.stage,
             c.placement_marker_path,
             c.default_place_xy_m,
-            [0.0, 0.8, 0.2],
+            c.placement_marker_color_rgb,
             half_size_m=c.placement_marker_half_size_m,
         )
         c.placement_xy_state[:] = c.scene.marker_xy(
@@ -118,12 +117,7 @@ class ControllerLifecycle:
         )
         if controller.stage.GetPrimAtPath(c.perception_marker_path):
             controller.stage.RemovePrim(c.perception_marker_path)
-        set_arm_pose(
-            controller.stage,
-            c.inactive_joint_paths,
-            c.inactive_park_pose_deg,
-            update_state=True,
-        )
+        controller.inactive_robot_controller.set_park_pose(update_state=True)
         controller.robot_controller.apply(RobotCommand(
             arm=JointPositionCommand(positions_deg=c.active_observation_pose_deg),
             gripper=c.gripper_command(c.gripper_open_m),
@@ -138,10 +132,10 @@ class ControllerLifecycle:
         controller.supervisor.ready()
 
     def prepare(self, controller: Any) -> None:
-        """Prepare a controller and scene for a new interactive production run.
+        """Prepare a controller and scene for a new interactive control run.
 
         Args:
-            controller: Production controller whose state and callbacks are initialized.
+            controller: Pick-and-place controller whose state and callbacks are initialized.
 
         Side Effects:
             Resets the scene, configures drives, subscribes lifecycle callbacks,
@@ -167,9 +161,10 @@ class ControllerLifecycle:
             "initial_cube_xy": controller.initial_cube_xy,
             "validated_pickup_area": c.validated_pickup_area,
             "experiment_conditions": controller.experiment_conditions,
+            "placement_target": c.target_profile.model_dump(mode="json"),
             "place_xy": c.placement_xy_state,
             "max_attempts": c.maximum_attempts,
-            "perception": "rendered_rgbd_blue_cube_pose_estimator",
+            "perception": controller.experiment_conditions["perception_label"],
             "camera": {
                 **c.camera_metadata,
                 "position_world_m": controller.camera_position,
@@ -212,11 +207,11 @@ class ControllerLifecycle:
 
         Side Effects:
             Sets terminal controller/supervisor state, measures final geometry,
-            and writes the structured production result.
+            and writes the structured control result.
         """
         c = self.config
-        controller.production_task_passed = bool(passed)
-        controller.production_task_reason = reason
+        controller.control_task_passed = bool(passed)
+        controller.control_task_reason = reason
         controller.done = True
         if passed:
             controller.supervisor.succeed()
@@ -227,15 +222,22 @@ class ControllerLifecycle:
                 frame=controller.frame,
                 attempt=controller.attempt,
             )
-        final_cube = c.grasp_monitor.world_translation(
+        final_object = c.grasp_monitor.world_translation(
             controller.stage, c.cube_path
         )
-        final_dist = c.grasp_monitor.cube_to_pad_distance_m(controller.stage)
+        final_object_to_gripper = c.grasp_monitor.cube_to_pad_distance_m(
+            controller.stage
+        )
         final_error = c.grasp_monitor.placement_error_m(
             controller.stage, c.placement_xy_state
         )
         result = c.reporter.build(
-            controller, passed, reason, final_cube, final_dist, final_error
+            controller,
+            passed,
+            reason,
+            final_object,
+            final_object_to_gripper,
+            final_error,
         )
         c.reporter.write(result)
         carb.log_info(f"Final autonomous pick-place finished: {json.dumps(result)}")

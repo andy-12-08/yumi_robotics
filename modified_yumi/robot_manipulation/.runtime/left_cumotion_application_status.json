@@ -1,0 +1,9 @@
+{
+  "accepted": true,
+  "state": "executing",
+  "started_at_unix_s": 1790594435.3123183,
+  "planning_elapsed_s": 5.1710100173950195,
+  "plan": "C:\\Users\\okafo\\OneDrive\\Documents\\projects\\robotics\\isaac_sim\\yumi\\modified_yumi\\robot_manipulation\\.runtime\\left_cumotion_plan.json",
+  "segments": 11,
+  "total_joint_length_rad": 11.240136395680063
+}

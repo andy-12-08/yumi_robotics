@@ -87,6 +87,6 @@ class RecoveryCoordinator:
         return True
 
     def reset(self) -> None:
-        """Reset recovery state for a new production cycle."""
+        """Reset recovery state for a new control cycle."""
         self.active = False
         self.frame = 0
